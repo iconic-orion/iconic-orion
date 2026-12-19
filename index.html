@@ -90,7 +90,7 @@
        picked yet) has no sheet at all, so the button stays put there. */
     body.taxonomy-mode:not(.detail-hidden):not(.sheet-peek) #enter-tasting-btn { display: none; }
     body.taxonomy-mode:not(.detail-hidden).sheet-peek #enter-tasting-btn {
-      bottom: calc(66px + env(safe-area-inset-bottom));
+      bottom: calc(96px + env(safe-area-inset-bottom));
     }
   }
 
@@ -2409,11 +2409,11 @@
   /* Search controls and the tree itself sit above the vine overlay (z-index 2);
      the legend note too, so a corner vine never reduces its legibility. */
   #taxonomy-search-wrap { display: flex; align-items: center; gap: 8px; padding: 10px 14px;
-    border-bottom: 1px solid var(--line); flex-shrink: 0; position: relative; z-index: 4;
+    border-bottom: 1px solid var(--line); flex-shrink: 0; position: relative; z-index: 8;
     background: var(--bg); }
-  .taxonomy-search-field { position: relative; flex: 1; min-width: 160px; max-width: 280px; }
+  .taxonomy-search-field { position: relative; flex: 1; min-width: 90px; max-width: 280px; }
   #taxonomy-search-wrap input[type=search] { width: 100%; }
-  #taxonomy-search-wrap button { font-size: 11px; padding: 4px 8px; }
+  #taxonomy-search-wrap button { font-size: 11px; padding: 4px 8px; white-space: nowrap; }
   #taxonomy-search-count { font-size: 11px; line-height: 1.35; color: var(--ink-dim); }
   #taxonomy-search-count.tx-search-opened { color: var(--accent); font-weight: 700; }
   #taxonomy-compare-toggle { display: inline-flex; align-items: center; gap: 7px;
@@ -2457,9 +2457,11 @@
   .flavor-search-result-meta { overflow: hidden; text-overflow: ellipsis;
     white-space: nowrap; color: var(--ink-dim); font-size: 10px; }
   .tx-zoom { flex-direction: row !important; margin-left: auto; }
-  .tx-zoom button { width: 24px; height: 24px; padding: 0 !important; font-size: 14px !important; }
-  #taxonomy-whole-tree[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #17120a; }
-  #taxonomy-tree-scroll { flex: 1; overflow: auto; padding: 16px; position: relative; z-index: 1; }
+  .omc-zoom.tx-zoom { gap: 6px; }
+  .omc-zoom.tx-zoom button:disabled { background: #26302a; border-color: #45524a; color: #9aa89e; cursor: default; }
+  .omc-zoom.tx-zoom button { width: auto; height: auto; font-size: 11px; font-weight: 400; }
+  #taxonomy-tree-scroll { flex: 1; overflow: auto; padding: 16px; position: relative; z-index: 1;
+    touch-action: pan-x pan-y; /* pinch and double tap belong to the tree, not the page */ }
   #taxonomy-legend-note { font-size: 11px; color: var(--ink-dim); padding: 8px 14px;
     border-top: 1px solid var(--line); margin: 0; flex-shrink: 0; position: relative; z-index: 3;
     background: var(--bg); }
@@ -3995,19 +3997,14 @@
     font-size: 9px; }
   #global-compare-panel.taxonomy-compare-expanded .taxonomy-compare-layer-card .taxonomy-compare-layer-caveat {
     margin-top: 8px; font-size: 11px; }
-  #taxonomy-view.taxonomy-compare-active .taxonomy-story,
-  #taxonomy-view.taxonomy-compare-active .taxonomy-encoding-key { display: none; }
+  #taxonomy-view.taxonomy-compare-active .taxonomy-story { display: none; }
   .tx-node.tx-compare-a .tx-node-core { stroke: #e4a95c; stroke-width: 4; }
   .tx-node.tx-compare-b .tx-node-core { stroke: #7db9d8; stroke-width: 4; }
-  .taxonomy-encoding-key { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px;
-    padding: 7px 14px; border-bottom: 1px solid var(--line); background: var(--bg);
-    color: var(--ink-dim); font-size: 9.5px; line-height: 1.35; position: relative; z-index: 8; }
-  .taxonomy-encoding-key a { color: var(--accent-2); }
   .taxonomy-layer-legend { position: relative; flex: 0 0 auto; }
   .taxonomy-layer-legend summary { display: grid; grid-template-columns: auto auto auto;
-    align-items: center; gap: 7px; min-height: 44px; padding: 6px 10px;
+    align-items: center; gap: 7px; min-height: 34px; padding: 4px 10px;
     border: 1px solid #708a78; border-radius: 8px; background: #1b2821;
-    color: var(--ink); cursor: pointer; list-style: none; box-shadow: 0 3px 12px rgba(0,0,0,.25); }
+    color: var(--ink); cursor: pointer; list-style: none; }
   .taxonomy-layer-legend summary::-webkit-details-marker { display: none; }
   .taxonomy-layer-legend summary::after { content: "▾"; color: var(--accent-2); font-size: 12px; }
   .taxonomy-layer-legend[open] summary { border-color: var(--accent); background: #23362b; }
@@ -4031,9 +4028,13 @@
   .taxonomy-layer-option span { display: grid; gap: 1px; }
   .taxonomy-layer-option strong { font-size: 11px; font-weight: 650; }
   .taxonomy-layer-option small { color: var(--ink-dim); font-size: 9px; line-height: 1.3; }
-  .taxonomy-layer-origin-key { display: flex; flex-wrap: wrap; gap: 5px 9px;
+  .taxonomy-layer-origin-key { display: flex; flex-wrap: wrap; gap: 5px 9px; color: var(--ink-dim); font-size: 10px;
     margin-top: 8px; padding: 8px 7px 2px; border-top: 1px solid var(--line); }
-  .taxonomy-encoding-copy { min-width: 180px; flex: 1 1 280px; }
+  .taxonomy-encoding-copy { margin: 8px 0 0; padding: 8px 7px 2px; border-top: 1px solid var(--line);
+    color: var(--ink-dim); font-size: 10px; line-height: 1.4; }
+  .taxonomy-encoding-copy a { color: var(--accent-2); }
+  /* Below this the toolbar only has room for the word itself. */
+  @media (max-width: 1180px) { #taxonomy-layer-summary { display: none; } }
   .taxonomy-geo-key { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
   .taxonomy-geo-key i { width: 7px; height: 7px; border-radius: 50%; display: inline-block;
     background: var(--geo-color); box-shadow: 0 0 0 1px var(--bg); }
@@ -4105,20 +4106,21 @@
     /* Three lines always, so the tree does not jump as paths change length. */
     .taxonomy-story-text { min-height: 46px; }
     #taxonomy-path-readout { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-    .taxonomy-encoding-key { align-items: stretch; padding: 7px 10px; gap: 6px 8px; font-size: 10px; }
-    .taxonomy-layer-legend { width: 100%; }
-    .taxonomy-layer-legend summary { width: 100%; grid-template-columns: auto minmax(0,1fr) auto;
-      box-sizing: border-box; }
-    .taxonomy-layer-panel { width: 100%; box-sizing: border-box; }
+    /* Search and Visibility share the first row. The panel spans the screen. */
+    #taxonomy-search-wrap > .taxonomy-search-field { flex: 1 1 0; }
+    .taxonomy-layer-legend { position: static; }
+    .taxonomy-layer-legend summary { min-height: 44px; box-sizing: border-box; }
+    .taxonomy-layer-panel { top: 58px; left: 10px; right: 10px; width: auto; box-sizing: border-box;
+      max-height: calc(100dvh - 130px); overflow-y: auto; }
     .taxonomy-layer-option { min-height: 44px; }
-    .taxonomy-encoding-copy { padding: 0 3px; }
     .tx-clade-label { font-size: 9.5px; }
     #taxonomy-search-wrap { padding: 8px 10px; }
     #taxonomy-search { min-height: 44px; padding: 8px 10px; font-size: 16px; }
-    #taxonomy-search-count { flex: 1 1 100%; min-height: 16px; }
+    #taxonomy-search-count { flex: 1 1 100%; }
+    #taxonomy-search-count:empty { margin-top: -8px; }
     #taxonomy-search-wrap > button { min-height: 44px; }
-    #taxonomy-search-wrap .tx-zoom button { width: 44px; min-width: 44px; min-height: 44px; }
-    #taxonomy-search-wrap .tx-zoom .tx-fit-button { width: auto; min-width: 58px; }
+    #taxonomy-search-wrap .tx-zoom { flex: 1; }
+    #taxonomy-search-wrap .tx-zoom button { flex: 1; min-height: 44px; padding: 4px 12px; }
     #taxonomy-compare-panel, #global-compare-panel { padding: 8px 10px; overflow-y: auto; }
     #taxonomy-compare-panel { max-height: min(330px, calc(100svh - 76px)); }
     #global-compare-panel { max-height: min(395px, calc(100svh - 76px)); }
@@ -5074,45 +5076,6 @@
       <div id="taxonomy-search-results" class="flavor-search-results"
         role="listbox" aria-label="Matching notes" hidden></div>
     </div>
-    <span id="taxonomy-search-count" role="status" aria-live="polite" aria-atomic="true"></span>
-    <button type="button" id="taxonomy-view-toggle">View branches</button>
-    <button type="button" id="taxonomy-whole-tree" aria-pressed="true"
-      title="Show the whole oak and all four kingdoms">Whole tree</button>
-    <button type="button" id="taxonomy-back-tree" hidden>← Full tree</button>
-    <div class="omc-zoom tx-zoom">
-      <button type="button" id="taxonomy-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
-      <button type="button" id="taxonomy-zoom-out" aria-label="Zoom out" title="Zoom out">-</button>
-    </div>
-  </div>
-  <div class="taxonomy-story">
-    <button type="button" id="taxonomy-note-prev" class="taxonomy-step" aria-label="Previous note" title="Previous note">‹</button>
-    <div class="taxonomy-story-text" aria-live="polite">
-    <strong id="taxonomy-note-count">Each bubble is a flavor note.</strong>
-    <span id="taxonomy-path-readout">The largest plant family grows at the center of the oak. Tap a bough to see its families, genera and species.</span>
-    </div>
-    <button type="button" id="taxonomy-note-next" class="taxonomy-step" aria-label="Next note" title="Next note">›</button>
-  </div>
-  <section id="taxonomy-compare-panel" aria-label="Compare two culinary aroma notes" hidden>
-    <div class="taxonomy-compare-pickers">
-      <label>Note A
-        <select id="taxonomy-compare-a" aria-label="First aroma note"
-          aria-describedby="taxonomy-compare-result"></select>
-      </label>
-      <button type="button" id="taxonomy-compare-swap" class="taxonomy-compare-swap"
-        aria-label="Swap compared notes" title="Swap notes">⇄</button>
-      <label>Note B
-        <select id="taxonomy-compare-b" aria-label="Second aroma note"
-          aria-describedby="taxonomy-compare-result"></select>
-      </label>
-      <button type="button" id="taxonomy-compare-clear" class="taxonomy-compare-clear">Clear</button>
-      <button type="button" id="taxonomy-compare-expand" class="taxonomy-compare-expand"
-        aria-expanded="false" title="Open a larger comparison and compound graph">
-        <span aria-hidden="true">↗</span><span>Expand analysis</span>
-      </button>
-    </div>
-    <div id="taxonomy-compare-result" class="taxonomy-compare-result" aria-live="polite"></div>
-  </section>
-  <div class="taxonomy-encoding-key" aria-label="How to read the branch diagram">
     <details class="taxonomy-layer-legend" id="taxonomy-layer-legend">
       <summary>
         <span class="taxonomy-layer-summary-title">Visibility</span>
@@ -5149,10 +5112,45 @@
           <span class="taxonomy-geo-key"><i style="--geo-color:#6db9a5"></i>South / East Asia</span>
           <span class="taxonomy-geo-key"><i style="--geo-color:#6e9ed1"></i>Oceania</span>
         </div>
+        <p class="taxonomy-encoding-copy"><strong>Placement:</strong> families with the most species here sit at the center, and families with one or two form the sides. Tints follow <a href="https://fcefyn.unc.edu.ar/documents/3968/2016.APGIV_.An-update-of-the-Angiosperm-Phylogeny-Group.pdf" target="_blank" rel="noopener">APG IV lineage</a>.</p>
       </div>
     </details>
-    <span class="taxonomy-encoding-copy"><strong>Placement:</strong> families with the most species here sit at the center, and families with one or two form the sides. Tints follow <a href="https://fcefyn.unc.edu.ar/documents/3968/2016.APGIV_.An-update-of-the-Angiosperm-Phylogeny-Group.pdf" target="_blank" rel="noopener">APG IV lineage</a>.</span>
+    <span id="taxonomy-search-count" role="status" aria-live="polite" aria-atomic="true"></span>
+    <button type="button" id="taxonomy-view-toggle" hidden>View circles</button>
+    <button type="button" id="taxonomy-back-tree" hidden>← Full tree</button>
+    <div class="omc-zoom tx-zoom">
+      <button type="button" id="taxonomy-zoom-in">Zoom In</button>
+      <button type="button" id="taxonomy-zoom-out" title="Double-clicking the tree also zooms out">Zoom Out</button>
+    </div>
   </div>
+  <div class="taxonomy-story">
+    <button type="button" id="taxonomy-note-prev" class="taxonomy-step" aria-label="Previous note" title="Previous note">‹</button>
+    <div class="taxonomy-story-text" aria-live="polite">
+    <strong id="taxonomy-note-count">Each bubble is a flavor note.</strong>
+    <span id="taxonomy-path-readout">The largest plant family grows at the center. Tap a bough to look closer.</span>
+    </div>
+    <button type="button" id="taxonomy-note-next" class="taxonomy-step" aria-label="Next note" title="Next note">›</button>
+  </div>
+  <section id="taxonomy-compare-panel" aria-label="Compare two culinary aroma notes" hidden>
+    <div class="taxonomy-compare-pickers">
+      <label>Note A
+        <select id="taxonomy-compare-a" aria-label="First aroma note"
+          aria-describedby="taxonomy-compare-result"></select>
+      </label>
+      <button type="button" id="taxonomy-compare-swap" class="taxonomy-compare-swap"
+        aria-label="Swap compared notes" title="Swap notes">⇄</button>
+      <label>Note B
+        <select id="taxonomy-compare-b" aria-label="Second aroma note"
+          aria-describedby="taxonomy-compare-result"></select>
+      </label>
+      <button type="button" id="taxonomy-compare-clear" class="taxonomy-compare-clear">Clear</button>
+      <button type="button" id="taxonomy-compare-expand" class="taxonomy-compare-expand"
+        aria-expanded="false" title="Open a larger comparison and compound graph">
+        <span aria-hidden="true">↗</span><span>Expand analysis</span>
+      </button>
+    </div>
+    <div id="taxonomy-compare-result" class="taxonomy-compare-result" aria-live="polite"></div>
+  </section>
   <div id="taxonomy-tree-scroll">
     <svg id="taxonomy-svg"></svg>
   </div>
@@ -11493,7 +11491,10 @@ function renderFamilyDetail(familyName) {
       state.selectedNote = el.dataset.note;
       state.selectedCompound = null;
       renderDetail();
-      if (document.body.classList.contains("taxonomy-mode")) renderTaxonomyTree();
+      if (document.body.classList.contains("taxonomy-mode")) {
+        if (state.taxonomyView === "branches" && taxonomyOak) highlightTaxonomyNoteBough(state.selectedNote);
+        else renderTaxonomyTree();
+      }
     });
   });
 }
@@ -11665,6 +11666,10 @@ function renderNoteDetail(noteId) {
       state.selectedNote = el.dataset.note;
       state.selectedCompound = null;
       renderDetail();
+      if (document.body.classList.contains("taxonomy-mode")) {
+        if (state.taxonomyView === "branches" && taxonomyOak) highlightTaxonomyNoteBough(state.selectedNote);
+        else renderTaxonomyTree();
+      }
     });
   });
 }
@@ -13029,7 +13034,7 @@ function buildExactViewUrl() {
     p: currentPaneView(),
     o: state.organizeBy,
     g: state.goDeeper ? 1 : 0,
-    sn: state.selectedNote,
+    nt: state.selectedNote,   // "sn" is the sensations below
     sc: state.selectedCompound,
     sf: state.selectedFamily,
     tv: state.taxonomyView,
@@ -13115,12 +13120,16 @@ function hydrateExactView(encoded) {
     } else if (workspace === "tree") {
       if (payload.tf && ["kingdom", "bucket", "order", "family", "note"].includes(payload.tf.rank)) {
         setTaxonomyFocus(payload.tf.rank, payload.tf.name, payload.tf.noteId || null);
+      } else if (!payload.tv || payload.tv === "branches" || !TAXONOMY_CIRCLES_ENABLED) {
+        if (NOTE_BY_ID[payload.nt]) setTaxonomyFocus("note", NOTE_BY_ID[payload.nt].label, payload.nt);
+        else if (TAXON_FAMILY_NAMES.has(payload.sf)) setTaxonomyFocus("family", payload.sf);
+        else renderTaxonomyTree();
       } else {
-        state.taxonomyView = payload.tv === "branches" ? "branches" : "circles";
+        state.taxonomyView = "circles";
         renderTaxonomyTree();
       }
     } else {
-      state.selectedNote = NOTE_BY_ID[payload.sn] ? payload.sn : null;
+      state.selectedNote = NOTE_BY_ID[payload.nt] ? payload.nt : null;
       state.selectedCompound = CPD_BY_ID[payload.sc] ? payload.sc : null;
       state.selectedFamily = payload.sf && TAXON_FAMILY_NAMES.has(payload.sf) ? payload.sf : null;
       renderDetail();
@@ -17550,6 +17559,10 @@ function loadTaxonomyTree() {
 // stays fixed — unlike a CSS transform, this is real layout size, so the
 // scrolling container (#taxonomy-tree-scroll, overflow:auto) grows/shrinks
 // its scrollable area correctly as you zoom, same as zooming any image.
+// Circles (the radial view) is parked: the oak is the Tree's only view for now.
+// Everything that used to open a circle goes to the matching place on the oak.
+// Set this to true to bring the view and its toggle back.
+const TAXONOMY_CIRCLES_ENABLED = false;
 let taxonomyZoom = 1;
 let taxonomyFitActive = false;
 let taxonomyCompareActive = false;
@@ -18149,10 +18162,6 @@ function clearTaxonomyFitAlignment() {
   svg.style.removeProperty("margin-top");
   svg.style.removeProperty("margin-bottom");
 }
-function updateTaxonomyFitControl() {
-  document.getElementById("taxonomy-whole-tree")
-    .setAttribute("aria-pressed", taxonomyFitActive ? "true" : "false");
-}
 function taxonomyFitMetrics() {
   const scroll = document.getElementById("taxonomy-tree-scroll");
   const svg = document.getElementById("taxonomy-svg");
@@ -18247,6 +18256,12 @@ function clampTaxonomyPan() {
   }
 }
 function fitTaxonomyTree({ behavior = "smooth" } = {}) {
+  if (state.taxonomyView === "branches") {
+    // Measure without the scrollbars a zoomed-in tree leaves behind.
+    clearTaxonomyFitAlignment();
+    document.getElementById("taxonomy-svg").style.width = "0px";
+    document.getElementById("taxonomy-svg").style.height = "0px";
+  }
   const metrics = taxonomyFitMetrics();
   if (!metrics || state.taxonomyView !== "branches") return;
   const scroll = document.getElementById("taxonomy-tree-scroll");
@@ -18260,43 +18275,48 @@ function fitTaxonomyTree({ behavior = "smooth" } = {}) {
   svg.style.marginRight = "0px";
   svg.style.marginTop = `${Math.max(0, (metrics.availableHeight - fittedHeight) / 2)}px`;
   svg.style.marginBottom = `${Math.max(0, metrics.sheetOcclusion)}px`;
-  updateTaxonomyFitControl();
   scroll.scrollTo({
     left: 0,
     top: 0,
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : behavior,
   });
 }
-// Focal zoom: multiply the zoom by `factor` while keeping the content point
+// The oak has two views: zoomed out (everything) and zoomed in (one bough).
+// Buttons, wheel and pinch all switch between them. With no point to aim at,
+// zooming in returns to the last open bough, or to the central one.
+let taxonomyLastBough = null;
+function zoomTaxonomyOakIn(clientX, clientY) {
+  if (!taxonomyFitActive || !taxonomyOak) return;
+  let bough = taxonomyLastBough || taxonomyOak.orders[0].node;
+  if (clientX !== undefined) {
+    const rect = document.getElementById("taxonomy-svg").getBoundingClientRect();
+    const x = (clientX - rect.left) / taxonomyZoom + OAK.view.x, y = (clientY - rect.top) / taxonomyZoom + OAK.view.y;
+    const spots = [...taxonomyOak.spots.values()].filter(s => s.order);
+    bough = spots[d3.minIndex(spots, s => Math.hypot(s.x - x, s.y - y))].order.node;
+  }
+  focusTaxonomyBranchOrder(bough);
+}
+function updateTaxonomyZoomButtons() {
+  const oak = state.taxonomyView === "branches";
+  document.getElementById("taxonomy-zoom-in").disabled = oak && !taxonomyFitActive;
+  document.getElementById("taxonomy-zoom-out").disabled = oak && taxonomyFitActive;
+}
+// Focal zoom for the Circles view: multiply the zoom by `factor` while keeping the content point
 // currently under (clientX, clientY) pinned there — so wheel/pinch zoom
 // toward the cursor / finger midpoint instead of jumping to a corner.
 function zoomTaxonomyAround(factor, clientX, clientY) {
   const scroll = document.getElementById("taxonomy-tree-scroll");
   const prev = taxonomyZoom;
-  const fitScale = taxonomyFitMetrics()?.scale || TAX_ZOOM_FLOOR;
-  const next = Math.max(fitScale, Math.min(TAX_ZOOM_MAX, prev * factor));
-  if (next <= fitScale * 1.001 && factor < 1) {
-    fitTaxonomyTree();
-    return;
-  }
-  const wasFit = taxonomyFitActive;
-  taxonomyFitActive = false;
+  const next = Math.max(TAX_ZOOM_FLOOR, Math.min(TAX_ZOOM_MAX, prev * factor));
   clearTaxonomyFitAlignment();
-  updateTaxonomyFitControl();
   taxonomyZoom = next;
   const ratio = taxonomyZoom / prev;
   if (ratio === 1) return;
   const rect = scroll.getBoundingClientRect();
   const offX = clientX - rect.left, offY = clientY - rect.top;
   applyTaxonomyZoomSize();
-  if (wasFit) {
-    const svg = document.getElementById("taxonomy-svg");
-    scroll.scrollLeft = Math.max(0, (svg.getBoundingClientRect().width - scroll.clientWidth) / 2);
-    scroll.scrollTop = Math.max(0, (svg.getBoundingClientRect().height - scroll.clientHeight) / 2);
-  } else {
-    scroll.scrollLeft = (scroll.scrollLeft + offX) * ratio - offX;
-    scroll.scrollTop = (scroll.scrollTop + offY) * ratio - offY;
-  }
+  scroll.scrollLeft = (scroll.scrollLeft + offX) * ratio - offX;
+  scroll.scrollTop = (scroll.scrollTop + offY) * ratio - offY;
   clampTaxonomyPan();
 }
 function zoomTaxonomyCentered(factor) {
@@ -18304,8 +18324,10 @@ function zoomTaxonomyCentered(factor) {
   const rect = scroll.getBoundingClientRect();
   zoomTaxonomyAround(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
 }
-document.getElementById("taxonomy-zoom-in").addEventListener("click", () => zoomTaxonomyCentered(1.2));
-document.getElementById("taxonomy-zoom-out").addEventListener("click", () => zoomTaxonomyCentered(1 / 1.2));
+document.getElementById("taxonomy-zoom-in").addEventListener("click", () =>
+  state.taxonomyView === "branches" ? zoomTaxonomyOakIn() : zoomTaxonomyCentered(1.2));
+document.getElementById("taxonomy-zoom-out").addEventListener("click", () =>
+  state.taxonomyView === "branches" ? showWholeTaxonomyTree() : zoomTaxonomyCentered(1 / 1.2));
 
 // Wheel-zoom (mouse & trackpad), two-finger pinch-zoom (touch), and drag-pan.
 (function setupTaxonomyPanZoom() {
@@ -18321,12 +18343,24 @@ document.getElementById("taxonomy-zoom-out").addEventListener("click", () => zoo
     });
   }, { passive: true });
 
-  // Plain wheel zooms toward the cursor (the "scroll to zoom" the user asked
-  // for); Shift+wheel pans horizontally, handy on this very wide tree. The
-  // exp() keeps zoom multiplicative so each notch feels the same at any level.
+  // The wheel switches the oak between its two views. In Circles it zooms toward
+  // the cursor, and exp() keeps each notch feeling the same at any level.
+  // Shift+wheel pans sideways in both.
+  let wheelLast = 0, wheelSum = 0, wheelDone = false;
   scroll.addEventListener("wheel", (e) => {
     e.preventDefault();
     if (e.shiftKey) { scroll.scrollLeft += e.deltaY; return; }
+    if (state.taxonomyView === "branches") {
+      // One scroll gesture switches view at most once, however long it runs on.
+      if (e.timeStamp - wheelLast > 250) { wheelSum = 0; wheelDone = false; }
+      wheelLast = e.timeStamp;
+      wheelSum += e.deltaY;
+      if (wheelDone || Math.abs(wheelSum) < 40) return;
+      wheelDone = true;
+      if (wheelSum < 0) zoomTaxonomyOakIn(e.clientX, e.clientY);
+      else if (!taxonomyFitActive) showWholeTaxonomyTree();
+      return;
+    }
     zoomTaxonomyAround(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
   }, { passive: false });
 
@@ -18336,22 +18370,57 @@ document.getElementById("taxonomy-zoom-out").addEventListener("click", () => zoo
   // two-finger uses the pinch handler below.
   // Pointer capture retargets the eventual click to this scroll container, so
   // every semantic radial control must be excluded along with branch nodes.
-  let panning = false, panX = 0, panY = 0, startL = 0, startT = 0;
+  let panning = false, dragged = false, panX = 0, panY = 0, startL = 0, startT = 0;
   scroll.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse"
       || e.target.closest("g.tx-node, g[role='button'], button, input, a")) return;
     panning = true; panX = e.clientX; panY = e.clientY;
     startL = scroll.scrollLeft; startT = scroll.scrollTop;
-    scroll.setPointerCapture(e.pointerId); scroll.style.cursor = "grabbing";
+    dragged = false;
   });
   scroll.addEventListener("pointermove", (e) => {
     if (!panning) return;
+    // Capture only once it is a real drag. Capturing on press would swallow the
+    // click meant for a limb, a label or the leaves.
+    if (!dragged) {
+      if (Math.hypot(e.clientX - panX, e.clientY - panY) < 5) return;
+      dragged = true;
+      scroll.setPointerCapture(e.pointerId); scroll.style.cursor = "grabbing";
+    }
     scroll.scrollLeft = startL - (e.clientX - panX);
     scroll.scrollTop  = startT - (e.clientY - panY);
   });
   const endPan = (e) => { if (!panning) return; panning = false; scroll.style.cursor = ""; try { scroll.releasePointerCapture(e.pointerId); } catch (_) {} };
   scroll.addEventListener("pointerup", endPan);
   scroll.addEventListener("pointercancel", endPan);
+  // A double click or double tap anywhere but on a note zooms back out. It is
+  // timed here because phones do not all send dblclick. What counts is whether
+  // the tree was zoomed in before the first click, since that click may itself
+  // open a bough. The second click goes no further, so it cannot open another.
+  let lastClick = null;
+  scroll.addEventListener("mousedown", (e) => { if (e.detail > 1) e.preventDefault(); });   // no text selection
+  scroll.addEventListener("click", (e) => {
+    if (state.taxonomyView !== "branches" || e.detail === 0) return;
+    const second = lastClick && e.timeStamp - lastClick.time < 400
+      && Math.hypot(e.clientX - lastClick.x, e.clientY - lastClick.y) < 24;
+    if (!second) {
+      const datum = e.target.__data__?.node || e.target.closest(".tx-node")?.__data__;
+      lastClick = { time: e.timeStamp, x: e.clientX, y: e.clientY,
+        zoomedIn: !taxonomyFitActive, onNote: !!datum?.data?.noteId };
+      return;
+    }
+    e.stopPropagation();
+    dragged = false;
+    if (lastClick.zoomedIn && !lastClick.onNote && !taxonomyFitActive) showWholeTaxonomyTree();
+    lastClick = null;
+  }, true);
+  // A click on empty space steps back out of an open bough.
+  scroll.addEventListener("click", (e) => {
+    const wasDrag = dragged;
+    dragged = false;
+    if (wasDrag || state.taxonomyView !== "branches" || !taxonomyBranchFocusNode) return;
+    if (e.target === scroll || e.target.matches("#taxonomy-svg, .tx-oak-crown, .tx-oak-soil")) showWholeTaxonomyTree();
+  });
 
   let pinchDist = 0;
   scroll.addEventListener("touchstart", (e) => {
@@ -18361,6 +18430,13 @@ document.getElementById("taxonomy-zoom-out").addEventListener("click", () => zoo
     if (e.touches.length !== 2) return;
     e.preventDefault();   // suppress native pinch-page-zoom; we zoom the tree
     const d = touchDist(e.touches);
+    if (state.taxonomyView === "branches") {
+      // pinchDist stays at the starting spread, and 0 means this pinch is spent.
+      const spread = pinchDist > 0 ? d / pinchDist : 1;
+      if (spread > 1.2) { const m = touchMid(e.touches); pinchDist = 0; zoomTaxonomyOakIn(m.x, m.y); }
+      else if (spread < .83) { pinchDist = 0; if (!taxonomyFitActive) showWholeTaxonomyTree(); }
+      return;
+    }
     if (pinchDist > 0) { const m = touchMid(e.touches); zoomTaxonomyAround(d / pinchDist, m.x, m.y); }
     pinchDist = d;
   }, { passive: false });
@@ -18422,8 +18498,9 @@ function applyTaxonomyDepthDefault() {
 // Put the open note away before looking at the tree itself. On a phone its
 // sheet covers most of the tree.
 function closeTaxonomyNote() {
-  if (state.selectedNote) {
+  if (state.selectedNote || state.selectedFamily) {
     state.selectedNote = null;
+    state.selectedFamily = null;
     renderDetail();
   }
   if (isMobileViewport() && !state.detailHidden) {
@@ -18434,6 +18511,7 @@ function closeTaxonomyNote() {
 
 function focusTaxonomyBranchOrder(order) {
   closeTaxonomyNote();
+  taxonomyLastBough = order;
   taxonomyBranchFocusNode = order;
   taxonomyBranchFocusNeedsCenter = true;
   taxonomyFitActive = false;
@@ -18500,6 +18578,10 @@ function activateTaxonomyTarget(event, action) {
 }
 
 function setTaxonomyFocus(rank, name, noteId = null) {
+  if (!TAXONOMY_CIRCLES_ENABLED) {
+    showTaxonomyOnOak(rank, name, noteId);
+    return;
+  }
   state.taxonomyView = "circles";
   state.taxonomyFocus = noteId ? { rank, name, noteId } : { rank, name };
   state.selectedCompound = null;
@@ -18586,7 +18668,6 @@ function equalTaxonomySegments(nodes, start = 0, end = Math.PI * 2) {
 function renderTaxonomyRootDisc(svg, scrollEl) {
   const kingdoms = taxonomyChildren(taxTreeRoot);
   if (!kingdoms.length) return false;
-  document.getElementById("taxonomy-whole-tree").hidden = true;
   document.getElementById("taxonomy-back-tree").hidden = true;
 
   const size = Math.max(300, Math.min(760,
@@ -18666,7 +18747,6 @@ function renderTaxonomyRootDisc(svg, scrollEl) {
 function renderTaxonomyBucketDisc(svg, scrollEl, bucketNode) {
   const notes = allTaxonomyDescendants(bucketNode, []).filter(d => d.data.noteId);
   if (!notes.length) return false;
-  document.getElementById("taxonomy-whole-tree").hidden = true;
   setTaxonomyUpControl("Overview");
 
   const size = Math.max(300, Math.min(760,
@@ -18949,7 +19029,6 @@ function renderTaxonomyRankDisc(svg, scrollEl, focusNode, rank) {
     ]
     : topChildren.filter(d => d.data.noteId);
   if (!children.length) return false;
-  document.getElementById("taxonomy-whole-tree").hidden = true;
   setTaxonomyUpControl(rank === "kingdom" ? "Overview" : "Kingdom");
 
   const size = Math.max(300, Math.min(760,
@@ -19213,7 +19292,6 @@ function renderTaxonomyNoteDisc(svg, scrollEl, noteNode) {
   const representedFamilyCount = isFamilyPlaced ? taxonomyOrderFamilies(orderNode).length : 0;
   const functionalFamilies = isFunctional ? taxonomyFunctionalFamilies(noteId) : [];
 
-  document.getElementById("taxonomy-whole-tree").hidden = true;
   setTaxonomyUpControl(isFamilyPlaced
     ? "Family"
     : isFunctional ? "Kingdom"
@@ -19453,7 +19531,6 @@ function renderTaxonomyWreath(svg, scrollEl, familyName) {
   const leaves = allTaxonomyDescendants(familyNode, []).filter(d => d.data.noteId);
   if (!leaves.length) return false;
 
-  document.getElementById("taxonomy-whole-tree").hidden = true;
   const orderNode = familyNode.parent;
   const orderIsInformative = taxonomyOrderIsInformative(orderNode);
   setTaxonomyUpControl(orderIsInformative ? "Order" : "Kingdom");
@@ -20090,6 +20167,48 @@ function placeTaxonomyOakLabels() {
   d3.select("#taxonomy-svg > .tx-oak").classed("tx-oak-near", s >= .55);
 }
 
+// Open a kingdom, Order, family or note at its place on the oak.
+function showTaxonomyOnOak(rank, name, noteId) {
+  const node = taxonomyFocusNode({ rank, name, noteId });
+  state.selectedCompound = null;
+  if (rank === "order" && node && taxonomyOak.spots.has(node)) {
+    focusTaxonomyBranchOrder(node);
+    return;
+  }
+  if (rank !== "family" && rank !== "note") {
+    showWholeTaxonomyTree();
+    return;
+  }
+  state.selectedNote = rank === "note" ? noteId || node?.data.noteId || null : null;
+  state.selectedFamily = rank === "family" ? name : null;
+  showTaxonomyDetail();
+  renderDetail();
+  if (rank === "note") {
+    highlightTaxonomyNoteBough(state.selectedNote);
+    return;
+  }
+  // The family page starts as a sliver on a phone, so its bough stays in view.
+  if (isMobileViewport()) setTaxonomySheetSnap("peek");
+  highlightTaxonomyBough(taxonomyOak.spots.get(node));
+}
+
+// Whatever opened a note, its own bough is the highlighted one. The view only
+// moves when that means a different bough, so a pan within one is kept. On a
+// phone it always moves, because the open sheet leaves just a strip of tree.
+function highlightTaxonomyNoteBough(noteId) {
+  highlightTaxonomyBough([...taxonomyOak.spots].find(([d]) => d.data.noteId === noteId)?.[1]);
+}
+function highlightTaxonomyBough(spot) {
+  const bough = spot?.order?.node || null;
+  const moves = !!spot && (isMobileViewport() || !!bough && (bough !== taxonomyBranchFocusNode || taxonomyFitActive));
+  taxonomyBranchFocusNode = bough;
+  taxonomyLastBough = bough || taxonomyLastBough;
+  taxonomyBranchFocusNeedsCenter = moves;
+  // Without a bough, desktop shows the whole tree.
+  taxonomyFitActive = !bough && !moves;
+  renderTaxonomyTree();
+}
+
 function onTaxonomyOakActivate(event, d, fromLabel = false) {
   if (event.type !== "click" && event.key !== "Enter" && event.key !== " ") return;
   if (event.type !== "click") event.preventDefault();
@@ -20109,11 +20228,7 @@ function onTaxonomyOakActivate(event, d, fromLabel = false) {
     state.selectedCompound = null;
     showTaxonomyDetail();
     renderDetail();
-    if (isMobileViewport()) {
-      taxonomyFitActive = false;
-      taxonomyBranchFocusNeedsCenter = true;
-    }
-    renderTaxonomyTree();
+    highlightTaxonomyNoteBough(noteId);
   } else {
     setTaxonomyFocus("family", d.data.name);
   }
@@ -20147,7 +20262,6 @@ function stepTaxonomyNote(direction) {
   const next = inBough.length ? inBough[direction > 0 ? 0 : inBough.length - 1]
     : at < 0 ? tour[direction > 0 ? 0 : tour.length - 1]
     : tour[(at + direction + tour.length) % tour.length];
-  const spot = [...taxonomyOak.spots].find(([d]) => d.data.noteId === next)?.[1];
   state.selectedNote = next;
   state.selectedFamily = null;
   state.selectedCompound = null;
@@ -20158,17 +20272,17 @@ function stepTaxonomyNote(direction) {
   }
   renderDetail();
   detailPanel.scrollTop = 0;
-  taxonomyBranchFocusNode = spot?.order?.node || null;
-  taxonomyBranchFocusNeedsCenter = !!spot && (!!spot.order || isMobileViewport());
-  taxonomyFitActive = !taxonomyBranchFocusNeedsCenter;
-  renderTaxonomyTree();
+  highlightTaxonomyNoteBough(next);
 }
 
 function updateTaxonomyOak(svg) {
   const { spots, nodeSel } = taxonomyOak;
   const focus = taxonomyBranchFocusNode;
   const selected = [...spots.keys()].find(d => d.data.noteId && d.data.noteId === state.selectedNote);
-  const lit = new Set(selected ? [...spots.get(selected).chain, selected] : focus ? [focus] : []);
+  const family = !selected && state.selectedFamily
+    ? [...spots].find(([d, s]) => s.rank === "family" && d.data.name === state.selectedFamily) : null;
+  const lit = new Set(selected ? [...spots.get(selected).chain, selected]
+    : family ? [family[1].order.node, family[0]] : focus ? [focus] : []);
   nodeSel.attr("class", d => {
     const spot = spots.get(d), id = d.data.noteId;
     return `tx-node tx-${spot.rank}${id ? " tx-leaf" : ""}${spot.leaf ? " tx-oak-leaf" : ""}${spot.scene ? " tx-oak-scene" : ""}`
@@ -20214,7 +20328,7 @@ function updateTaxonomyOak(svg) {
       + ` · ${notes} note${notes === 1 ? "" : "s"}`;
   } else {
     readout.textContent = NOTES.some(n => hasAnyEntry(n.id)) ? taxonomyTastingCoverageText()
-      : "The largest plant family grows at the center of the oak. Tap a bough to see its families, genera and species.";
+      : "The largest plant family grows at the center. Tap a bough to look closer.";
   }
 }
 
@@ -20232,7 +20346,6 @@ function centerTaxonomyOakFocus() {
   const [x0, x1] = d3.extent(pts, p => p.x), [y0, y1] = d3.extent(pts, p => p.y);
   const labelRoom = isMobileViewport() ? 180 : 240;
   clearTaxonomyFitAlignment();
-  updateTaxonomyFitControl();
   taxonomyZoom = Math.max(metrics.scale, Math.min(isMobileViewport() ? 1.7 : 2.2,
     Math.max(120, metrics.availableWidth - labelRoom) / Math.max(60, x1 - x0),
     Math.max(120, metrics.availableHeight - 70) / Math.max(60, y1 - y0)));
@@ -20249,6 +20362,11 @@ function centerTaxonomyOakFocus() {
 }
 
 function renderTaxonomyTree() {
+  if (!TAXONOMY_CIRCLES_ENABLED) {
+    state.taxonomyView = "branches";
+    state.taxonomyFocus = null;
+  }
+  updateTaxonomyZoomButtons();
   const svg = d3.select("#taxonomy-svg");
   renderTaxonomyComparePanel();
   applyTaxonomyLayerVisibility(svg);
@@ -20258,7 +20376,7 @@ function renderTaxonomyTree() {
   const viewToggle = document.getElementById("taxonomy-view-toggle");
   // selectedFamily predates radial drill-down; promote it once so older entry
   // points (family detail links, restored state) land on the same focus model.
-  if (!state.taxonomyFocus && state.selectedFamily) {
+  if (TAXONOMY_CIRCLES_ENABLED && !state.taxonomyFocus && state.selectedFamily) {
     state.taxonomyView = "circles";
     state.taxonomyFocus = { rank: "family", name: state.selectedFamily };
   }
@@ -20267,7 +20385,7 @@ function renderTaxonomyTree() {
     taxonomyFitActive = false;
     clearTaxonomyFitAlignment();
   }
-  updateTaxonomyFitControl();
+  viewToggle.hidden = !TAXONOMY_CIRCLES_ENABLED;
   viewToggle.textContent = branchView ? "View circles" : "View branches";
   viewToggle.setAttribute("aria-pressed", branchView ? "true" : "false");
   const focusNode = taxonomyFocusNode(state.taxonomyFocus);
@@ -20288,7 +20406,6 @@ function renderTaxonomyTree() {
   if (wasWreath) svg.selectAll("*").remove();
   svg.classed("taxonomy-wreath", false).classed("tx-wreath-compact", false)
     .attr("role", null).attr("aria-label", null);
-  document.getElementById("taxonomy-whole-tree").hidden = false;
   document.getElementById("taxonomy-back-tree").hidden = true;
   svg.attr("role", "group").attr("aria-label",
     "An oak of plant orders, families, genera and species, with fungi in the soil, animals beside the trunk and protists under a magnifier.");
@@ -20305,8 +20422,9 @@ function renderTaxonomyTree() {
     clampTaxonomyPan();
   }
   taxonomyBranchFocusNeedsCenter = false;
+  updateTaxonomyZoomButtons();
 }
-// "Whole tree": step back until all four kingdoms are on screen.
+// Step back until all four kingdoms are on screen.
 function showWholeTaxonomyTree() {
   closeTaxonomyNote();
   taxonomyBranchFocusNode = null;
@@ -20371,7 +20489,16 @@ function openTaxonomySearchMatch(target) {
     closeTaxonomySearchResults();
     return;
   }
-  setTaxonomyFocus("note", target.data.name, target.data.noteId);
+  if (state.taxonomyView === "branches" && taxonomyOak) {
+    state.selectedNote = target.data.noteId;
+    state.selectedFamily = null;
+    state.selectedCompound = null;
+    showTaxonomyDetail();
+    renderDetail();
+    highlightTaxonomyNoteBough(target.data.noteId);
+  } else {
+    setTaxonomyFocus("note", target.data.name, target.data.noteId);
+  }
   const countEl = document.getElementById("taxonomy-search-count");
   countEl.textContent = `Opened ${target.data.name} - lineage and details updated`;
   countEl.classList.add("tx-search-opened");
@@ -20486,7 +20613,6 @@ document.getElementById("taxonomy-view-toggle").addEventListener("click", () => 
   taxonomyBranchFocusNode = null;
   renderTaxonomyTree();
 });
-document.getElementById("taxonomy-whole-tree").addEventListener("click", showWholeTaxonomyTree);
 document.getElementById("taxonomy-note-prev").addEventListener("click", () => stepTaxonomyNote(-1));
 document.getElementById("taxonomy-note-next").addEventListener("click", () => stepTaxonomyNote(1));
 document.getElementById("taxonomy-back-tree").addEventListener("click", taxonomyUpOneLevel);
