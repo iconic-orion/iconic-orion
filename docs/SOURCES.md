@@ -89,6 +89,7 @@ contributing-notes citations (Compounds pane and note inverse view).
 | Mayer, Czerny, Grosch 2000 | Mayer, F., Czerny, M., & Grosch, W. (2000). Sensory study of the character impact aroma compounds of a coffee beverage. *European Food Research and Technology, 211*(4), 272–276. |
 | Zhu et al. 2021 | Zhu, W., Jiang, B., Zhong, F., Chen, J., & Zhang, T. (2021). Effect of microbial fermentation on the fishy-odor compounds in kelp (*Laminaria japonica*). *Foods, 10*(11), 2532. https://doi.org/10.3390/foods10112532 |
 | Gong et al. 2024 | Gong, J., Wang, X., Ni, H., & Wang, Y. (2024). The volatile compounds change during fermentation of *Saccharina japonica* seedling. *Foods, 13*(13), 1992. https://doi.org/10.3390/foods13131992 |
+| Shusterman & Avila 2003 | Shusterman, D., & Avila, P. C. (2003). Real-time monitoring of nasal mucosal pH during carbon dioxide stimulation: implications for stimulus dynamics. *Chemical Senses, 28*(7), 595–601. [doi](https://doi.org/10.1093/chemse/bjg050) |
 | Hatanaka 1993 | Hatanaka, A. (1993). The biogeneration of green odour by green leaves. *Phytochemistry, 34*(5), 1201–1218. |
 | Shaw 1979 | Shaw, P. E. (1979). Review of quantitative analyses of citrus essential oils. *Journal of Agricultural and Food Chemistry, 27*(2), 246–257. |
 
@@ -188,6 +189,7 @@ once per source, with the note links it supports.
 | Friedman 2017 | cinnamon → cinnamaldehyde / benzaldehyde |
 | Zhu et al. 2021 | kelp / kombu → (E,Z)-2,6-nonadienal / 1-octen-3-ol |
 | Gong et al. 2024 | kelp / kombu → hexanal |
+| Shusterman & Avila 2003 | carbonation / sparkling water → carbonic acid (felt, not smelled) |
 | Hatanaka 1993 | green → hexanal (green leaf volatiles) |
 | Lawrence 2007 | mint → menthol / 1,8-cineole |
 | Wang & De Luca 2005 | grape / concord → methyl anthranilate |

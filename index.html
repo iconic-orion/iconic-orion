@@ -26,6 +26,7 @@
     --grp-sweet:   #dfa850;
     --grp-fermented: #6ebdab;
     --grp-vegetal: #5a9c4f;
+    --grp-other: #8fb4cc;
     --grp-herbal:  #7fc275;
     --grp-earthy:  #b0a35c;
 
@@ -2492,7 +2493,12 @@
   .tx-link.tx-oak-genus { fill: #87694d; }
   .tx-link.tx-oak-species { fill: #957658; }
   .tx-link.tx-oak-leaf { fill: #7f9c62; }
+  /* Every bough that holds a note from the tasting. */
+  .tx-link.tx-oak-mine { fill: #b98a44; }
+  .tx-oak-foliage.tx-oak-mine, #taxonomy-svg.tx-hide-lineage-landmarks .tx-oak-foliage.tx-oak-mine { fill: #47783f; }
+  .tx-node.tx-oak-mine .tx-order-hex { stroke: var(--accent); }
   .tx-oak-away { opacity: .22; }
+  .tx-oak-away.tx-oak-mine { opacity: .55; }
   .tx-node { cursor: pointer; }
   .tx-node:focus { outline: none; }
   .tx-oak-hit { fill: transparent; stroke: none; }
@@ -2520,6 +2526,7 @@
   .tx-oak text { text-rendering: geometricPrecision; }
   .tx-oak-label { text-anchor: middle; dominant-baseline: central; fill: #f2eee5; font-weight: 650; cursor: pointer;
     paint-order: stroke; stroke: #101611; stroke-width: 3px; stroke-linejoin: round; }
+  .tx-oak-leaders { fill: none; stroke: #f2eee5; stroke-width: 1.2; vector-effect: non-scaling-stroke; pointer-events: none; }
   .tx-oak-label-order { fill: #e9d9a4; font-weight: 700; letter-spacing: .02em; }
   .tx-oak-label-family { fill: #cfe0c4; }
   .tx-oak-label-genus, .tx-oak-label-species { fill: #b9c4b2; font-style: italic; font-weight: 500; }
@@ -5212,7 +5219,8 @@ const GROUPS = [
   { id: "nutty",     label: "Nutty",     color: "var(--grp-nutty)",     cssVar: "--grp-nutty" },
   { id: "sweet",     label: "Sweet",     color: "var(--grp-sweet)",     cssVar: "--grp-sweet" },
   { id: "fermented", label: "Fermented", color: "var(--grp-fermented)", cssVar: "--grp-fermented" },
-  { id: "vegetal",   label: "Vegetal",   color: "var(--grp-vegetal)",   cssVar: "--grp-vegetal" }
+  { id: "vegetal",   label: "Vegetal",   color: "var(--grp-vegetal)",   cssVar: "--grp-vegetal" },
+  { id: "other",     label: "Other",     color: "var(--grp-other)",     cssVar: "--grp-other" }
 ];
 
 // Sensory notes. The `common` field (true = widely recognizable, false = niche /
@@ -5468,7 +5476,10 @@ const NOTES = [
   // "Protista" is a grouping of convenience for everything that is none of the
   // other three kingdoms, not one lineage, and the family copy says so.
   { id: "kelp",        label: "Kelp / kombu",       group: "vegetal",  common: true,  kingdom: "Protista", genus: "Saccharina", family: "Laminariaceae", order: "Laminariales", species: "Saccharina japonica" }
-];
+,
+  // Other: real perceptions that are not a food's own smell. CO₂ has almost no
+  // odor. It turns to carbonic acid on the wet lining of the nose and is felt.
+  { id: "carbonation", label: "Carbonation / sparkling water", group: "other", common: true, taxonBucket: "process" }];
 
 // Compounds with class, literature anchor, odor-threshold tier, and specificity.
 // threshold tiers: "very-low" (sub-ppt to ppt — everyone smells trace amounts),
@@ -5599,7 +5610,8 @@ const COMPOUNDS = [
   { id: "msitc",         label: "6-(Methylsulfinyl)hexyl isothiocyanate", class: "isothiocyanate", commonName: "hexaraphane", threshold: "low", specificity: "signature", thresholdSrc: "A distinctive compound that primarily characterizes wasabi, alongside AITC (Sultana, Savage, McNeil, Porter & Clark 2003).", note: "Wasabi's own addition on top of the AITC it shares with horseradish — part of why wasabi reads greener and more complex than horseradish's sharper, more one-note heat." },
   { id: "peitc",         label: "Phenethyl isothiocyanate", class: "isothiocyanate", commonName: "PEITC", threshold: "low", specificity: "shared", thresholdSrc: "The relatively dominant isothiocyanate in horseradish powder, vs. wasabi's AITC-plus-PEITC mix (Sultana, Savage, McNeil, Porter & Clark 2003).", note: "Present in both wasabi and horseradish, but proportionally more dominant in horseradish — part of its more singular, sinus-clearing heat versus wasabi's greener complexity." },
   { id: "hemf",          label: "HEMF",              class: "furanone", commonName: "4-hydroxy-2(or 5)-ethyl-5(or 2)-methyl-3(2H)-furanone", threshold: "very-low", specificity: "shared", thresholdSrc: "Character-impact compound of both miso and shoyu/soy sauce, formed by yeast during fermentation (Kumazawa, Kaneko & Nishimura 2013).", note: "A sweet, caramel-like furanone — the shared backbone of miso and soy sauce's aroma, both being fermented-soybean products made by related koji/yeast processes." },
-  { id: "methylfuranthiol", label: "2-Methyl-3-furanthiol", class: "thiol", threshold: "very-low", specificity: "signature", thresholdSrc: "Identified as contributing the cooked meat-like aroma of fermented soy sauce, on top of its shared HEMF base (Meng, Kitagawa, Imamura, Katayama, Obata & Sugawara 2017).", note: "Soy sauce's addition beyond the caramel HEMF it shares with miso — a meaty, savory thiol that's part of why soy sauce reads more umami-forward than miso's sweeter ferment." }
+  { id: "methylfuranthiol", label: "2-Methyl-3-furanthiol", class: "thiol", threshold: "very-low", specificity: "signature", thresholdSrc: "Identified as contributing the cooked meat-like aroma of fermented soy sauce, on top of its shared HEMF base (Meng, Kitagawa, Imamura, Katayama, Obata & Sugawara 2017).", note: "Soy sauce's addition beyond the caramel HEMF it shares with miso — a meaty, savory thiol that's part of why soy sauce reads more umami-forward than miso's sweeter ferment." },
+  { id: "carbonicacid",  label: "Carbonic acid",     class: "inorganic-acid", commonName: "H₂CO₃, from dissolved CO₂", threshold: "high", specificity: "signature", thresholdSrc: "Some people felt it in the nose at or below 20% CO₂ in air, others only above 30% (Shusterman & Avila 2003).", note: "The prickle of sparkling water. CO₂ has almost no smell of its own. On the wet lining of the nose it becomes carbonic acid, which releases acid, and the trigeminal nerve reports a sharp sting." }
 ];
 
 // Edges: note -> compound, weight 0..1 (strength of association), with citation
@@ -5985,7 +5997,9 @@ const EDGES = [
   { note: "soysauce",   cpd: "methylfuranthiol", w: 0.55, cite: "Meng, Kitagawa, Imamura, Katayama, Obata & Sugawara 2017 (2-methyl-3-furanthiol, soy sauce's cooked-meat-like addition)." },
   { note: "kelp",       cpd: "nonadienal", w: 0.85, cite: "Zhu et al. 2021 ((E,Z)-2,6-nonadienal, second-highest odor activity value in unfermented kelp, reported there as part of its fishy odor)." },
   { note: "kelp",       cpd: "octen3ol",  w: 0.55, cite: "Zhu et al. 2021 (1-octen-3-ol, the most abundant alcohol in kelp, odor activity value about 45)." },
-  { note: "kelp",       cpd: "hexanal",   w: 0.35, cite: "Gong et al. 2024 (hexanal, a main contributor to the fishy odor of unfermented kelp seedling)." }
+  { note: "kelp",       cpd: "hexanal",   w: 0.35, cite: "Gong et al. 2024 (hexanal, a main contributor to the fishy odor of unfermented kelp seedling)." },
+  // Carbonation: a trigeminal link, felt in the nose and not smelled.
+  { note: "carbonation", cpd: "carbonicacid", w: 0.95, cite: "Shusterman & Avila 2003 (CO₂ lowered the pH of the nasal lining in all eight people tested, and the drop tracked how strong it felt)." }
 ];
 
 // Per-class colors for compound nodes + legend. Distinct per class so the legend
@@ -6011,7 +6025,8 @@ const COMPOUND_CLASS_COLOR = {
   "sulfide":           "#5e9e8f",  // teal-gray — distinct from thiol (R-S-R, not R-SH); malt/cooked-vegetable
   "thiazole":          "#4a7a8c",  // steel-teal — tomato's 2-isobutylthiazole
   "isothiocyanate":    "#9c4a4a",  // brick red — mustard-oil pungency (wasabi, horseradish, cabbage family)
-  "furanone":          "#b8860b"   // goldenrod — caramel-like furanone ring (HEMF), distinct from pyranone's maltol
+  "furanone":          "#b8860b",   // goldenrod — caramel-like furanone ring (HEMF), distinct from pyranone's maltol
+  "inorganic-acid":    "#8fb4cc"   // pale water blue — carbonic acid, felt and not smelled
 };
 
 // Chemical classes as ring sectors — the dual of GROUPS, used when the wheel is
@@ -6027,15 +6042,15 @@ const CLASS_RING_ORDER = [
   "ester", "pyrroline", "alcohol", "acid",
   "ketone", "thiazole", "isothiocyanate",
   "lactone", "phenolic-aldehyde", "sulfide",
-  "thiol", "norisoprenoid", "furan", "pyranone"
+  "thiol", "inorganic-acid", "norisoprenoid", "furan", "pyranone"
 ];
 const CLASS_ORDER = CLASS_RING_ORDER.filter(id => id in COMPOUND_CLASS_COLOR)
   .concat(Object.keys(COMPOUND_CLASS_COLOR).filter(id => !CLASS_RING_ORDER.includes(id)));
 // Short labels exist ONLY so the 12 Chemistry-mode ring-arc sectors don't
 // collide — don't reuse them anywhere with room for the full class name
 // (e.g. the "Main aroma compound class" headline uses CLASS_FULL instead).
-const CLASS_SHORT = { "phenolic-aldehyde": "phen-ald", "norisoprenoid": "norisopr.", "phenylpropene": "phenylprop.", "haloanisole": "halo-anisole" };
-const CLASS_FULL = { "phenolic-aldehyde": "phenolic aldehyde", "norisoprenoid": "norisoprenoid", "phenylpropene": "phenylpropene", "haloanisole": "haloanisole" };
+const CLASS_SHORT = { "phenolic-aldehyde": "phen-ald", "norisoprenoid": "norisopr.", "phenylpropene": "phenylprop.", "haloanisole": "halo-anisole", "inorganic-acid": "inorganic" };
+const CLASS_FULL = { "phenolic-aldehyde": "phenolic aldehyde", "norisoprenoid": "norisoprenoid", "phenylpropene": "phenylpropene", "haloanisole": "haloanisole", "inorganic-acid": "inorganic acid" };
 const CLASSES = CLASS_ORDER.map(id => ({ id, label: CLASS_SHORT[id] || id, color: COMPOUND_CLASS_COLOR[id] }));
 
 // ---------- INFO-TAB CONTENT ----------
@@ -6044,6 +6059,7 @@ const CLASSES = CLASS_ORDER.map(id => ({ id, label: CLASS_SHORT[id] || id, color
 // useful per-compound information for a sensory-tasting audience — more useful
 // than molecular formula or biosynthetic pathway. Keyed by compound id.
 const COMPOUND_ORIGINS = {
+  carbonicacid:  "Sparkling water, naturally fizzy springs, soda, kombucha and anything else with dissolved CO₂.",
   limonene:      "Citrus peels (lemon, orange, grapefruit) where it dominates: the smell you release when you zest a lemon or scratch an orange. Also pine needles, dill, caraway, hops.",
   linalool:      "Gardenia flowers, lavender (≈30% of lavender oil), coriander seed (≈60–80% of its essential oil), green coffee beans, chamomile, basil, mint, ginger, citrus peel oils. One of the most widespread floral monoterpenes in nature.",
   myrcene:       "Hops (the resinous-mango note in IPAs), ripe mango, raw pistachio kernels, hemp, lemongrass, thyme, parsley, bay. Same molecule across all of them.",
@@ -6275,6 +6291,18 @@ const FIRST_CULTIVATED = {
   burnt:        { region: "New Guinea and nearby islands", lat: -5.5, lon: 143.5, certainty: "approximate",
                   cultivationDate: "Sugarcane domesticated from wild Saccharum robustum roughly 8000 years ago in this region.",
                   modernNote: "Early sugarcane was chewed as cane, not refined. Burnt-sugar notes depend on industrial-era refining and caramelization, a much more recent development than the plant itself.",
+                  citeKeys: ["garsmeur2025sugarcane"] },
+  sugarcane:    { region: "New Guinea and nearby islands", lat: -6.1, lon: 142.4, certainty: "approximate",
+                  cultivationDate: "Sugarcane domesticated from wild Saccharum robustum roughly 8000 years ago in this region.",
+                  modernNote: "People first chewed the raw cane. Refining it into sugar came much later.",
+                  citeKeys: ["garsmeur2025sugarcane"] },
+  brownsugar:   { region: "New Guinea and nearby islands", lat: -6.6, lon: 144.6, certainty: "approximate",
+                  cultivationDate: "Sugarcane domesticated from wild Saccharum robustum roughly 8000 years ago in this region.",
+                  modernNote: "The pin marks where the cane was first farmed. Boiling its juice into sugar came much later.",
+                  citeKeys: ["garsmeur2025sugarcane"] },
+  molasses:     { region: "New Guinea and nearby islands", lat: -5.9, lon: 145, certainty: "approximate",
+                  cultivationDate: "Sugarcane domesticated from wild Saccharum robustum roughly 8000 years ago in this region.",
+                  modernNote: "The pin marks where the cane was first farmed. Molasses is the dark syrup left when sugar is made, which came much later.",
                   citeKeys: ["garsmeur2025sugarcane"] },
   rice:         { region: "Lower Yangtze Valley", lat: 30.3, lon: 119.6, certainty: "known", country: "China",
                   cultivationDate: "Spikelet-base evidence from the Lower Yangtze shows rice domestication was a gradual process spanning roughly 6900 to 6600 BCE, tracked by the slow rise of non-shattering grains in the archaeological record.",
@@ -6704,6 +6732,18 @@ const WILD_HOMES = {
     plants: [["Saccharum robustum", "wild sugarcane", "New Guinea", "420003-1"]],
     note: "The cane grew here. Caramelizing its sugar came much later, from people.",
     citeKeys: ["govaerts2021wcvp", "garsmeur2025sugarcane"] },
+  sugarcane: { region: "New Guinea", lat: -6.1, lon: 142.4, certainty: "approximate", kind: "ancestor",
+    plants: [["Saccharum robustum", "wild sugarcane", "New Guinea", "420003-1"]],
+    note: "White, brown and burnt sugar and molasses can all come from this plant.",
+    citeKeys: ["govaerts2021wcvp", "garsmeur2025sugarcane"] },
+  brownsugar: { region: "New Guinea", lat: -6.6, lon: 144.6, certainty: "approximate", kind: "ancestor",
+    plants: [["Saccharum robustum", "wild sugarcane", "New Guinea", "420003-1"]],
+    note: "The cane grew here. Boiling it into sugar came much later, from people.",
+    citeKeys: ["govaerts2021wcvp", "garsmeur2025sugarcane"] },
+  molasses: { region: "New Guinea", lat: -5.9, lon: 145, certainty: "approximate", kind: "ancestor",
+    plants: [["Saccharum robustum", "wild sugarcane", "New Guinea", "420003-1"]],
+    note: "The cane grew here. Boiling it into sugar and molasses came much later, from people.",
+    citeKeys: ["govaerts2021wcvp", "garsmeur2025sugarcane"] },
   rice: { region: "Southern China", lat: 28.2, lon: 116.8, certainty: "approximate", kind: "ancestor",
     plants: [["Oryza rufipogon", "wild rice", "Tropical and subtropical Asia and northern Australia", "410115-1"]],
     citeKeys: ["govaerts2021wcvp"] },
@@ -6717,7 +6757,12 @@ const WILD_HOMES = {
     plants: [["Cenchrus violaceus", "wild pearl millet", "Sahara to Sahel", "77106069-1"]],
     citeKeys: ["govaerts2021wcvp"] },
   quinoa: { region: "Bolivian Altiplano", lat: -18, lon: -68, certainty: "approximate", kind: "same",
-    plants: [["Chenopodium quinoa", "quinoa", "Ecuador to northwestern Argentina", "165175-1"]],
+    plants: [["Chenopodium quinoa", "quinoa", "Ecuador to northwestern Argentina", "165175-1"], ["Chenopodium hircinum", "its wild ancestor", "Southern Bolivia to southern South America", "164974-1"]],
+    note: "Quinoa and its wild ancestor are both South American.",
+    citeKeys: ["govaerts2021wcvp", "rodriguez2025hircinum"] },
+  pine: { region: "Northern Europe", lat: 62, lon: 15, certainty: "approximate", kind: "same",
+    plants: [["Pinus", "the pines, a whole genus", "Temperate and subtropical Northern Hemisphere to Malesia and the Caribbean", "328247-2"], ["Pinus sylvestris", "Scots pine", "Europe to the Russian Far East and the Caucasus", "263353-1"]],
+    note: "Pine is many species spread around the Northern Hemisphere. The pin sits inside the range of Scots pine.",
     citeKeys: ["govaerts2021wcvp"] },
   clove: { region: "Maluku Islands", lat: 0.8, lon: 127.8, certainty: "known", kind: "same",
     plants: [["Syzygium aromaticum", "clove", "The Maluku Islands", "601421-1"]],
@@ -6892,11 +6937,15 @@ const MODERN_PRODUCTION = {
   wheat: { item: "Wheat", year: 2024, countries: [["China", 140100000], ["India", 113292370], ["Russia", 82588000]] },
   burnt: { item: "Sugar cane", year: 2024, countries: [["Brazil", 759662460], ["India", 453158500], ["China", 102094400]] },
   caramel: { item: "Sugar cane", year: 2024, countries: [["Brazil", 759662460], ["India", 453158500], ["China", 102094400]] },
+  sugarcane: { item: "Sugar cane", year: 2024, countries: [["Brazil", 759662460], ["India", 453158500], ["China", 102094400]] },
+  brownsugar: { item: "Sugar cane", year: 2024, countries: [["Brazil", 759662460], ["India", 453158500], ["China", 102094400]] },
+  molasses: { item: "Sugar cane", year: 2024, countries: [["Brazil", 759662460], ["India", 453158500], ["China", 102094400]] },
   rice: { item: "Rice", year: 2024, countries: [["India", 217867870], ["China", 207530000], ["Bangladesh", 60570452]] },
   barley: { item: "Barley", year: 2024, countries: [["Russia", 16667000], ["Australia", 13265000], ["Germany", 10610000]] },
   oats: { item: "Oats", year: 2024, countries: [["Canada", 3357551], ["Russia", 3000000], ["Poland", 1616910]] },
   millet: { item: "Millet", year: 2024, countries: [["India", 12620813], ["Niger", 3836015], ["China", 2783739]], caveat: "FAO counts every kind of millet together." },
-  quinoa: { item: "Quinoa", year: 2024, countries: [["Peru", 114462], ["Bolivia", 50262], ["Ecuador", 1129]] },
+  quinoa: { item: "Quinoa", year: 2024, countries: [["Peru", 114462], ["Bolivia", 50262], ["Ecuador", 1129]],
+    caveat: "FAO has 2024 figures for only four countries. Others grow it too, including Morocco, where it is a recent introduction.", citeKeys: ["rafik2021quinoa"] },
   pepper: { item: "Pepper", year: 2024, countries: [["Vietnam", 262230], ["India", 126038], ["Brazil", 124925]] },
   almond: { item: "Almonds", year: 2024, countries: [["United States", 2000340], ["Australia", 370000], ["Spain", 369700]] },
   hazelnut: { item: "Hazelnuts", year: 2024, countries: [["Turkey", 717000], ["Italy", 120520], ["United States", 87820]] },
@@ -6947,7 +6996,7 @@ Object.entries(
   const reach = ids.length > 1 ? spread * Math.sqrt((i + 0.5) / ids.length) : 0;
   const turn = i * Math.PI * (3 - Math.sqrt(5));
   MODERN_HOMES[id] = { region: country, lat: lat + reach * Math.sin(turn), lon: lon + reach * 1.25 * Math.cos(turn),
-    certainty: "known", citeKeys: ["fao2025owid"] };
+    certainty: "known", citeKeys: ["fao2025owid", ...(MODERN_PRODUCTION[id].citeKeys || [])] };
 }));
 
 // No first-growing place is recorded for these, so they stay off that map.
@@ -6968,12 +7017,13 @@ const ORIGIN_LAYERS = {
 const originRecord = id => ORIGIN_LAYERS[state.originLayer].record(id);
 // One origin per note for everything outside the map: the wild home, or where
 // people first made it if it was never a wild plant (smoky, buttery).
-const NOTE_ORIGINS = Object.fromEntries(Object.keys(FIRST_CULTIVATED)
+const NOTE_ORIGINS = Object.fromEntries(Object.keys({ ...FIRST_CULTIVATED, ...WILD_HOMES })
   .map(id => [id, WILD_HOMES[id] || FIRST_CULTIVATED[id]]));
 
 // Per-class plain-English explanations. The class names themselves (ester, thiol,
 // pyrazine) ARE the kind of jargon worth defining; specific molecules live below.
 const COMPOUND_CLASS_INFO = {
+  "inorganic-acid":    "Acids with no carbon chain. Carbonic acid is the one here. It forms when CO₂ meets water, in a glass or on the lining of the nose, and it is felt as a sting instead of smelled.",
   terpene:             "Plant-made aroma compounds built from isoprene units. Monoterpenes (10 carbons) are smaller and more volatile: think citrus, pine, lavender. Sesquiterpenes (15 carbons) are heavier and slower-release: think pepper, chamomile.",
   pyrazine:            "Nitrogen-containing rings formed during the Maillard reaction (browning). Roasted, nutty, sometimes vegetal. Dominant in coffee, cocoa, roasted nuts, and the unmistakable bell-pepper note (IBMP).",
   furan:               "Oxygen-containing rings from sugar caramelization and Maillard browning. Bready, sweet, caramel. Furfural is the classic.",
@@ -7156,6 +7206,11 @@ const REFERENCES = {
     authors: "McNamara, F. N., Randall, A., & Gunthorpe, M. J.", year: 2005,
     title: "Effects of piperine, the pungent component of black pepper, at the human vanilloid receptor (TRPV1).",
     journal: "British Journal of Pharmacology", volume: "144", issue: "6", pages: "781–790"
+  },
+  "shusterman2003co2": {
+    authors: "Shusterman, D., & Avila, P. C.", year: 2003,
+    title: "Real-time monitoring of nasal mucosal pH during carbon dioxide stimulation: implications for stimulus dynamics.",
+    journal: "Chemical Senses", volume: "28", issue: "7", pages: "595–601"
   },
   "wang2010co2": {
     authors: "Wang, Y. Y., Chang, R. B., & Liman, E. R.", year: 2010,
@@ -7573,6 +7628,7 @@ const CITE_TO_REF = [
   ["Zhou et al. 2019", "zhou2019olive"],
   ["Zhu et al. 2021", "zhu2021kelp"],
   ["Gong et al. 2024", "gong2024kelp"],
+  ["Shusterman & Avila 2003", "shusterman2003co2"],
   ["Gecer 2022", "gecer2022lilac"],
   ["Freidig & Goldman 2014", "freidig2014beet"]
 ];
@@ -7644,7 +7700,8 @@ const IRRITANT_NOTES = {
   greenonion:  { agent: "syn-propanethial S-oxide (less of it)", channel: "TRPA1", sens: ["tearing"], level: "mild", refs: [] },
   garlic:      { agent: "allicin and related sulfur compounds", channel: "TRPA1 / TRPV1", sens: ["stinging", "warming"], level: "strong", refs: ["bautista2005"] },
   smoky:       { agent: "smoke irritants such as acrolein", channel: "TRPA1", sens: ["stinging"], level: "mild", refs: [] },
-  tobacco:     { agent: "nicotine and smoke irritants", channel: "nicotinic / TRPA1", sens: ["stinging"], level: "mild", refs: [] }
+  tobacco:     { agent: "nicotine and smoke irritants", channel: "nicotinic / TRPA1", sens: ["stinging"], level: "mild", refs: [] },
+  carbonation: { agent: "carbonic acid, formed from CO₂", channel: "TRPA1", sens: ["stinging", "tingling"], level: "strong", refs: ["shusterman2003co2", "wang2010co2"] }
 };
 
 // Triggers that are not aroma notes on the wheel but are felt anyway. They can
@@ -7655,7 +7712,8 @@ const IRRITANT_EXTRAS = [
   { id: "vinegar",   label: "Acetic acid (vinegar)",  agent: "acetic acid", channel: "acid-sensing channels incl. TRPV1", sens: ["stinging"], level: "moderate", refs: ["caterina1997"] },
   { id: "camphor",   label: "Camphor",                agent: "camphor", channel: "TRPV3 / TRPA1", sens: ["cooling", "warming"], level: "moderate", refs: ["xu2005camphor"] },
   { id: "menthol",   label: "Pure menthol",           agent: "menthol", channel: "TRPM8", sens: ["cooling"], level: "strong", refs: ["mckemy2002"] },
-  { id: "carbonation", label: "Carbonation (CO₂)",    agent: "dissolved CO₂", channel: "TRPA1", sens: ["stinging"], level: "moderate", refs: ["wang2010co2"] },
+  // Now a wheel note. Kept so saved and shared tastings that used it still open.
+  { id: "carbonation", onWheel: true, label: "Carbonation (CO₂)", agent: "dissolved CO₂", channel: "TRPA1", sens: ["stinging"], level: "moderate", refs: ["wang2010co2"] },
   { id: "ethanol",   label: "Ethanol",                agent: "ethanol", channel: "TRPV1", sens: ["warming"], level: "moderate", refs: [] }
 ];
 const IRRITANT_EXTRA_BY_ID = Object.fromEntries(IRRITANT_EXTRAS.map(x => [x.id, x]));
@@ -7850,6 +7908,8 @@ const ORIGIN_REFERENCES = {
   fuller2007oldworld: { authors: "Fuller, D.Q.", year: 2007, title: "Contrasting patterns in crop domestication and domestication rates: recent archaeobotanical insights from the Old World.", journal: "Annals of Botany", volume: "100", issue: "5", pages: "903–924" },
   manning2011millet: { authors: "Manning, K., Pelling, R., Higham, T., Schwenniger, J.L., & Fuller, D.Q.", year: 2011, title: "4500-year old domesticated pearl millet (Pennisetum glaucum (L.) R. Br.) from the Tilemsi Valley, Mali: new insights into an alternative cereal domestication pathway.", journal: "Journal of Archaeological Science", volume: "38", issue: "2", pages: "312–322" },
   jarvis2017quinoa: { authors: "Jarvis, D.E., Ho, Y.S., Lightfoot, D.J., et al.", year: 2017, title: "The genome of Chenopodium quinoa.", journal: "Nature", volume: "542", issue: "7641", pages: "307–312" },
+  rodriguez2025hircinum: { authors: "Rodriguez, J., Quipildor, V.B., Giamminola, E.M., et al.", year: 2025, title: "Climate links leaf shape variation and functional strategies in quinoa's wild ancestor.", journal: "AoB PLANTS", volume: "17", issue: "5", pages: "plaf049" },
+  rafik2021quinoa: { authors: "Rafik, S., Rahmani, M., Choukr-Allah, R., et al.", year: 2021, title: "Techno-economic assessment of quinoa production and transformation in Morocco.", journal: "Environmental Science and Pollution Research", volume: "28", issue: "34", pages: "46781–46796" },
   wang2018mandarin: { authors: "Wang, L., He, F., Huang, Y., et al.", year: 2018, title: "Genome of wild mandarin and domestication history of mandarin.", journal: "Molecular Plant", volume: "11", issue: "8", pages: "1024–1037" },
   fairchild1938meyer: { type: "book", authors: "Fairchild, D.", year: 1938, title: "The World Was My Garden: Travels of a Plant Explorer.", publisher: "Charles Scribner's Sons", note: "Memoir by Meyer's USDA supervisor documenting Frank N. Meyer's 1905-1918 plant-collecting expeditions through China, including the 1908 discovery of the dwarf lemon that bears his name." },
   ferrari1646orange: { type: "historical", authors: "Ferrari, G.B.", year: 1646, title: "Hesperides, sive de malorum aureorum cultura et usu libri quatuor", note: "Botanical treatise describing red-fleshed oranges observed via Mediterranean trade routes; the earliest known written reference to what would become the blood orange." },
@@ -7881,6 +7941,7 @@ const GUIDE_MOUTH = [
   { key: "pucker",  label: "Puckering / drying",         notes: ["grape", "winey", "woody", "tobacco", "berry"] },
   { key: "cooling", label: "Cooling",                    notes: ["mint", "eucalyptus"] },
   { key: "warming", label: "Warming / tingly heat",      notes: ["pepper", "ginger", "cinnamon", "clove", "wasabi", "horseradish"] },
+  { key: "fizzy",   label: "Fizzy / prickly",            notes: ["carbonation"] },
   { key: "creamy",  label: "Rich / creamy",              notes: ["buttery", "vanilla", "coconut"] }
 ];
 
@@ -7977,13 +8038,15 @@ const NOTE_ICONS = {
   winey:"🍷", buttery:"🧈", yeasty:"🍞", sulfury:"🥚", cardboard:"📦", cheesy:"🧀",
   sweaty:"🧦", musty:"🍂", skunky:"🦨", miso:"🍜", soysauce:"🍶",
   // Vegetal
-  sugarcane:"🎋", beetsugar:"🫜", greentea:"🍵", hojicha:"🫖", brownsugar:"🥄", molasses:"🫙", roastedonion:"🧅", roastedcarrot:"🥕", onion:"🧅", redonion:"🧅", whiteonion:"🧅", sweetonion:"🧅", greenonion:"🧅",
+  sugarcane:"🌾", beetsugar:"🫜", greentea:"🍵", hojicha:"🫖", brownsugar:"🥄", molasses:"🫙", roastedonion:"🧅", roastedcarrot:"🥕", onion:"🧅", redonion:"🧅", whiteonion:"🧅", sweetonion:"🧅", greenonion:"🧅",
   garlic:"🧄", celery:"🥬", carrot:"🥕", beet:"🫜", olive:"🫒", tomato:"🍅", arugula:"🥬",
   lettuce:"🥬", romaine:"🥬", iceberg:"🥬", cabbage:"🥬", potato:"🥔",
-  brusselssprouts:"🥬", sweetpotato:"🍠", ube:"🍠", taro:"🥔", wasabi:"🌿", horseradish:"🌿", kelp:"🌊"
+  brusselssprouts:"🥬", sweetpotato:"🍠", ube:"🍠", taro:"🥔", wasabi:"🌿", horseradish:"🌿", kelp:"🌊",
+  // Other
+  carbonation:"🫧"
 };
 const GROUP_ICON = { fruity:"🍑", floral:"🌸", roasted:"☕", spice:"🧂", herbal:"🌿", earthy:"🌾", nutty:"🥜",
-  sweet:"🍬", fermented:"🫧", vegetal:"🥬" };
+  sweet:"🍬", fermented:"🫧", vegetal:"🥬", other:"✨" };
 function noteIcon(n) {
   const note = typeof n === "string" ? NOTE_BY_ID[n] : n;
   if (!note) return "";
@@ -8013,7 +8076,7 @@ const CLASS_ICON = {
   "lactone":"🥥", "phenolic-aldehyde":"🍦", "aldehyde":"🍃", "ketone":"🧈",
   "norisoprenoid":"🌹", "phenol":"💨", "alcohol":"🍄", "phenylpropene":"⭐",
   "pyranone":"🍯", "pyrroline":"🍿", "acid":"🧀", "haloanisole":"📦",
-  "sulfide":"🧅", "thiazole":"🍅", "isothiocyanate":"🌶️", "furanone":"🍓"
+  "sulfide":"🧅", "thiazole":"🍅", "isothiocyanate":"🌶️", "furanone":"🍓", "inorganic-acid":"🫧"
 };
 function classIcon(cls) { return CLASS_ICON[cls] || "🧪"; }
 
@@ -8530,6 +8593,7 @@ function taxonomyTastingCoverageText() {
   const placed = active.filter(isTaxonomyTreeNote);
   const omitted = active.filter(note => !isTaxonomyTreeNote(note));
   const omittedText = omitted.map(note => {
+    if (note.group === "other") return `${note.label} is a sensation and not an organism`;
     if (note.taxonBucket === "process") return `${note.label} is a process or fault descriptor`;
     if (note.taxonBucket === "umbrella") return `${note.label} spans multiple plant families`;
     return `${note.label} has no organism branch here`;
@@ -8666,6 +8730,9 @@ svg.call(wheelZoom).on("dblclick.zoom", null);
 
 function layout() {
   const prevCX = CX, prevCY = CY, prevR = R_COMPOUND_MAX;
+  // Hidden behind the Map or Tree the wheel measures 0 x 0. Laying it out then
+  // would collapse every dot onto one point, so keep the last good layout.
+  if (prevR > 0 && !(wheelEl.clientWidth && wheelEl.clientHeight)) return;
   W = wheelEl.clientWidth; H = wheelEl.clientHeight;
   CX = W / 2; CY = H / 2;
   // On a phone the ring owns a clear window of the band: everything the page
@@ -9868,7 +9935,7 @@ const CLASS_KEY_HINT = {
   "norisoprenoid": "violet, cooked apple", "phenol": "smoky, clove", "alcohol": "mushroom, forest floor",
   "phenylpropene": "anise, clove, warm spice", "pyranone": "caramel, honey", "pyrroline": "popcorn, bread crust",
   "acid": "cheesy, sharp, sour", "haloanisole": "musty, cork taint", "sulfide": "cooked onion or corn",
-  "thiazole": "tomato", "isothiocyanate": "mustard, wasabi heat", "furanone": "strawberry, sweet caramel"
+  "thiazole": "tomato", "isothiocyanate": "mustard, wasabi heat", "furanone": "strawberry, sweet caramel", "inorganic-acid": "fizz, prickle"
 };
 const classKeyBody = document.getElementById("class-key-body");
 const classKeyToggle = document.getElementById("class-key-toggle");
@@ -10841,7 +10908,7 @@ function buildSenseTracker() {
   const addLab = document.createElement("div"); addLab.className = "sense-sub";
   addLab.textContent = "Add a trigger that isn't a wheel note";
   const add = document.createElement("div"); add.className = "sense-add";
-  IRRITANT_EXTRAS.filter(x => !state.sensations["x:" + x.id]).forEach(x => {
+  IRRITANT_EXTRAS.filter(x => !x.onWheel && !state.sensations["x:" + x.id]).forEach(x => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "delivery-opt"; b.textContent = "＋ " + x.label;
     b.addEventListener("click", () => { senseRecord("x:" + x.id); buildSenseTracker(); });
@@ -11789,7 +11856,7 @@ function renderFamilyDetail(familyName) {
       <p class="family-trait">${trait}</p>
     </div>` : ""}
     <div class="section">
-      <div class="section-title">Notes we support here (${members.length})</div>
+      <div class="section-title">Aroma notes in this family: ${members.length}</div>
       <ul class="taxon-sibling-list">
         ${members.map(m => `<li><span class="detail-icon" aria-hidden="true">${noteIcon(m)}</span> <button type="button" class="note-name view-note" data-note="${m.id}" title="Open this note's detail">${m.label}</button> <span style="font-size:10px; color:var(--ink-dim);">· ${GROUP_BY_ID[m.group].label}</span></li>`).join("")}
       </ul>
@@ -12015,7 +12082,7 @@ const CLASS_CHARACTER = {
   pyrroline: "popcorn, toasted-rice", acid: "sour, cheesy, funky",
   haloanisole: "musty, corked", sulfide: "cooked-vegetable, savory",
   thiazole: "green-tomato, roasty", isothiocyanate: "mustard, wasabi, pungent",
-  furanone: "caramel, strawberry, sweet"
+  furanone: "caramel, strawberry, sweet", "inorganic-acid": "prickly, fizzy, sharp"
 };
 // Semantic slot groups reused across combos (any one member satisfies the slot).
 const _CITRUS = ["lemon","lime","orange","grapefruit","mandarin","bergamot","yuzu","meyerlemon","bloodorange"];
@@ -17186,9 +17253,11 @@ function setWorkspace(mode) {
     _preTreeDetailHidden = null;
     applyPaneState();
   }
-  if (mode === "wheel") setView("dashboard");   // wheel workspace: notes, wheel and compounds all on screen
   document.body.classList.toggle("origins-mode", mode === "map");
   document.body.classList.toggle("taxonomy-mode", mode === "tree");
+  // Notes, wheel and compounds all on screen. This lays the wheel out, so it has
+  // to run after the classes above make the wheel visible again.
+  if (mode === "wheel") setView("dashboard");
   syncTaxonomySheetState();
   document.getElementById("origins-view").hidden = mode !== "map";
   document.getElementById("origins-detail-panel").hidden = true;
@@ -19897,6 +19966,7 @@ function buildTaxonomyOak(svg) {
       labels.push({ kind: "species", order, text: s.name, x: s.at.x, y: s.at.y, px: 10, gap: 10 }));
   })));
   labels.forEach(l => { l.w = oakTextWidth(l.text, l.px, 700) + 6; });
+  oak.leaders = scene.append("path").attr("class", "tx-oak-leaders").attr("aria-hidden", "true");
   oak.labelSel = scene.append("g").attr("aria-hidden", "true")
     .selectAll("text").data(labels).join("text")
     .attr("class", l => `tx-oak-label tx-oak-label-${l.kind}`).style("font-size", l => `${l.px}px`)
@@ -19927,8 +19997,9 @@ function placeTaxonomyOakLabels() {
   const clear = (r, boxes) => !boxes.some(q =>
     Math.abs(q.cx - r.cx) < (q.w + r.w) / 2 && Math.abs(q.cy - r.cy) < (q.h + r.h) / 2);
   // In a focused bough, labels also try to stay off the bubbles themselves.
+  // A name touching another note's bubble would read as that note's name.
   const bubbles = focus ? [...taxonomyOak.spots].filter(([node, p]) => node.data.noteId && p.order?.node === focus)
-    .map(([, p]) => ({ cx: (p.x - v.x) * s, cy: (p.y - v.y) * s, w: 22 * s, h: 22 * s })) : [];
+    .map(([, p]) => ({ cx: (p.x - v.x) * s, cy: (p.y - v.y) * s, w: 22 * s + 10, h: 22 * s })) : [];
   taxonomyOak.labelSel.data().map((l, i) => ({ l, i, p: priority(l) })).sort((a, b) => a.p - b.p || a.i - b.i)
     .forEach(({ l }) => {
       if (!forced(l) && (l.kind === "order" && !taxonomyLayerVisibility.orderNames
@@ -19938,6 +20009,10 @@ function placeTaxonomyOakLabels() {
       const out = l.x < 0 ? -1 : 1, beside = gap + l.w / 2, over = gap + h / 2, half = l.w / 2;
       const at = l.kind === "trunk" ? [[0, 0]]
         : l.kind === "scene" ? [[0, l.y > 40 ? -over : over], [0, l.y > 40 ? over : -over], [out * beside, 0], [-out * beside, 0]]
+        // A note's name sits level with its bubble, or centered over or under it.
+        : l.kind === "note" || l.kind === "leaf"
+          ? [[out * beside, 0], [-out * beside, 0], [0, -over], [0, over], [0, -over - h - 4], [0, over + h + 4],
+            [0, -over - 2 * h - 8], [0, over + 2 * h + 8]]
         : [[out * beside, 0], [0, -over], [0, over], [-out * beside, 0],
           [out * half, -over], [-out * half, -over], [out * half, over], [-out * half, over]];
       if (l.kind === "order") [[.5, -2.6], [.5, 2.6], [-.5, -2.6], [-.5, 2.6], [1, -1.6], [1, 1.6]]
@@ -19951,6 +20026,14 @@ function placeTaxonomyOakLabels() {
       placed.push(fit);
       spot.set(l, fit);
     });
+  // A name that had to move a row away gets a short line back to its bubble.
+  taxonomyOak.leaders.attr("d", [...spot].map(([l, p]) => {
+    if (l.kind !== "note" && l.kind !== "leaf") return "";
+    const x = (l.x - v.x) * s, dy = p.cy - (l.y - v.y) * s, edge = l.gap * s;
+    if (Math.abs(p.cx - x) > 1 || Math.abs(dy) < edge + p.h * 1.5) return "";
+    const way = Math.sign(dy);
+    return `M${(x / s + v.x).toFixed(1)},${(l.y + way * 12).toFixed(1)}V${((p.cy - way * p.h / 2) / s + v.y).toFixed(1)}`;
+  }).join("") || null);
   taxonomyOak.labelSel.style("display", l => spot.has(l) ? null : "none")
     .attr("transform", l => {
       const p = spot.get(l);
@@ -20075,13 +20158,14 @@ function updateTaxonomyOak(svg) {
     ? [...spots].find(([d, s]) => s.rank === "family" && d.data.name === state.selectedFamily) : null;
   const lit = new Set(selected ? [...spots.get(selected).chain, selected]
     : family ? [family[1].order.node, family[0]] : focus ? [focus] : []);
+  const mine = new Set([...spots].filter(([d, s]) => s.order && d.data.noteId && hasAnyEntry(d.data.noteId)).map(([, s]) => s.order.node));
   nodeSel.attr("class", d => {
     const spot = spots.get(d), id = d.data.noteId;
     return `tx-node tx-${spot.rank}${id ? " tx-leaf" : ""}${spot.leaf ? " tx-oak-leaf" : ""}${spot.scene ? " tx-oak-scene" : ""}`
       + `${id && hasAnyEntry(id) ? " tx-tasted" : ""}${d === selected ? " tx-selected" : ""}`
       + `${lit.has(d) ? " tx-path" : ""}${d === focus ? " tx-branch-focus" : ""}`
       + `${id && taxonomyCompareIds[0] === id ? " tx-compare-a" : ""}${id && taxonomyCompareIds[1] === id ? " tx-compare-b" : ""}`
-      + `${focus && spot.order && spot.order.node !== focus ? " tx-oak-away" : ""}`;
+      + `${focus && spot.order && spot.order.node !== focus ? " tx-oak-away" : ""}${spot.order && mine.has(spot.order.node) ? " tx-oak-mine" : ""}`;
   }).attr("aria-label", d => {
     const spot = spots.get(d), total = countTaxonomyLeaves(d), tasted = countTastedLeaves(d);
     const count = `${total} flavor note${total === 1 ? "" : "s"}${tasted ? `, ${tasted} tasted` : ""}`;
@@ -20097,8 +20181,8 @@ function updateTaxonomyOak(svg) {
   nodeSel.filter(d => d.data.noteId).select(".tx-node-core")
     .style("fill", d => groupColor(NOTE_BY_ID[d.data.noteId].group));
   svg.selectAll(".tx-link").classed("tx-path", b => b.keys.some(k => lit.has(k)))
-    .classed("tx-oak-away", b => !!focus && b.order.node !== focus);
-  svg.selectAll(".tx-oak-foliage").classed("tx-oak-away", o => !!focus && o.node !== focus);
+    .classed("tx-oak-away", b => !!focus && b.order.node !== focus).classed("tx-oak-mine", b => mine.has(b.order.node));
+  svg.selectAll(".tx-oak-foliage").classed("tx-oak-away", o => !!focus && o.node !== focus).classed("tx-oak-mine", o => mine.has(o.node));
   taxonomyOak.labelSel.classed("tx-oak-tasted", l => !!l.node?.data.noteId && hasAnyEntry(l.node.data.noteId))
     .classed("tx-oak-lit", l => !!l.node && lit.has(l.node));
 
