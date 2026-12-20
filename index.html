@@ -5448,7 +5448,7 @@ const NOTES = [
   // once refined it is the same molecule, sucrose, so it carries the same
   // honest "no odorant" treatment. No study of its trace aroma was found.
   { id: "beetsugar",   label: "Beet sugar",         group: "sweet",    common: true,  genus: "Beta", family: "Amaranthaceae", order: "Caryophyllales", species: "Beta vulgaris", leafKind: "preparation",
-    noCompoundNote: "Refined beet sugar is chemically the same sucrose as refined cane sugar and has almost no aroma of its own, so no odorant is linked here. No study of its trace aroma was found. What you notice is sweetness, which is a taste, not a smell." },
+    evidenceNote: "Refined beet sugar is the same sucrose as cane sugar, and a clean batch has almost no smell. These links describe the faint earthy, sour smell that some batches of beet sugar keep. Most of what you notice is sweetness, which is a taste." },
   // fermented — virtually all of these are chemical/microbial process or
   // fault descriptors rather than a single organism's flavor identity; see
   // the repo's design notes for the reasoning behind each "process" call here.
@@ -5530,13 +5530,14 @@ const NOTES = [
   { id: "tartcherry", label: "Tart cherry", group: "fruity", common: true, subOf: "cherry", genus: "Prunus", family: "Rosaceae", order: "Rosales", species: "Prunus cerasus" },
   { id: "whitepeach", label: "White peach", group: "fruity", common: true, subOf: "stonefruit", genus: "Prunus", family: "Rosaceae", order: "Rosales", species: "Prunus persica", leafKind: "variety" },
   { id: "apricot", label: "Apricot", group: "fruity", common: true, genus: "Prunus", family: "Rosaceae", order: "Rosales", species: "Prunus armeniaca" },
-  { id: "prune", label: "Prune", group: "fruity", common: true, genus: "Prunus", family: "Rosaceae", order: "Rosales", species: "Prunus domestica", leafKind: "preparation", noCompoundNote: "A prune is a dried European plum. No study that ties its smell to a compound was confirmed, so none is linked here." },
+  { id: "prune", label: "Prune", group: "fruity", common: true, genus: "Prunus", family: "Rosaceae", order: "Rosales", species: "Prunus domestica", leafKind: "preparation", evidenceNote: "The prune study behind these links was read through its summary and a later review that names its compounds. The full paper has not been checked yet." },
   { id: "concord", label: "Concord grape", group: "fruity", common: true, genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis labrusca" },
   { id: "blackraisin", label: "Black raisin", group: "fruity", common: true, genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation" },
   { id: "goldenraisin", label: "Golden raisin", group: "fruity", common: true, genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation" },
   { id: "pricklypear", label: "Prickly pear", group: "fruity", common: true, genus: "Opuntia", family: "Cactaceae", order: "Caryophyllales", species: "Opuntia ficus-indica" },
-  { id: "dragonfruit", label: "Pink dragon fruit", group: "fruity", common: true, genus: "Selenicereus", family: "Cactaceae", order: "Caryophyllales", species: "Selenicereus undatus" },
-  { id: "huckleberry", label: "Huckleberry", group: "fruity", common: true, genus: "Vaccinium", family: "Ericaceae", order: "Ericales", species: "Vaccinium membranaceum", noCompoundNote: "No aroma study of the western huckleberry was found, so no compound is linked. Blueberry is its close relative." },
+  { id: "dragonfruit", label: "Pink dragon fruit", group: "fruity", common: true, genus: "Selenicereus", family: "Cactaceae", order: "Caryophyllales", species: "Selenicereus undatus",
+    evidenceNote: "Measured in pink-skinned fruit with white flesh. Pink-skinned fruit with red flesh has its own mix." },
+  { id: "huckleberry", label: "Huckleberry", group: "fruity", common: true, genus: "Vaccinium", family: "Ericaceae", order: "Ericales", species: "Vaccinium membranaceum", evidenceNote: "No aroma study of the western huckleberry was found. These links are borrowed from the wild lowbush blueberry, a close relative in the same genus. Huckleberry may smell different." },
   { id: "kiwi", label: "Kiwi", group: "fruity", common: true, genus: "Actinidia", family: "Actinidiaceae", order: "Ericales", species: "Actinidia chinensis" },
   { id: "blueraspberry", label: "Blue raspberry flavor", group: "fruity", common: true, taxonBucket: "process",
     evidenceNote: "These links come from one commercial blue raspberry flavor, using its safety data sheet and the seller's component list. The list is an approximation from GC/MS. Benzyl alcohol is the largest ingredient, and it has only a faint smell, so it is not linked here. Ethyl acetate is listed too, and this app does not have it yet. Other makers use other recipes." },
@@ -5557,13 +5558,13 @@ const NOTES = [
   { id: "dill", label: "Dill", group: "herbal", common: true, genus: "Anethum", family: "Apiaceae", order: "Apiales", species: "Anethum graveolens" },
   { id: "fennel", label: "Fennel", group: "herbal", common: true, genus: "Foeniculum", family: "Apiaceae", order: "Apiales", species: "Foeniculum vulgare" },
   { id: "hay", label: "Hay", group: "herbal", common: true, genus: "Anthoxanthum", family: "Poaceae", order: "Poales", species: "Anthoxanthum odoratum" },
-  { id: "marshmallowroot", label: "Marshmallow root", group: "herbal", common: true, genus: "Althaea", family: "Malvaceae", order: "Malvales", species: "Althaea officinalis", leafKind: "part", noCompoundNote: "No aroma study of marshmallow root was found, so no compound is linked. The sweet called marshmallow is now usually made without the plant." },
-  { id: "bitters", label: "Bitters", group: "herbal", common: true, taxonBucket: "process", noCompoundNote: "Bitters are blends, and each maker keeps its own recipe. Much of what you notice is bitterness, which is a taste. No analysis of their smell was found, so no compound is linked." },
+  { id: "marshmallowroot", label: "Marshmallow root", group: "herbal", common: true, genus: "Althaea", family: "Malvaceae", order: "Malvales", species: "Althaea officinalis", leafKind: "part", evidenceNote: "No aroma study of the root was found. These links come from the dried flowers of the same plant, so the root may smell different. The sweet called marshmallow is now usually made without the plant." },
+  { id: "bitters", label: "Bitters", group: "herbal", common: true, taxonBucket: "process", evidenceNote: "These links come from Angostura bitters. Other makers use other recipes. Much of what you notice is bitterness, which is a taste." },
   { id: "cutgrass", label: "Cut grass", group: "earthy", common: true, subOf: "green", genus: "Poa", family: "Poaceae", order: "Poales", species: "Poa spp." },
   { id: "cedar", label: "Cedar", group: "earthy", common: true, genus: "Cedrus", family: "Pinaceae", order: "Pinales", species: "Cedrus spp." },
   { id: "sandalwood", label: "Sandalwood", group: "earthy", common: true, genus: "Santalum", family: "Santalaceae", order: "Santalales", species: "Santalum album" },
   { id: "oakbarrel", label: "Oak barrel", group: "earthy", common: true, genus: "Quercus", family: "Fagaceae", order: "Fagales", species: "Quercus spp." },
-  { id: "hickory", label: "Hickory", group: "earthy", common: true, genus: "Carya", family: "Juglandaceae", order: "Fagales", species: "Carya ovata", noCompoundNote: "No aroma study of unsmoked hickory was found, so no compound is linked. Smoked hickory has its own note." },
+  { id: "hickory", label: "Hickory", group: "earthy", common: true, genus: "Carya", family: "Juglandaceae", order: "Fagales", species: "Carya ovata", evidenceNote: "These links come from hickory nuts as they roast. No aroma study of the unsmoked wood was found. Smoked hickory has its own note." },
   { id: "moss", label: "Moss", group: "earthy", common: true, order: "Bryophyta", kingdom: "Plantae",
     evidenceNote: "Measured in Neckeropsis undulata, a moss from the Brazilian Amazon. Other mosses also give off 1-octen-3-ol, and each species has its own mix." },
   { id: "truffle", label: "Truffle", group: "earthy", common: true, genus: "Tuber", family: "Tuberaceae", order: "Pezizales", species: "Tuber spp.", kingdom: "Fungi" },
@@ -5578,7 +5579,7 @@ const NOTES = [
   { id: "smokedhickory", label: "Smoked hickory", group: "roasted", common: true, subOf: "smoky", genus: "Carya", family: "Juglandaceae", order: "Fagales", species: "Carya ovata", leafKind: "preparation" },
   { id: "bacon", label: "Bacon", group: "roasted", common: true, genus: "Sus", family: "Suidae", order: "Artiodactyla", species: "Sus scrofa domesticus", kingdom: "Animalia" },
   { id: "tar", label: "Tar", group: "roasted", common: true, taxonBucket: "process" },
-  { id: "macadamia", label: "Macadamia nut", group: "nutty", common: true, genus: "Macadamia", family: "Proteaceae", order: "Proteales", species: "Macadamia integrifolia", noCompoundNote: "The macadamia study found here follows how the nut goes stale in storage. It does not name what makes a fresh one smell like macadamia, so no compound is linked." },
+  { id: "macadamia", label: "Macadamia nut", group: "nutty", common: true, genus: "Macadamia", family: "Proteaceae", order: "Proteales", species: "Macadamia integrifolia", evidenceNote: "These links come from roasted macadamias and from macadamia oil. A raw macadamia may smell different." },
   { id: "amaretto", label: "Amaretto", group: "nutty", common: true, taxonBucket: "process",
     evidenceNote: "No study of amaretto was found, so this link comes from a study of apricot kernels, which flavor many amarettos." },
   { id: "darkchocolate", label: "Dark chocolate", group: "sweet", common: true, subOf: "chocolate", genus: "Theobroma", family: "Malvaceae", order: "Malvales", species: "Theobroma cacao", leafKind: "preparation" },
@@ -5824,6 +5825,14 @@ const COMPOUNDS = [
   { id: "rotundone", label: "Rotundone", class: "terpene", threshold: "very-low", specificity: "signature", thresholdSrc: "8 ng/L in water, 16 ng/L in red wine (Wood et al. 2008).", note: "Black pepper. A sesquiterpene that about one person in five could not smell, even at high levels." },
   { id: "tdn", label: "TDN", class: "norisoprenoid", commonName: "1,1,6-trimethyl-1,2-dihydronaphthalene", threshold: "low", specificity: "signature", thresholdSrc: "2 µg/L in wine (Sacks et al. 2012).", note: "Petrol and kerosene. It is the smell people know from aged Riesling." },
   { id: "ethguaiacol", label: "4-Ethylguaiacol", class: "phenol", threshold: "low", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Spicy and a little smoky. Brettanomyces yeast makes it in wine, and roasting makes it in coffee." },
+  { id: "ethcinn", label: "Ethyl cinnamate", class: "ester", threshold: "medium", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Sweet, fruity and balsamic, with a hint of cinnamon." },
+  { id: "dimepyr25", label: "2,5-Dimethylpyrazine", class: "pyrazine", threshold: "high", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Roasted nuts and cocoa. It forms when sugars and amino acids brown together." },
+  { id: "acetylpyrazine", label: "Acetylpyrazine", class: "pyrazine", threshold: "medium", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Popcorn and roasted nuts." },
+  { id: "methylbutanal3", label: "3-Methylbutanal", class: "aldehyde", threshold: "low", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Malty and a little like chocolate. Roasting makes it from the amino acid leucine." },
+  { id: "nonanal", label: "Nonanal", class: "aldehyde", threshold: "low", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Waxy, citrus-like and a little soapy. It forms as oils rich in oleic acid oxidize." },
+  { id: "octanal", label: "Octanal", class: "aldehyde", threshold: "low", specificity: "shared", thresholdSrc: "0.0007 µg/g, as listed by Ba et al. 2026.", note: "Orange peel, with a fatty edge." },
+  { id: "octenal2", label: "(E)-2-Octenal", class: "aldehyde", threshold: "low", specificity: "shared", thresholdSrc: "0.003 µg/g, as listed by Ba et al. 2026.", note: "Green, fatty and grassy." },
+  { id: "nonenone1", label: "1-Nonen-3-one", class: "ketone", threshold: "very-low", specificity: "shared", thresholdSrc: "0.000001 µg/g, as listed by Ba et al. 2026.", note: "Earthy and mushroom-like. People can smell it in tiny amounts." },
 ];
 
 // Edges: note -> compound, weight 0..1 (strength of association), with citation
@@ -6240,6 +6249,38 @@ const EDGES = [
   { note: "pricklypear", cpd: "hex2enal", w: 0.50, cite: "Andreu-Coll et al. 2020 (2-hexenal in the pulp)." },
   { note: "pricklypear", cpd: "limonene", w: 0.30, cite: "Andreu-Coll et al. 2020 (limonene in the pulp)." },
   { note: "dragonfruit", cpd: "hexanal", w: 0.60, cite: "Wu et al. 2022 (grassy aldehydes in white-fleshed pitaya)." },
+  // Filling gaps: beet sugar, prune, dragon fruit, huckleberry, marshmallow root, bitters, hickory, macadamia
+  { note: "beetsugar", cpd: "geosmin", w: 0.35, cite: "Marsili et al. 1994 (the earthy part of the beet sugar odor defect)." },
+  { note: "beetsugar", cpd: "butyricacid", w: 0.25, cite: "Marsili et al. 1994 (one of the acids in the beet sugar odor defect)." },
+  { note: "beetsugar", cpd: "isovalericacid", w: 0.20, cite: "Marsili et al. 1994 (one of the acids in the beet sugar odor defect)." },
+  { note: "prune", cpd: "benzald", w: 0.70, cite: "Sabarez, Price & Korth 2000 (d'Agen prunes, as listed by Jabeen & Aslam 2011)." },
+  { note: "prune", cpd: "furfural", w: 0.60, cite: "Sabarez, Price & Korth 2000 (d'Agen prunes, as listed by Jabeen & Aslam 2011)." },
+  { note: "prune", cpd: "ethcinn", w: 0.40, cite: "Sabarez, Price & Korth 2000 (d'Agen prunes, as listed by Jabeen & Aslam 2011)." },
+  { note: "dragonfruit", cpd: "nonenone1", w: 0.60, cite: "Ba et al. 2026 (the highest odor activity in pink-skinned, white-fleshed fruit)." },
+  { note: "dragonfruit", cpd: "octenal2", w: 0.50, cite: "Ba et al. 2026 (above its smell threshold in pink-skinned, white-fleshed fruit)." },
+  { note: "dragonfruit", cpd: "octanal", w: 0.40, cite: "Ba et al. 2026 (above its smell threshold in pink-skinned, white-fleshed fruit)." },
+  { note: "dragonfruit", cpd: "e2non", w: 0.50, cite: "Yang et al. 2026 (2-nonenal, the strongest contributor in both cultivars tested)." },
+  { note: "dragonfruit", cpd: "pentylfuran", w: 0.40, cite: "Yang et al. 2026 (it rose as the grassy-smelling cultivar ripened)." },
+  { note: "huckleberry", cpd: "e2mb", w: 0.65, cite: "Forney et al. 2022 (borrowed from wild lowbush blueberry, where it was the strongest smell)." },
+  { note: "huckleberry", cpd: "linalool", w: 0.45, cite: "Forney et al. 2022 (borrowed from wild lowbush blueberry)." },
+  { note: "huckleberry", cpd: "geraniol", w: 0.40, cite: "Forney et al. 2022 (borrowed from wild lowbush blueberry)." },
+  { note: "huckleberry", cpd: "hex2enal", w: 0.35, cite: "Forney et al. 2022 (borrowed from wild lowbush blueberry)." },
+  { note: "huckleberry", cpd: "hexanal", w: 0.30, cite: "Forney et al. 2022 (borrowed from wild lowbush blueberry)." },
+  { note: "huckleberry", cpd: "z3hexenal", w: 0.30, cite: "Forney et al. 2022 (borrowed from wild lowbush blueberry)." },
+  { note: "marshmallowroot", cpd: "apinene", w: 0.30, cite: "Shahsavari & Derikvand 2022 (dried marshmallow flowers, 15.50%)." },
+  { note: "marshmallowroot", cpd: "hex2enal", w: 0.25, cite: "Shahsavari & Derikvand 2022 (2-hexenal in dried marshmallow flowers, 8.48%)." },
+  { note: "marshmallowroot", cpd: "ionone", w: 0.25, cite: "Shahsavari & Derikvand 2022 (β-ionone in dried marshmallow flowers, 3.50%)." },
+  { note: "bitters", cpd: "bcaryo", w: 0.80, cite: "Johnson et al. 2019 (leaving it out changed the smell of Angostura the most)." },
+  { note: "bitters", cpd: "terpinylacetate", w: 0.70, cite: "Johnson et al. 2019 (the largest peak in Angostura)." },
+  { note: "bitters", cpd: "linalool", w: 0.65, cite: "Johnson et al. 2019 (about seven times its smell threshold in Angostura)." },
+  { note: "hickory", cpd: "acetylpyrazine", w: 0.45, cite: "Li et al. 2024 (roasted hickory nuts)." },
+  { note: "hickory", cpd: "pentylfuran", w: 0.40, cite: "Li et al. 2024 (roasted hickory nuts)." },
+  { note: "hickory", cpd: "hexanal", w: 0.35, cite: "Li et al. 2024 (roasted hickory nuts)." },
+  { note: "macadamia", cpd: "dimepyr25", w: 0.65, cite: "Zhang et al. 2026 (a key compound in roasted macadamia)." },
+  { note: "macadamia", cpd: "nonanal", w: 0.45, cite: "Zhang et al. 2026 (a key compound in roasted macadamia)." },
+  { note: "macadamia", cpd: "methylbutanal3", w: 0.40, cite: "Lan et al. 2026 (fruity and creamy in macadamia oil)." },
+  { note: "macadamia", cpd: "acetoin", w: 0.35, cite: "Lan et al. 2026 (fruity and creamy in macadamia oil)." },
+  { note: "macadamia", cpd: "dms", w: 0.25, cite: "Lan et al. 2026 (pressed macadamia oil)." },
   { note: "kiwi", cpd: "hex2enal", w: 0.75, cite: "Huang et al. 2025 (C6 aldehydes shape how kiwifruit smells)." },
   { note: "kiwi", cpd: "hexanal", w: 0.65, cite: "Huang et al. 2025 (C6 aldehydes shape how kiwifruit smells)." },
   { note: "elderflower", cpd: "roseoxide", w: 0.85, cite: "Jørgensen et al. 2000 (elderflower drink)." },
@@ -6619,6 +6660,14 @@ const COMPOUND_ORIGINS = {
   rotundone:     "Black and white peppercorns, which hold about 10,000 times more of it than a very peppery wine does. Also Shiraz grapes, and some common herbs and spices.",
   tdn:           "Riesling, where it can build up for years in the bottle. Most other wines have too little of it to smell.",
   ethguaiacol:   "Roasted coffee, some aged red wines, and Fino sherry.",
+  ethcinn: "Prunes, cinnamon.",
+  dimepyr25: "Roasted macadamias and other roasted nuts.",
+  acetylpyrazine: "Roasted hickory nuts and pecans.",
+  methylbutanal3: "Macadamia oil, malt, cocoa.",
+  nonanal: "Roasted macadamias, citrus peel.",
+  octanal: "Dragon fruit, orange peel.",
+  octenal2: "Dragon fruit.",
+  nonenone1: "Dragon fruit.",
 };
 
 // Where people first grew, made or used each note. lat/lon mark the region
@@ -8597,6 +8646,16 @@ const REFERENCES = {
   "cepeda2018cake": { authors: "Cepeda-Vázquez, M., Rega, B., Descharles, N., & Camel, V.", year: 2018, title: "How ingredients influence furan and aroma generation in sponge cake", journal: "Food Chemistry", volume: "245", pages: "1025–1033", doi: "10.1016/j.foodchem.2017.11.069" },
   "cameleyre2020whisky": { authors: "Cameleyre, M., Madrelle, V., Lytra, G., & Barbe, J.-C.", year: 2020, title: "Impact of Whisky Lactone Diastereoisomers on Red Wine Fruity Aromatic Expression in Model Solution", journal: "Journal of Agricultural and Food Chemistry", volume: "68", issue: "39", pages: "10808–10814", doi: "10.1021/acs.jafc.0c04200" },
   "neiens2018hops": { authors: "Neiens, S.D., & Steinhaus, M.", year: 2018, title: "Odor-Active Compounds in the Special Flavor Hops Huell Melon and Polaris", journal: "Journal of Agricultural and Food Chemistry", volume: "66", issue: "6", pages: "1452–1460", doi: "10.1021/acs.jafc.7b05859" },
+  "marsili1994beet": { authors: "Marsili, R.T., Miller, N., Kilmer, G.J., & Simmons, R.E.", year: 1994, title: "Identification and quantitation of the primary chemicals responsible for the characteristic malodor of beet sugar by purge and trap GC-MS-OD techniques", journal: "Journal of Chromatographic Science", volume: "32", issue: "5", pages: "165–171" },
+  "sabarez2000prune": { authors: "Sabarez, H.T., Price, W.E., & Korth, J.", year: 2000, title: "Volatile changes during dehydration of d'Agen prunes", journal: "Journal of Agricultural and Food Chemistry", volume: "48", issue: "5", pages: "1838–1842", doi: "10.1021/jf990553x" },
+  "ba2026pitaya": { authors: "Ba, L., Long, X., Luo, C., Cao, S., & Luo, D.", year: 2026, title: "Integrating E-nose, GC-MS, and UHPLC-MS/MS to Characterize Flavor-Related Chemical Differences Among Pitaya Varieties", journal: "Plants", volume: "15", issue: "22", pages: "3564", doi: "10.3390/plants15223564" },
+  "yang2026pitaya": { authors: "Yang, Z.-J., Chen, J.-D., Li, J.-C., Huang, S.-Y., Yang, M.-T., Su, H.-H., & Sun, Q.-M.", year: 2026, title: "Comparative Analysis of Volatile Organic Compounds in Herbaceous and Fruity Pitaya (Selenicereus undatus) Cultivars During Ripening via GC × GC-TOF-MS", journal: "Foods", volume: "15", issue: "21", pages: "3917", doi: "10.3390/foods15213917" },
+  "forney2022lowbush": { authors: "Forney, C.F., Qiu, S., Jordan, M.A., McCarthy, D., & Fillmore, S.", year: 2022, title: "Comparison of Volatile Compounds Contributing to Flavor of Wild Lowbush (Vaccinium augustifolium) and Cultivated Highbush (Vaccinium corymbosum) Blueberry Fruit Using Gas Chromatography-Olfactometry", journal: "Foods", volume: "11", issue: "16", pages: "2516", doi: "10.3390/foods11162516" },
+  "shahsavari2022althaea": { authors: "Shahsavari, S., & Derikvand, Z.", year: 2022, title: "Extraction and Identification of Compounds of Althaea officinalis L. and Anchusa italica Retz. Native to Ilam Province by Using HS-SPME, GC-MS, and FTIR, and Study of Their Antioxidant Capacity", journal: "Progress in Chemical and Biochemical Research", volume: "5", issue: "4", pages: "338–350", doi: "10.22034/pcbr.2022.351031.1228" },
+  "johnson2019bitters": { authors: "Johnson, A.J., Hjelmeland, A.K., Heymann, H., & Ebeler, S.E.", year: 2019, title: "GC-Recomposition-Olfactometry (GC-R) and multivariate study of three terpenoid compounds in the aroma profile of Angostura bitters", journal: "Scientific Reports", volume: "9", issue: "1", pages: "7633", doi: "10.1038/s41598-019-44064-y" },
+  "li2024hickory": { authors: "Li, Y., et al.", year: 2024, title: "Comparative analysis of aroma profiles in walnut, pecan and hickory nuts during the roasting process using E-nose, HS-SPME-GC-MS, and HS-GC-IMS", journal: "LWT", volume: "210", pages: "116810", doi: "10.1016/j.lwt.2024.116810" },
+  "zhang2026macadamia": { authors: "Zhang, X., Yu, X., Hu, R., Zhang, J., & Dong, W.", year: 2026, title: "Effects of different roasting temperatures on the flavor characteristics of shelled macadamia kernels: Analysis based on HS-GC-IMS and HS-SPME-GC-MS", journal: "Food Research International", volume: "232", pages: "118878", doi: "10.1016/j.foodres.2026.118878" },
+  "lan2026macadamia": { authors: "Lan, X., Xu, W., Miao, F., Fu, J., Wei, Y., Huang, K., et al.", year: 2026, title: "Aqueous enzymatic extraction of macadamia oil: Effects on physicochemical properties, composition and antioxidant activity", journal: "Food Chemistry: X", volume: "36", pages: "103974", doi: "10.1016/j.fochx.2026.103974" },
   "ou2024hops": { authors: "Ou, Z., Chang, S., Li, S., Tan, Y., Zhou, Y., & Pang, X.", year: 2024, title: "Characterization of the key aroma compounds in different varieties of hops by application of the Sensomics approach", journal: "Food Chemistry", volume: "460", issue: "Pt 2", pages: "140448", doi: "10.1016/j.foodchem.2024.140448" },
   "kishimoto2006hops": { authors: "Kishimoto, T., Wanikawa, A., Kono, K., & Shibata, K.", year: 2006, title: "Comparison of the odor-active compounds in unhopped beer and beers hopped with different hop varieties", journal: "Journal of Agricultural and Food Chemistry", volume: "54", issue: "23", pages: "8855–8861", doi: "10.1021/jf061342c" },
   "kishimoto2008hops": { authors: "Kishimoto, T., Kobayashi, M., Yako, N., Iida, A., & Wanikawa, A.", year: 2008, title: "Comparison of 4-mercapto-4-methylpentan-2-one contents in hop cultivars from different growing regions", journal: "Journal of Agricultural and Food Chemistry", volume: "56", issue: "3", pages: "1051–1057", doi: "10.1021/jf072173e" },
@@ -8765,6 +8824,16 @@ const CITE_TO_REF = [
   ["Gecer 2022", "gecer2022lilac"],
   ["Freidig & Goldman 2014", "freidig2014beet"],
   ["Neiens & Steinhaus 2018", "neiens2018hops"],
+  ["Marsili et al. 1994", "marsili1994beet"],
+  ["Sabarez, Price & Korth 2000", "sabarez2000prune"],
+  ["Ba et al. 2026", "ba2026pitaya"],
+  ["Yang et al. 2026", "yang2026pitaya"],
+  ["Forney et al. 2022", "forney2022lowbush"],
+  ["Shahsavari & Derikvand 2022", "shahsavari2022althaea"],
+  ["Johnson et al. 2019", "johnson2019bitters"],
+  ["Li et al. 2024 (roasted hickory", "li2024hickory"],
+  ["Zhang et al. 2026 (a key compound in roasted macadamia", "zhang2026macadamia"],
+  ["Lan et al. 2026", "lan2026macadamia"],
   ["Ou et al. 2024 (six hop", "ou2024hops"],
   ["Kishimoto et al. 2006", "kishimoto2006hops"],
   ["Kishimoto et al. 2008", "kishimoto2008hops"],
@@ -9577,9 +9646,25 @@ function effectiveNoteSignal(noteId, cpdId) {
   let total = noteSignal(noteId);
   varietalChildrenOf(noteId).forEach(c => {
     const childHasOwnEdge = (NOTE_EDGES[c.id] || []).some(e => e.cpd === cpdId);
-    if (!childHasOwnEdge) total += noteSignal(c.id);
+    if (!childHasOwnEdge && isNoteScoreable(c.id)) total += noteSignal(c.id);
   });
   return total;
+}
+
+// The same inheritance seen from the note's side: its own edges, plus any of its
+// parent's edges it has no version of. Each edge's `note` is the note itself, so
+// a line or a float home always starts from the note that was really entered,
+// never from a parent that is not on the wheel.
+function noteProfileEdges(noteId) {
+  const own = NOTE_EDGES[noteId] || [];
+  const parent = NOTE_BY_ID[noteId].subOf;
+  if (!parent || !isNoteScoreable(parent)) return own;
+  const has = new Set(own.map(e => e.cpd));
+  return own.concat((NOTE_EDGES[parent] || []).filter(e => !has.has(e.cpd)).map(e => ({ ...e, note: noteId })));
+}
+// Every note-to-compound link in play right now, one set per entered note.
+function activeNoteEdges() {
+  return NOTES.filter(n => isNoteVisible(n.id) && noteSignal(n.id) > 0).flatMap(n => noteProfileEdges(n.id));
 }
 
 // Count entries for a tagged phase (used by legend counts; default-phase
@@ -10890,24 +10975,11 @@ function seedFloatAtHome(d) {
   else { d.x = CX + jit(); d.y = CY + jit(); }
   d.vx = 0; d.vy = 0;
 }
-// Count the distinct notes in the CURRENT tasting that support a compound.
-// Varietals inherit a parent's base profile exactly as effectiveNoteSignal()
-// does, but still count as their own entered note: Lemon + Yuzu is two pieces
-// of culinary evidence even when Yuzu reaches a shared compound through Lemon.
-function compoundActiveSupportNoteIds(cpdId) {
-  const supporting = [];
-  NOTES.forEach(note => {
-    if (!isNoteVisible(note.id) || noteSignal(note.id) <= 0) return;
-    const direct = (NOTE_EDGES[note.id] || []).some(edge => edge.cpd === cpdId);
-    if (direct) { supporting.push(note.id); return; }
-    if (!note.subOf) return;
-    const inherited = (NOTE_EDGES[note.subOf] || []).some(edge => edge.cpd === cpdId);
-    if (inherited) supporting.push(note.id);
-  });
-  return supporting;
-}
 function computeFloatHomes() {
   updateCollideScale();
+  // Varieties inherit their parent's shared compounds here but still count as
+  // their own note: Lemon + Yuzu is two pieces of evidence for a shared compound.
+  const activeEdges = activeNoteEdges();
   if (inChemistry()) {
     // node is a NOTE; home is among its compounds' fixed class-arc anchors,
     // weighted purely by edge strength so the placement is stable (a note
@@ -10915,7 +10987,7 @@ function computeFloatHomes() {
     // user has actually entered; the rest stay parked near center.
     floatNodes().forEach(node => {
       let wx = 0, wy = 0, wsum = 0;
-      if (noteSignal(node.id) > 0) NOTE_EDGES[node.id].forEach(e => {
+      activeEdges.filter(e => e.note === node.id).forEach(e => {
         if (!isCompoundVisible(e.cpd)) return;
         const cn = CPD_NODE_BY_ID[e.cpd];
         if (cn._x == null) return;       // anchor not positioned (hidden class)
@@ -10939,14 +11011,11 @@ function computeFloatHomes() {
   const placed = [];
   floatNodes().forEach(node => {
     let wx = 0, wy = 0, wsum = 0;
-    const supportNoteIds = compoundActiveSupportNoteIds(node.id);
-    node.supportNoteIds = supportNoteIds;
-    node.supportCount = supportNoteIds.length;
-    CPD_EDGES[node.id].forEach(e => {
-      if (!isNoteVisible(e.note)) return;
-      const noteW = effectiveNoteSignal(e.note, node.id);
-      if (noteW <= 0) return;
-      const contrib = noteW * e.w;
+    const feeding = activeEdges.filter(e => e.cpd === node.id);
+    node.supportNoteIds = feeding.map(e => e.note);
+    node.supportCount = feeding.length;
+    feeding.forEach(e => {
+      const contrib = noteSignal(e.note) * e.w;
       const n = NOTE_BY_ID[e.note];
       wx += n._x * contrib;
       wy += n._y * contrib;
@@ -11638,18 +11707,6 @@ function applySpotlight() {
 }
 function setSpotlight(kind, id) { state.spotlight = (kind && id) ? { kind, id } : null; applySpotlight(); }
 
-// A subOf child has no wheel position of its own (isNoteVisible excludes it),
-// so a line from it has nowhere to start. In Scent mode, anchor it at its
-// parent's dot instead — the parent IS on the wheel, and visually that's the
-// only place this whole family appears. Returns the note object to anchor at
-// (still possibly unpositioned itself, e.g. a hidden legend group — caller
-// checks _x before using it).
-function noteAnchorFor(noteId) {
-  const n = NOTE_BY_ID[noteId];
-  if (n._x != null || !n.subOf) return n;
-  return noteAnchorFor(n.subOf);
-}
-
 // ---------- EDGES rendering ----------
 // Each edge bows GENTLY toward the center rather than passing through it.
 // Routing every edge through the exact (CX,CY) used to knot them all at one
@@ -11691,49 +11748,21 @@ function updateEdgeGeometry() {
 }
 
 function updateEdges() {
-  // draw an edge where the note has weight > 0 (lit), or the note/compound is
-  // hovered (transient full fan). A selected compound draws only its lit edges.
+  // A line is drawn only between an entered note and a compound it feeds, so both
+  // ends always sit on something you can see. A variety draws its parent's shared
+  // compounds from its own dot (see noteProfileEdges). Hover and selection only
+  // emphasize lines. The full list of notes that carry a compound, entered or
+  // not, is in the detail panel.
   const chem = inChemistry();
-  const drawn = [];
-  EDGES.forEach(e => {
-    // isNoteScoreable (not isNoteVisible): a subOf child's edges should still
-    // draw in Scent mode, anchored at its parent (see noteAnchorFor). Chemistry
-    // mode's floating endpoint is the note itself, which genuinely doesn't
-    // exist on screen unless entered, so it keeps requiring visibility.
-    if (!isNoteScoreable(e.note)) return;
-    if (chem && !isNoteVisible(e.note)) return;
-    if (!isCompoundVisible(e.cpd)) return;
-    const anchorN = chem ? NOTE_BY_ID[e.note] : noteAnchorFor(e.note);
-    if (!chem && anchorN._x == null) return; // parent itself unpositioned too (e.g. hidden group)
-    const sig = effectiveNoteSignal(e.note, e.cpd);
-    // Hover vs. selection differ deliberately. HOVER is a transient probe, so it
-    // draws the hovered node's FULL fan (every note a compound draws from / every
-    // compound a note feeds) — a momentary "where else does this live?" that
-    // clears the instant the pointer leaves. SELECTION is persistent (the detail
-    // panel stays open), so pinning that same full fan onto the wheel left a
-    // permanent thicket of faint lines to notes you never entered — and it's
-    // already spelled out, with citations, in the panel's "Contributing notes"
-    // list. So a selected compound keeps only its LIT edges (to notes actually
-    // in the experience); the "also appears in…" discovery lives in the panel, not
-    // as wheel clutter. Selected lit edges still render focused (emphasized).
-    const isHovered = state.hoveredNote === e.note || state.hoveredCompound === e.cpd;
-    const isSelected = state.selectedCompound === e.cpd;
-    const w = sig * e.w;
-    // Scent: draw lit edges plus a HOVERED node's full fan. Chemistry: the
-    // floating endpoint is the note, only on screen when entered, so restrict to
-    // lit edges (sig > 0) to avoid lines to off-screen parked notes.
-    if (sig > 0 || (isHovered && !chem)) {
-      drawn.push({
-        ...e,
-        n: anchorN,
-        c: CPD_NODE_BY_ID[e.cpd],
-        nf: NOTE_NODE_BY_ID[e.note],   // note float node (chemistry endpoint)
-        contrib: w,
-        lit: sig > 0,
-        focused: isHovered || isSelected
-      });
-    }
-  });
+  const drawn = activeNoteEdges().filter(e => isCompoundVisible(e.cpd)).map(e => ({
+    ...e,
+    n: NOTE_BY_ID[e.note],
+    c: CPD_NODE_BY_ID[e.cpd],
+    nf: NOTE_NODE_BY_ID[e.note],   // note float node (chemistry endpoint)
+    contrib: noteSignal(e.note) * e.w,
+    lit: true,
+    focused: state.hoveredNote === e.note || state.hoveredCompound === e.cpd || state.selectedCompound === e.cpd
+  }));
   const sel = gEdges.selectAll("path.edge").data(drawn, d => d.note + "->" + d.cpd);
   sel.join(
     enter => enter.append("path").attr("class", "edge"),
