@@ -5604,7 +5604,66 @@ const NOTES = [
     evidenceNote: "No study of root beer was found, so these links come from studies of its ingredients. Recipes vary. Sweet birch, wintergreen, vanilla and anise are common in them. Sassafras once led the flavor, until the United States banned its safrole in 1960." },
   { id: "balsamic", label: "Balsamic vinegar", group: "fermented", common: true, genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation" },
   { id: "whitevinegar", label: "White vinegar", group: "fermented", common: true, taxonBucket: "process" },
-  { id: "acetone", label: "Acetone", group: "other", common: true, taxonBucket: "process" }
+  { id: "acetone", label: "Acetone", group: "other", common: true, taxonBucket: "process" },
+  // Hops, regional coffees and regional wines. Each is a child of its raw
+  // ingredient with its own place on the map. Where no study names a compound
+  // that sets one apart, the note says so.
+  { id: "hops", label: "Hops", group: "herbal", common: true, genus: "Humulus", family: "Cannabaceae", order: "Rosales", species: "Humulus lupulus", leafKind: "part" },
+  { id: "cascadehop", label: "Cascade hops", group: "herbal", common: true, subOf: "hops", genus: "Humulus", family: "Cannabaceae", order: "Rosales", species: "Humulus lupulus", leafKind: "variety" },
+  { id: "citrahop", label: "Citra hops", group: "herbal", common: true, subOf: "hops", genus: "Humulus", family: "Cannabaceae", order: "Rosales", species: "Humulus lupulus", leafKind: "variety" },
+  { id: "simcoehop", label: "Simcoe hops", group: "herbal", common: true, subOf: "hops", genus: "Humulus", family: "Cannabaceae", order: "Rosales", species: "Humulus lupulus", leafKind: "variety" },
+  { id: "nelsonhop", label: "Nelson Sauvin hops", group: "herbal", common: true, subOf: "hops", genus: "Humulus", family: "Cannabaceae", order: "Rosales", species: "Humulus lupulus", leafKind: "variety" },
+  { id: "huellmelonhop", label: "Huell Melon hops", group: "herbal", common: true, subOf: "hops", genus: "Humulus", family: "Cannabaceae", order: "Rosales", species: "Humulus lupulus", leafKind: "variety" },
+  { id: "polarishop", label: "Polaris hops", group: "herbal", common: true, subOf: "hops", genus: "Humulus", family: "Cannabaceae", order: "Rosales", species: "Humulus lupulus", leafKind: "variety" },
+  { id: "sorachihop", label: "Sorachi Ace hops", group: "herbal", common: true, subOf: "hops", genus: "Humulus", family: "Cannabaceae", order: "Rosales", species: "Humulus lupulus", leafKind: "variety",
+    noStandoutNote: "Its unique compound is geranic acid, and geranic acid has no smell of its own at these levels. It makes the other hop terpenes smell stronger, so it is described here and not linked (Sanekata et al. 2018). People report lemongrass, dill and pine.",
+    evidenceNote: "The compound that is unique to this hop is geranic acid. It has no smell of its own at these levels, and it makes the other hop terpenes smell stronger. The links below are to those terpenes." },
+  { id: "saazhop", label: "Saaz hops", group: "herbal", common: true, subOf: "hops", genus: "Humulus", family: "Cannabaceae", order: "Rosales", species: "Humulus lupulus", leafKind: "variety",
+    noStandoutNote: "The studies found the same linalool, geraniol and myrcene as in other hops. All three rise when the cones are picked later (Matsui et al. 2016). No single compound was found that belongs to Saaz." },
+  { id: "hallertauhop", label: "Hallertau hops", group: "herbal", common: true, subOf: "hops", genus: "Humulus", family: "Cannabaceae", order: "Rosales", species: "Humulus lupulus", leafKind: "variety",
+    noStandoutNote: "Linalool and myrcene lead here, as they do in hops in general. The tropical sulfur compound 4MMP was not found in traditional German varieties (Reglitz & Steinhaus 2017).",
+    evidenceNote: "Measured in Spalter Select, a variety grown in the Hallertau. Other varieties grown there have their own mix." },
+  { id: "ethiopiancoffee", label: "Ethiopian coffee", group: "roasted", common: true, subOf: "coffee", genus: "Coffea", family: "Rubiaceae", order: "Gentianales", species: "Coffea arabica", leafKind: "variety",
+    evidenceNote: "Raspberry ketone set Ethiopian coffee apart from Tanzanian and Guatemalan coffee in one study. It was highest in the light roast, and only a little above the level people can smell." },
+  { id: "geishacoffee", label: "Panama Geisha coffee", group: "roasted", common: true, subOf: "coffee", genus: "Coffea", family: "Rubiaceae", order: "Gentianales", species: "Coffea arabica", leafKind: "variety",
+    evidenceNote: "The roasts that smelled most floral had the most of these compounds. The study also found that their levels do not fully explain the Geisha profile." },
+  { id: "kenyancoffee", label: "Kenyan coffee", group: "roasted", common: true, subOf: "coffee", genus: "Coffea", family: "Rubiaceae", order: "Gentianales", species: "Coffea arabica", leafKind: "variety",
+    noStandoutNote: "Pyrazines and thiols led the aroma in a study of Kenyan varieties, as they do in coffee in general (Ogutu et al. 2022). It compared Kenyan coffees with each other, so it does not say what sets Kenya apart. No study was found that ties the blackcurrant note people report to a compound." },
+  { id: "colombiancoffee", label: "Colombian coffee", group: "roasted", common: true, subOf: "coffee", genus: "Coffea", family: "Rubiaceae", order: "Gentianales", species: "Coffea arabica", leafKind: "variety",
+    noStandoutNote: "A study of ten single-origin coffees sorted them by roast more clearly than by country (Zakidou et al. 2021). Its Colombian sample was the darkest roast, so its stronger roasted note may come from the roast." },
+  { id: "braziliancoffee", label: "Brazilian coffee", group: "roasted", common: true, subOf: "coffee", genus: "Coffea", family: "Rubiaceae", order: "Gentianales", species: "Coffea arabica", leafKind: "variety",
+    noStandoutNote: "A Brazilian sample had the largest share of nutty pyrazines among ten single-origin coffees (Zakidou et al. 2021). Every coffee has these pyrazines, so this is a difference in amount." },
+  { id: "guatemalancoffee", label: "Guatemalan coffee", group: "roasted", common: true, subOf: "coffee", genus: "Coffea", family: "Rubiaceae", order: "Gentianales", species: "Coffea arabica", leafKind: "variety",
+    noStandoutNote: "One study gave beans from five countries the same roast, and found the same compounds in all five. Only the amounts differed (Marek et al. 2020).",
+    noCompoundNote: "One study gave beans from five countries the same roast, and found the same compounds in all five (Marek et al. 2020). Nothing in it is special to Guatemala, so nothing is linked here. A score still counts toward the compounds of Roasted Coffee." },
+  { id: "yunnancoffee", label: "Yunnan coffee", group: "roasted", common: true, subOf: "coffee", genus: "Coffea", family: "Rubiaceae", order: "Gentianales", species: "Coffea arabica", leafKind: "variety",
+    noStandoutNote: "Yunnan coffee is known for a sweet caramel smell. The study behind that points to furaneol, which is in every roasted coffee (He et al. 2025)." },
+  { id: "sumatrancoffee", label: "Sumatran coffee", group: "roasted", common: true, subOf: "coffee", genus: "Coffea", family: "Rubiaceae", order: "Gentianales", species: "Coffea arabica", leafKind: "variety",
+    noStandoutNote: "People often describe Sumatran coffee as earthy. No study was found that ties that to a compound.",
+    noCompoundNote: "People often describe Sumatran coffee as earthy. No study was found that names the compound behind it, so nothing is linked here. A score still counts toward the compounds of Roasted Coffee." },
+  { id: "marlboroughsauv", label: "Marlborough Sauvignon blanc", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation" },
+  { id: "barossashiraz", label: "Barossa Shiraz", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation",
+    evidenceNote: "One study compared a Barossa Valley wine with a Margaret River wine from the same grape. The Barossa wine had more dimethyl sulfide and more compounds from oak." },
+  { id: "margaretshiraz", label: "Margaret River Shiraz", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation",
+    evidenceNote: "One study compared a Margaret River wine with a Barossa Valley wine from the same grape. The Margaret River wine had enough rotundone to smell of pepper. About one in five people cannot smell rotundone at all." },
+  { id: "bordeauxred", label: "Red Bordeaux", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation" },
+  { id: "sauternes", label: "Sauternes", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation",
+    evidenceNote: "The grapes are dried on the vine by a mold called noble rot. γ-Nonalactone and eugenol are part of a blend that people smell as overripe orange. No single compound in the blend smells that way." },
+  { id: "rioja", label: "Aged Rioja", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation",
+    evidenceNote: "Measured in one Rioja wine that was five years old. A second oak lactone was also important. It is a different form from the cis-whisky lactone in this app, so it is not linked." },
+  { id: "jerezsherry", label: "Sherry (Jerez)", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation",
+    evidenceNote: "These links come from studies of Amontillado and Fino. Sherry styles differ a lot, because some age under a layer of yeast and some age in contact with air." },
+  { id: "madeirawine", label: "Madeira", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation",
+    evidenceNote: "Sotolon builds up as the wine ages with air and warmth. Older blends had more of it. Sherry and Port share this compound." },
+  { id: "portwine", label: "Aged Port (Douro)", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation",
+    evidenceNote: "Sotolon forms in Port with oxygen and warmth over the years. Young Ruby and White Port had less of it than people can smell." },
+  { id: "moselriesling", label: "Mosel Riesling", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation",
+    evidenceNote: "These links come from a study of Riesling as a grape. No study of Mosel wines alone was found." },
+  { id: "alsacegewurz", label: "Alsace Gewürztraminer", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation",
+    evidenceNote: "One study found that this wine and lychee share cis-rose oxide, which gives both their lychee smell. Wines from Alsace and from New York State had different amounts of the three floral terpenes." },
+  { id: "mendozamalbec", label: "Mendoza Malbec", group: "fermented", common: true, subOf: "winey", genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation",
+    noStandoutNote: "A study could tell Mendoza and California Malbec apart by smell and by chemistry (King et al. 2014). Its summary does not name one compound behind the difference.",
+    noCompoundNote: "A study could tell Mendoza and California Malbec apart by smell and by chemistry (King et al. 2014). Its summary does not name one compound behind the difference, so nothing is linked here. A score still counts toward the compounds of Winey." }
 ];
 
 // Compounds with class, literature anchor, odor-threshold tier, and specificity.
@@ -5761,6 +5820,10 @@ const COMPOUNDS = [
   { id: "propanone", label: "Acetone", class: "ketone", commonName: "2-propanone", threshold: "high", specificity: "signature", thresholdSrc: "~41 ppm in air for people not exposed to it at work (Wysocki et al. 1997).", note: "Nail polish remover. People who work around it need far more of it before they notice." },
   { id: "nonanone2", label: "2-Nonanone", class: "ketone", threshold: "medium", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Fruity and creamy ketone from heated milk fat." },
   { id: "pentylfuran", label: "2-Pentylfuran", class: "furan", threshold: "medium", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Beany and green. It forms as plant fats oxidize." },
+  { id: "sulfmethylpentanol", label: "3S4MP", class: "thiol", commonName: "3-sulfanyl-4-methylpentan-1-ol", threshold: "very-low", specificity: "signature", thresholdSrc: "This tier is an estimate. Takoi et al. 2009 measured it in beer at about twice the level people can smell.", note: "Grapefruit and rhubarb. A sulfur compound first found in the hop Nelson Sauvin." },
+  { id: "rotundone", label: "Rotundone", class: "terpene", threshold: "very-low", specificity: "signature", thresholdSrc: "8 ng/L in water, 16 ng/L in red wine (Wood et al. 2008).", note: "Black pepper. A sesquiterpene that about one person in five could not smell, even at high levels." },
+  { id: "tdn", label: "TDN", class: "norisoprenoid", commonName: "1,1,6-trimethyl-1,2-dihydronaphthalene", threshold: "low", specificity: "signature", thresholdSrc: "2 µg/L in wine (Sacks et al. 2012).", note: "Petrol and kerosene. It is the smell people know from aged Riesling." },
+  { id: "ethguaiacol", label: "4-Ethylguaiacol", class: "phenol", threshold: "low", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Spicy and a little smoky. Brettanomyces yeast makes it in wine, and roasting makes it in coffee." },
 ];
 
 // Edges: note -> compound, weight 0..1 (strength of association), with citation
@@ -6309,6 +6372,74 @@ const EDGES = [
   { note: "balsamic", cpd: "aceticacid", w: 0.80, cite: "Ho et al. 2017 (acetic acid, the main volatile of vinegars)." },
   { note: "whitevinegar", cpd: "aceticacid", w: 0.95, cite: "Ho et al. 2017 (acetic acid, the main volatile of vinegars)." },
   { note: "acetone", cpd: "propanone", w: 0.95, cite: "Wysocki et al. 1997 (the smell of acetone itself)." },
+  // Hops
+  { note: "hops", cpd: "myrcene", w: 0.75, cite: "Neiens & Steinhaus 2018 (important in every hop variety tested)." },
+  { note: "hops", cpd: "linalool", w: 0.75, cite: "Neiens & Steinhaus 2018 (important in every hop variety tested)." },
+  { note: "hops", cpd: "geraniol", w: 0.45, cite: "Ou et al. 2024 (six hop varieties)." },
+  { note: "hops", cpd: "isovalericacid", w: 0.35, cite: "Neiens & Steinhaus 2018 (important in every hop variety tested)." },
+  { note: "cascadehop", cpd: "linalool", w: 0.65, cite: "Kishimoto et al. 2006 (beer made with Cascade)." },
+  { note: "cascadehop", cpd: "geraniol", w: 0.60, cite: "Kishimoto et al. 2006 (beer made with Cascade)." },
+  { note: "cascadehop", cpd: "mmp4", w: 0.45, cite: "Kishimoto et al. 2008 (4MMP, fifth highest of the hops tested)." },
+  { note: "citrahop", cpd: "mmp4", w: 0.80, cite: "Reglitz & Steinhaus 2017 (4MMP, notably high in Citra)." },
+  { note: "simcoehop", cpd: "mmp4", w: 0.80, cite: "Kishimoto et al. 2008 (4MMP, highest in Simcoe)." },
+  { note: "nelsonhop", cpd: "sulfmethylpentanol", w: 0.75, cite: "Takoi et al. 2009 (found in Nelson Sauvin)." },
+  { note: "huellmelonhop", cpd: "e2mb", w: 0.75, cite: "Neiens & Steinhaus 2018 (the cantaloupe-like note of Huell Melon)." },
+  { note: "polarishop", cpd: "iaac", w: 0.65, cite: "Neiens & Steinhaus 2018 (the fruity note of Polaris)." },
+  { note: "polarishop", cpd: "cineole", w: 0.60, cite: "Neiens & Steinhaus 2018 (the minty note of Polaris)." },
+  { note: "sorachihop", cpd: "linalool", w: 0.65, cite: "Sanekata et al. 2018 (hop terpenes, made stronger by geranic acid)." },
+  { note: "sorachihop", cpd: "geraniol", w: 0.60, cite: "Sanekata et al. 2018 (hop terpenes, made stronger by geranic acid)." },
+  { note: "saazhop", cpd: "linalool", w: 0.70, cite: "Matsui et al. 2016 (Saaz grown in Czechia)." },
+  { note: "saazhop", cpd: "geraniol", w: 0.45, cite: "Matsui et al. 2016 (Saaz grown in Czechia)." },
+  { note: "saazhop", cpd: "myrcene", w: 0.55, cite: "Matsui et al. 2016 (Saaz grown in Czechia)." },
+  { note: "hallertauhop", cpd: "linalool", w: 0.75, cite: "Steinhaus & Schieberle 2000 (Spalter Select from the Hallertau)." },
+  { note: "hallertauhop", cpd: "myrcene", w: 0.70, cite: "Steinhaus & Schieberle 2000 (Spalter Select from the Hallertau)." },
+  // Coffees by region
+  { note: "ethiopiancoffee", cpd: "raspketone", w: 0.45, cite: "Akiyama et al. 2008 (raspberry ketone in Ethiopian coffee)." },
+  { note: "geishacoffee", cpd: "linalool", w: 0.60, cite: "Koyner et al. 2025 (the most floral roasts of Panama Geisha)." },
+  { note: "geishacoffee", cpd: "geraniol", w: 0.50, cite: "Koyner et al. 2025 (the most floral roasts of Panama Geisha)." },
+  { note: "geishacoffee", cpd: "linalylacetate", w: 0.45, cite: "Koyner et al. 2025 (the most floral roasts of Panama Geisha)." },
+  { note: "kenyancoffee", cpd: "fft", w: 0.90, cite: "Ogutu et al. 2022 (Kenyan varieties)." },
+  { note: "kenyancoffee", cpd: "edmpyr", w: 0.80, cite: "Ogutu et al. 2022 (Kenyan varieties)." },
+  { note: "colombiancoffee", cpd: "fft", w: 0.95, cite: "Zakidou et al. 2021 (among the highest shares in ten coffees)." },
+  { note: "braziliancoffee", cpd: "edmpyr", w: 0.85, cite: "Zakidou et al. 2021 (Brazilian sample highest in pyrazines)." },
+  { note: "yunnancoffee", cpd: "fft", w: 0.90, cite: "He, Chen et al. 2025 (Yunnan coffee)." },
+  { note: "yunnancoffee", cpd: "furaneol", w: 0.60, cite: "He, Chen et al. 2025 (Yunnan coffee)." },
+  // Wines by region
+  { note: "marlboroughsauv", cpd: "mh3", w: 0.85, cite: "Benkwitz et al. 2012 (Marlborough Sauvignon blanc)." },
+  { note: "marlboroughsauv", cpd: "mha3", w: 0.80, cite: "Benkwitz et al. 2012 (Marlborough Sauvignon blanc)." },
+  { note: "marlboroughsauv", cpd: "bdam", w: 0.45, cite: "Benkwitz et al. 2012 (Marlborough Sauvignon blanc)." },
+  { note: "barossashiraz", cpd: "dms", w: 0.50, cite: "Mayr et al. 2014 (higher in the Barossa Valley wine)." },
+  { note: "margaretshiraz", cpd: "rotundone", w: 0.65, cite: "Mayr et al. 2014 (above threshold in the Margaret River wine)." },
+  { note: "margaretshiraz", cpd: "isovalericacid", w: 0.35, cite: "Mayr et al. 2014 (above threshold in the Margaret River wine)." },
+  { note: "bordeauxred", cpd: "methylfuranthiol", w: 0.55, cite: "Kotseridis & Baumes 2000 (Bordeaux Cabernet Sauvignon and Merlot)." },
+  { note: "bordeauxred", cpd: "bdam", w: 0.50, cite: "Kotseridis & Baumes 2000 (Bordeaux Cabernet Sauvignon and Merlot)." },
+  { note: "bordeauxred", cpd: "furaneol", w: 0.45, cite: "Kotseridis, Razungles et al. 2000 (the caramel note, stronger in Merlot)." },
+  { note: "bordeauxred", cpd: "hemf", w: 0.40, cite: "Kotseridis, Razungles et al. 2000 (the caramel note, stronger in Merlot)." },
+  { note: "sauternes", cpd: "phenylacet", w: 0.60, cite: "Campo, Cacho & Ferreira 2008 (Sauternes richest in it of four wine styles)." },
+  { note: "sauternes", cpd: "mh3", w: 0.55, cite: "Campo, Cacho & Ferreira 2008 (Sauternes richest in it of four wine styles)." },
+  { note: "sauternes", cpd: "gnonal", w: 0.50, cite: "Stamatopoulos et al. 2016 (noble rot wines of Bordeaux)." },
+  { note: "sauternes", cpd: "eugenol", w: 0.35, cite: "Stamatopoulos et al. 2016 (noble rot wines of Bordeaux)." },
+  { note: "sauternes", cpd: "sotolon", w: 0.35, cite: "Bailly et al. 2006 (Sauternes)." },
+  { note: "rioja", cpd: "ethguaiacol", w: 0.60, cite: "Aznar et al. 2001 (a five-year-old Rioja)." },
+  { note: "rioja", cpd: "bdam", w: 0.50, cite: "Aznar et al. 2001 (a five-year-old Rioja)." },
+  { note: "rioja", cpd: "eugenol", w: 0.45, cite: "Aznar et al. 2001 (a five-year-old Rioja)." },
+  { note: "rioja", cpd: "furaneol", w: 0.35, cite: "Aznar et al. 2001 (a five-year-old Rioja)." },
+  { note: "jerezsherry", cpd: "sotolon", w: 0.60, cite: "Moyano et al. 2010 (Amontillado sherry)." },
+  { note: "jerezsherry", cpd: "eugenol", w: 0.50, cite: "Moyano et al. 2010 (Amontillado sherry)." },
+  { note: "jerezsherry", cpd: "etbut", w: 0.55, cite: "Moyano et al. 2010 (Amontillado sherry)." },
+  { note: "jerezsherry", cpd: "diacetyl", w: 0.40, cite: "Campo, Cacho & Ferreira 2008 (Fino sherry)." },
+  { note: "jerezsherry", cpd: "ethguaiacol", w: 0.35, cite: "Campo, Cacho & Ferreira 2008 (Fino sherry)." },
+  { note: "madeirawine", cpd: "sotolon", w: 0.75, cite: "Gaspar et al. 2019 (89 Madeira blends)." },
+  { note: "portwine", cpd: "sotolon", w: 0.70, cite: "Martins et al. 2013 (sotolon in aging Port)." },
+  { note: "portwine", cpd: "furfural", w: 0.30, cite: "Martins et al. 2013 (sotolon in aging Port)." },
+  { note: "moselriesling", cpd: "tdn", w: 0.75, cite: "Sacks et al. 2012 (28 Riesling wines)." },
+  { note: "moselriesling", cpd: "linalool", w: 0.35, cite: "Sacks et al. 2012 (28 Riesling wines)." },
+  { note: "moselriesling", cpd: "geraniol", w: 0.30, cite: "Sacks et al. 2012 (28 Riesling wines)." },
+  { note: "alsacegewurz", cpd: "roseoxide", w: 0.85, cite: "Ong & Acree 1999 (Gewürztraminer and lychee)." },
+  { note: "alsacegewurz", cpd: "linalool", w: 0.50, cite: "Ong & Acree 1999 (Gewürztraminer and lychee)." },
+  { note: "alsacegewurz", cpd: "bdam", w: 0.50, cite: "Ong & Acree 1999 (Gewürztraminer and lychee)." },
+  { note: "alsacegewurz", cpd: "geraniol", w: 0.40, cite: "Ong & Acree 1999 (Gewürztraminer and lychee)." },
+  { note: "pepper", cpd: "rotundone", w: 0.90, cite: "Wood et al. 2008 (rotundone, the peppery smell of peppercorns and Shiraz)." },
 ];
 
 // Per-class colors for compound nodes + legend. Distinct per class so the legend
@@ -6484,6 +6615,10 @@ const COMPOUND_ORIGINS = {
   propanone: "Solvents, nail polish remover.",
   nonanone2: "Brown butter, blue cheese.",
   pentylfuran: "Raisins, soybeans.",
+  sulfmethylpentanol: "Nelson Sauvin hops from New Zealand, and the beers made with them. The grapefruit and rhubarb side of some modern hops.",
+  rotundone:     "Black and white peppercorns, which hold about 10,000 times more of it than a very peppery wine does. Also Shiraz grapes, and some common herbs and spices.",
+  tdn:           "Riesling, where it can build up for years in the bottle. Most other wines have too little of it to smell.",
+  ethguaiacol:   "Roasted coffee, some aged red wines, and Fino sherry.",
 };
 
 // Where people first grew, made or used each note. lat/lon mark the region
@@ -6949,6 +7084,112 @@ const FIRST_CULTIVATED = {
     cultivationDate: "Saronno claims amaretto, with a legend set in 1525.",
     modernNote: "The legend is brand history. When it was first made is not documented.",
     citeKeys: ["wikiamaretto"] },
+  hops: { region: "Bavaria", lat: 49.4, lon: 11.3, certainty: "approximate", country: "Germany",
+    cultivationDate: "The oldest written proof of hop growing comes from Bavaria, in the 9th century.",
+    modernNote: "Nobody knows when hop growing began. The hop research center at Hüll says the start lies in the dark.",
+    citeKeys: ["huellhistory"] },
+  cascadehop: { region: "Corvallis, Oregon", lat: 44.6, lon: -123.3, certainty: "known", country: "United States",
+    cultivationDate: "The United States Department of Agriculture grew it from seed collected in 1955, and registered it in 1972.",
+    citeKeys: ["usdacascade", "wikihopvarieties"] },
+  citrahop: { region: "Yakima Valley, Washington", lat: 46, lon: -119.4, certainty: "approximate", country: "United States",
+    cultivationDate: "Gene Probasco made the cross in 1990. The hop was named Citra in 2008.",
+    citeKeys: ["beermavericcitra"] },
+  simcoehop: { region: "Yakima Valley, Washington", lat: 47.2, lon: -121, certainty: "approximate", country: "United States",
+    cultivationDate: "It was released in 2000.",
+    citeKeys: ["wikihopvarieties"] },
+  nelsonhop: { region: "Nelson", lat: -41.2, lon: 172.6, certainty: "approximate", country: "New Zealand",
+    cultivationDate: "It was bred in New Zealand, developed in 1987 and released in 2000.",
+    modernNote: "It grows near Nelson and smells like Sauvignon blanc, so it was named for both.",
+    citeKeys: ["oxfordnelson", "wikihopvarieties"] },
+  huellmelonhop: { region: "Hüll, Bavaria", lat: 47.9, lon: 10.6, certainty: "approximate", country: "Germany",
+    cultivationDate: "The Hop Research Center at Hüll made the cross in 2008 and launched the variety in 2012.",
+    modernNote: "One of its parents is Cascade, from Oregon.",
+    citeKeys: ["huellmelonpage"] },
+  polarishop: { region: "Hüll, Bavaria", lat: 47.8, lon: 12.8, certainty: "approximate", country: "Germany",
+    cultivationDate: "The Hop Research Center at Hüll made the cross in 1999 and launched the variety in 2012.",
+    citeKeys: ["huellpolarispage"] },
+  sorachihop: { region: "Hokkaido", lat: 43.4, lon: 142.4, certainty: "approximate", country: "Japan",
+    cultivationDate: "Yoshitada Mori bred it at Sapporo Breweries. It was released in 1984.",
+    modernNote: "One of its grandparents is Saaz. Growers in Washington State made it widely known after 2006.",
+    citeKeys: ["oxfordsorachi"] },
+  saazhop: { region: "Žatec", lat: 50.3, lon: 13.5, certainty: "known", country: "Czechia",
+    cultivationDate: "Saaz is the German name of Žatec. UNESCO added the town and its hop fields to the World Heritage List in 2023.",
+    citeKeys: ["unesco2023saaz"] },
+  hallertauhop: { region: "Hallertau, Bavaria", lat: 48.6, lon: 11.7, certainty: "known", country: "Germany",
+    cultivationDate: "Geisenfeld and Gründl, near Nandlstadt, both claim to be where hop growing in the Hallertau began.",
+    citeKeys: ["huellhistory"] },
+  ethiopiancoffee: { region: "Highlands", lat: 8.2, lon: 38.4, certainty: "approximate", country: "Ethiopia",
+    cultivationDate: "Arabica coffee grew wild here before anyone farmed it. When farming began here is not documented.",
+    modernNote: "Yemen has the oldest clear record of coffee as a crop. The Roasted Coffee pin marks that.",
+    citeKeys: ["anthony2002coffee", "wikicoffeehistory"] },
+  geishacoffee: { region: "Boquete", lat: 8.8, lon: -82.4, certainty: "approximate", country: "Panama",
+    cultivationDate: "Geisha reached Panama in the 1960s.",
+    modernNote: "The variety comes from southwestern Ethiopia. Seed collected in the 1930s went to Tanzania, then to Costa Rica, and then to Panama.",
+    citeKeys: ["wikigeisha"] },
+  kenyancoffee: { region: "Near Nairobi", lat: -1.2, lon: 36.8, certainty: "approximate", country: "Kenya",
+    cultivationDate: "One account says French missionaries brought trees from Réunion in 1893. Another says the British brought coffee around 1900.",
+    citeKeys: ["wikicoffeekenya"] },
+  colombiancoffee: { region: "Eastern mountains", lat: 7.3, lon: -72.6, certainty: "approximate", country: "Colombia",
+    cultivationDate: "A Jesuit account from 1730 is the oldest record of coffee here. The first commercial crop was in 1808.",
+    citeKeys: ["wikicoffeecolombia"] },
+  braziliancoffee: { region: "Pará, Brazil", lat: -1.5, lon: -48.5, certainty: "approximate", country: "Brazil",
+    cultivationDate: "Francisco de Melo Palheta planted the first coffee bush in Brazil in Pará, in 1727.",
+    modernNote: "Coffee reached Rio de Janeiro in 1770.",
+    citeKeys: ["wikicoffeebrazil"] },
+  guatemalancoffee: { region: "Antigua", lat: 14.6, lon: -90.7, certainty: "approximate", country: "Guatemala",
+    cultivationDate: "Coffee farming grew in the 1850s and 1860s around Antigua and Amatitlán.",
+    modernNote: "The first planting is not documented here.",
+    citeKeys: ["wikicoffeeguatemala"] },
+  yunnancoffee: { region: "Binchuan, Yunnan", lat: 25.8, lon: 100.6, certainty: "approximate", country: "China",
+    cultivationDate: "A French missionary brought coffee to Yunnan late in the 19th century.",
+    modernNote: "Sources disagree on the year. Large-scale growing began in 1988.",
+    citeKeys: ["wikicoffeechina"] },
+  sumatrancoffee: { region: "Lake Toba, Sumatra", lat: 2.7, lon: 98.8, certainty: "known", country: "Indonesia",
+    cultivationDate: "Coffee was first grown in the highlands near Lake Toba in 1888. The Gayo highlands followed in 1924.",
+    modernNote: "The Dutch had already brought coffee from Yemen to Java in the 1690s.",
+    citeKeys: ["wikicoffeeindonesia"] },
+  marlboroughsauv: { region: "Marlborough", lat: -42, lon: 174.4, certainty: "approximate", country: "New Zealand",
+    cultivationDate: "Montana Wines planted the first modern vineyards in Marlborough in 1973. Sauvignon blanc followed a few years later.",
+    modernNote: "Sources disagree on whether Sauvignon blanc was planted in 1975 or 1976.",
+    citeKeys: ["tearawine"] },
+  barossashiraz: { region: "Barossa Valley, South Australia", lat: -34.5, lon: 139, certainty: "known", country: "Australia",
+    cultivationDate: "The wine industry here dates from 1843. Some vines planted in the 1840s still bear fruit.",
+    citeKeys: ["wikibarossa"] },
+  margaretshiraz: { region: "Margaret River, Western Australia", lat: -33.9, lon: 115.1, certainty: "known", country: "Australia",
+    cultivationDate: "Tom Cullity founded Vasse Felix in 1967. It was the first vineyard and winery here.",
+    citeKeys: ["wikivassefelix"] },
+  bordeauxred: { region: "Bordeaux", lat: 45.3, lon: -0.7, certainty: "approximate", country: "France",
+    cultivationDate: "The Romans probably brought vines here in the 1st century.",
+    citeKeys: ["wikibordeaux"] },
+  sauternes: { region: "Sauternes, Bordeaux", lat: 44.1, lon: -0.2, certainty: "approximate", country: "France",
+    cultivationDate: "The oldest evidence of sweet wine here is from the 17th century.",
+    modernNote: "It is not clear when growers first used rotted grapes on purpose.",
+    citeKeys: ["wikisauternes"] },
+  rioja: { region: "Rioja", lat: 42.4, lon: -2.5, certainty: "known", country: "Spain",
+    cultivationDate: "Grape growing here goes back to ancient Rome. The name has been protected since 1925.",
+    citeKeys: ["riojahistory"] },
+  jerezsherry: { region: "Jerez de la Frontera", lat: 36.7, lon: -6.1, certainty: "known", country: "Spain",
+    cultivationDate: "The Phoenicians are said to have brought winemaking here around 1100 BCE.",
+    citeKeys: ["wikisherry"] },
+  madeirawine: { region: "Madeira", lat: 32.7, lon: -17, certainty: "known", country: "Portugal",
+    cultivationDate: "Winemaking on the island began around the end of the 15th century.",
+    modernNote: "Makers learned that heat suits this wine after a shipment came home from a long sea voyage.",
+    citeKeys: ["wikimadeira"] },
+  portwine: { region: "Douro Valley", lat: 41.2, lon: -7.5, certainty: "known", country: "Portugal",
+    cultivationDate: "Winemaking here goes back at least to the 3rd or 4th century. A royal charter set the limits of the Port region in 1756.",
+    citeKeys: ["wikidouro"] },
+  moselriesling: { region: "Mosel Valley", lat: 49.9, lon: 6.9, certainty: "approximate", country: "Germany",
+    cultivationDate: "The first vineyards were probably planted around Trier in the 2nd century, by the Romans.",
+    modernNote: "Riesling came much later. An abbey at Trier had more than 100,000 Riesling vines by 1695.",
+    citeKeys: ["wikimosel"] },
+  alsacegewurz: { region: "Alsace", lat: 48.2, lon: 7.4, certainty: "known", country: "France",
+    cultivationDate: "Gewürztraminer is the second most planted grape in Alsace. When it arrived is not documented here.",
+    modernNote: "It is named after Tramin, a village in South Tyrol, Italy. The pin marks Alsace.",
+    citeKeys: ["wikigewurz"] },
+  mendozamalbec: { region: "Mendoza", lat: -32.9, lon: -68.8, certainty: "known", country: "Argentina",
+    cultivationDate: "French vine cuttings reached Argentina in the 1850s, by way of Chile.",
+    modernNote: "Malbec is a French grape. By 1910 about 80 percent of Argentina's vineyards grew French vines, mainly Malbec.",
+    citeKeys: ["robinsonmalbec", "wikimendoza"] },
 };
 
 // What a pin on the First cultivated map marks, for notes where it is not
@@ -6959,12 +7200,15 @@ const CULTIVATION_BASIS_TEXT = {
   made: "People make this, so the pin marks where making it is thought to have begun.",
   recent: "This is a young hybrid. The pin marks where it was first recorded.",
   early: "This pin marks early growing or use by people.",
+  region: "This pin marks the region it is named for, or an early growing place inside that region.",
 };
 const CULTIVATION_BASIS = Object.fromEntries(Object.entries({
   recent: ["peppermint"],
   parents: ["lemon", "orange", "orangeblossom", "lime", "keylime"],
-  arose: ["grapefruit", "meyerlemon", "bloodorange", "grannysmith", "concord"],
+  arose: ["grapefruit", "meyerlemon", "bloodorange", "grannysmith", "concord", "cascadehop", "citrahop", "simcoehop", "nelsonhop", "huellmelonhop", "polarishop", "sorachihop"],
   made: ["winey", "buttery", "miso", "soysauce", "milkchocolate", "whitechocolate", "rootbeer", "candycorn", "blueraspberry", "irishcream", "bitters", "cookiebutter", "balsamic", "butterscotch", "amaretto"],
+  region: ["geishacoffee", "kenyancoffee", "colombiancoffee", "braziliancoffee", "guatemalancoffee", "yunnancoffee", "sumatrancoffee", "saazhop", "hallertauhop",
+    "marlboroughsauv", "barossashiraz", "margaretshiraz", "bordeauxred", "sauternes", "rioja", "jerezsherry", "madeirawine", "portwine", "moselriesling", "alsacegewurz", "mendozamalbec"],
 }).flatMap(([basis, ids]) => ids.map(id => [id, basis])));
 
 // Present-day production and cultural records for coffee, cacao and vanilla,
@@ -7570,6 +7814,10 @@ const WILD_HOMES = {
   hibiscus: { region: "West Africa", lat: 11, lon: -1.5, certainty: "approximate", kind: "same",
     note: "Truly wild plants have been collected in Ghana, Niger, Nigeria and Angola.",
     citeKeys: ["prosearoselle"] },
+  hops: { region: "Eastern Europe", lat: 50.6, lon: 29, certainty: "approximate", kind: "same",
+    plants: [["Humulus lupulus", "hop", "Europe to Siberia and northern Iran, Morocco", "303502-2"]],
+    note: "Wild hops in Asia and North America are separate lines. They split from the European line about a million years ago.",
+    citeKeys: ["govaerts2021wcvp", "murakami2006hops"] },
 };
 
 // Where each crop is mainly grown now: the three biggest producing countries
@@ -7725,6 +7973,10 @@ const MISC_ORIGINS = {
 const originRecord = id => ORIGIN_LAYERS[state.originLayer].record(id);
 // One origin per note for everything outside the map: the wild home, or where
 // people first made it if it was never a wild plant (smoky, buttery).
+// A hop variety, a regional coffee or a regional wine shares its wild plant with
+// its parent note. It gets no second pin there, so the wild map stays readable.
+const wildHomeOf = id => WILD_HOMES[id]
+  || (["hops", "coffee", "winey"].includes(NOTE_BY_ID[id]?.subOf) ? WILD_HOMES[NOTE_BY_ID[id].subOf] : undefined);
 const NOTE_ORIGINS = Object.fromEntries(Object.keys({ ...FIRST_CULTIVATED, ...WILD_HOMES })
   .map(id => [id, WILD_HOMES[id] || FIRST_CULTIVATED[id]]));
 
@@ -8344,6 +8596,35 @@ const REFERENCES = {
   "perfumers2025blueraspberry": { type: "book", authors: "Perfumer's Apprentice", year: 2025, title: "Safety Data Sheet: Blue Raspberry Flavor 15989, version 3.", publisher: "Scotts Valley, CA" },
   "cepeda2018cake": { authors: "Cepeda-Vázquez, M., Rega, B., Descharles, N., & Camel, V.", year: 2018, title: "How ingredients influence furan and aroma generation in sponge cake", journal: "Food Chemistry", volume: "245", pages: "1025–1033", doi: "10.1016/j.foodchem.2017.11.069" },
   "cameleyre2020whisky": { authors: "Cameleyre, M., Madrelle, V., Lytra, G., & Barbe, J.-C.", year: 2020, title: "Impact of Whisky Lactone Diastereoisomers on Red Wine Fruity Aromatic Expression in Model Solution", journal: "Journal of Agricultural and Food Chemistry", volume: "68", issue: "39", pages: "10808–10814", doi: "10.1021/acs.jafc.0c04200" },
+  "neiens2018hops": { authors: "Neiens, S.D., & Steinhaus, M.", year: 2018, title: "Odor-Active Compounds in the Special Flavor Hops Huell Melon and Polaris", journal: "Journal of Agricultural and Food Chemistry", volume: "66", issue: "6", pages: "1452–1460", doi: "10.1021/acs.jafc.7b05859" },
+  "ou2024hops": { authors: "Ou, Z., Chang, S., Li, S., Tan, Y., Zhou, Y., & Pang, X.", year: 2024, title: "Characterization of the key aroma compounds in different varieties of hops by application of the Sensomics approach", journal: "Food Chemistry", volume: "460", issue: "Pt 2", pages: "140448", doi: "10.1016/j.foodchem.2024.140448" },
+  "kishimoto2006hops": { authors: "Kishimoto, T., Wanikawa, A., Kono, K., & Shibata, K.", year: 2006, title: "Comparison of the odor-active compounds in unhopped beer and beers hopped with different hop varieties", journal: "Journal of Agricultural and Food Chemistry", volume: "54", issue: "23", pages: "8855–8861", doi: "10.1021/jf061342c" },
+  "kishimoto2008hops": { authors: "Kishimoto, T., Kobayashi, M., Yako, N., Iida, A., & Wanikawa, A.", year: 2008, title: "Comparison of 4-mercapto-4-methylpentan-2-one contents in hop cultivars from different growing regions", journal: "Journal of Agricultural and Food Chemistry", volume: "56", issue: "3", pages: "1051–1057", doi: "10.1021/jf072173e" },
+  "reglitz2017hops": { authors: "Reglitz, K., & Steinhaus, M.", year: 2017, title: "Quantitation of 4-Methyl-4-sulfanylpentan-2-one (4MSP) in Hops by a Stable Isotope Dilution Assay in Combination with GC×GC-TOFMS: Method Development and Application To Study the Influence of Variety, Provenance, Harvest Year, and Processing on 4MSP Concentrations", journal: "Journal of Agricultural and Food Chemistry", volume: "65", issue: "11", pages: "2364–2372", doi: "10.1021/acs.jafc.7b00455" },
+  "takoi2009nelson": { authors: "Takoi, K., Degueil, M., Shinkaruk, S., Thibon, C., Maeda, K., Ito, K., Bennetau, B., Dubourdieu, D., & Tominaga, T.", year: 2009, title: "Identification and characteristics of new volatile thiols derived from the hop (Humulus luplus L.) cultivar Nelson Sauvin", journal: "Journal of Agricultural and Food Chemistry", volume: "57", issue: "6", pages: "2493–2502", doi: "10.1021/jf8034622" },
+  "sanekata2018sorachi": { authors: "Sanekata, A., Tanigawa, A., Takoi, K., Nakayama, Y., & Tsuchiya, Y.", year: 2018, title: "Identification and Characterization of Geranic Acid as a Unique Flavor Compound of Hops (Humulus lupulus L.) Variety Sorachi Ace", journal: "Journal of Agricultural and Food Chemistry", volume: "66", issue: "46", pages: "12285–12295", doi: "10.1021/acs.jafc.8b04395" },
+  "matsui2016saaz": { authors: "Matsui, H., Inui, T., Oka, K., & Fukui, N.", year: 2016, title: "The influence of pruning and harvest timing on hop aroma, cone appearance, and yield", journal: "Food Chemistry", volume: "202", pages: "15–22", doi: "10.1016/j.foodchem.2016.01.058" },
+  "steinhaus2000hops": { authors: "Steinhaus, M., & Schieberle, P.", year: 2000, title: "Comparison of the most odor-active compounds in fresh and dried hop cones (Humulus lupulus L. variety Spalter Select) based on GC-olfactometry and odor dilution techniques", journal: "Journal of Agricultural and Food Chemistry", volume: "48", issue: "5", pages: "1776–1783", doi: "10.1021/jf990514l" },
+  "akiyama2008ethiopian": { authors: "Akiyama, M., Murakami, K., Hirano, Y., Ikeda, M., Iwatsuki, K., Wada, A., Tokuno, K., Onishi, M., & Iwabuchi, H.", year: 2008, title: "Characterization of headspace aroma compounds of freshly brewed arabica coffees and studies on a characteristic aroma compound of Ethiopian coffee", journal: "Journal of Food Science", volume: "73", issue: "5", pages: "C335–C346", doi: "10.1111/j.1750-3841.2008.00752.x" },
+  "koyner2025geisha": { authors: "Koyner, V., Fryer, J., Tello-Camacho, E., Peterson, D., & Tomasino, E.", year: 2025, title: "Characterizing Panama Geisha coffee aromas: sensory and chemical analysis across roasting methods", journal: "Journal of the Science of Food and Agriculture", volume: "105", issue: "13", pages: "6993–7003", doi: "10.1002/jsfa.14410" },
+  "ogutu2022kenya": { authors: "Ogutu, C., Cherono, S., Ntini, C., Wang, L., & Han, Y.", year: 2022, title: "Comprehensive analysis of quality characteristics in main commercial coffee varieties and wild Arabica in Kenya", journal: "Food Chemistry: X", volume: "14", pages: "100294", doi: "10.1016/j.fochx.2022.100294" },
+  "zakidou2021origin": { authors: "Zakidou, P., Plati, F., Matsakidou, A., Varka, E.-M., Blekas, G., & Paraskevopoulou, A.", year: 2021, title: "Single Origin Coffee Aroma: From Optimized Flavor Protocols and Coffee Customization to Instrumental Volatile Characterization and Chemometrics", journal: "Molecules", volume: "26", issue: "15", pages: "4609", doi: "10.3390/molecules26154609" },
+  "marek2020coffee": { authors: "Marek, G., Dobrzański, B., Oniszczuk, T., Combrzyński, M., Ćwikła, D., & Rusinek, R.", year: 2020, title: "Detection and Differentiation of Volatile Compound Profiles in Roasted Coffee Arabica Beans from Different Countries Using an Electronic Nose and GC-MS", journal: "Sensors", volume: "20", issue: "7", pages: "2124", doi: "10.3390/s20072124" },
+  "he2025yunnan": { authors: "He, W., Chen, X., Sun, J., Chen, H., & Sun, B.", year: 2025, title: "Unveiling key aroma compounds formation during the roasting process of Yunnan Arabica coffee using molecular sensory science approaches", journal: "Food Chemistry", volume: "494", pages: "145853", doi: "10.1016/j.foodchem.2025.145853" },
+  "benkwitz2012sauvignon": { authors: "Benkwitz, F., Nicolau, L., Lund, C., Beresford, M., Wohlers, M., & Kilmartin, P.A.", year: 2012, title: "Evaluation of key odorants in Sauvignon blanc wines using three different methodologies", journal: "Journal of Agricultural and Food Chemistry", volume: "60", issue: "25", pages: "6293–6302", doi: "10.1021/jf300914n" },
+  "mayr2014shiraz": { authors: "Mayr, C.M., Geue, J.P., Holt, H.E., Pearson, W.P., Jeffery, D.W., & Francis, I.L.", year: 2014, title: "Characterization of the key aroma compounds in Shiraz wine by quantitation, aroma reconstitution, and omission studies", journal: "Journal of Agricultural and Food Chemistry", volume: "62", issue: "20", pages: "4528–4536", doi: "10.1021/jf405731v" },
+  "kotseridis2000impact": { authors: "Kotseridis, Y., & Baumes, R.", year: 2000, title: "Identification of impact odorants in Bordeaux red grape juice, in the commercial yeast used for its fermentation, and in the produced wine", journal: "Journal of Agricultural and Food Chemistry", volume: "48", issue: "2", pages: "400–406", doi: "10.1021/jf990565i" },
+  "kotseridis2000merlot": { authors: "Kotseridis, Y., Razungles, A., Bertrand, A., & Baumes, R.", year: 2000, title: "Differentiation of the aromas of Merlot and Cabernet Sauvignon wines using sensory and instrumental analysis", journal: "Journal of Agricultural and Food Chemistry", volume: "48", issue: "11", pages: "5383–5388", doi: "10.1021/jf000401y" },
+  "campo2008dessert": { authors: "Campo, E., Cacho, J., & Ferreira, V.", year: 2008, title: "The chemical characterization of the aroma of dessert and sparkling white wines (Pedro Ximénez, Fino, Sauternes, and Cava) by gas chromatography-olfactometry and chemical quantitative analysis", journal: "Journal of Agricultural and Food Chemistry", volume: "56", issue: "7", pages: "2477–2484", doi: "10.1021/jf072968l" },
+  "stamatopoulos2016dessert": { authors: "Stamatopoulos, P., Brohan, E., Prevost, C., Siebert, T.E., Herderich, M., & Darriet, P.", year: 2016, title: "Influence of Chirality of Lactones on the Perception of Some Typical Fruity Notes through Perceptual Interaction Phenomena in Bordeaux Dessert Wines", journal: "Journal of Agricultural and Food Chemistry", volume: "64", issue: "43", pages: "8160–8167", doi: "10.1021/acs.jafc.6b03117" },
+  "bailly2006sauternes": { authors: "Bailly, S., Jerkovic, V., Marchand-Brynaert, J., & Collin, S.", year: 2006, title: "Aroma extraction dilution analysis of Sauternes wines. Key role of polyfunctional thiols", journal: "Journal of Agricultural and Food Chemistry", volume: "54", issue: "19", pages: "7227–7234", doi: "10.1021/jf060814k" },
+  "aznar2001rioja": { authors: "Aznar, M., López, R., Cacho, J.F., & Ferreira, V.", year: 2001, title: "Identification and quantification of impact odorants of aged red wines from Rioja. GC-olfactometry, quantitative GC-MS, and odor evaluation of HPLC fractions", journal: "Journal of Agricultural and Food Chemistry", volume: "49", issue: "6", pages: "2924–2929", doi: "10.1021/jf001372u" },
+  "moyano2010amontillado": { authors: "Moyano, L., Zea, L., Moreno, J.A., & Medina, M.", year: 2010, title: "Evaluation of the active odorants in Amontillado sherry wines during the aging process", journal: "Journal of Agricultural and Food Chemistry", volume: "58", issue: "11", pages: "6900–6904", doi: "10.1021/jf100410n" },
+  "gaspar2019madeira": { authors: "Gaspar, J.M., Freitas, A.I., Zhao, Q., Leça, J.M., Pereira, V., & Marques, J.C.", year: 2019, title: "Is Sotolon Relevant to the Aroma of Madeira Wine Blends?", journal: "Biomolecules", volume: "9", issue: "11", pages: "720", doi: "10.3390/biom9110720" },
+  "martins2013port": { authors: "Martins, R.C., Monforte, A.R., & Silva Ferreira, A.", year: 2013, title: "Port wine oxidation management: a multiparametric kinetic approach", journal: "Journal of Agricultural and Food Chemistry", volume: "61", issue: "22", pages: "5371–5379", doi: "10.1021/jf4005109" },
+  "sacks2012tdn": { authors: "Sacks, G.L., Gates, M.J., Ferry, F.X., Lavin, E.H., Kurtz, A.J., & Acree, T.E.", year: 2012, title: "Sensory threshold of 1,1,6-trimethyl-1,2-dihydronaphthalene (TDN) and concentrations in young Riesling and non-Riesling wines", journal: "Journal of Agricultural and Food Chemistry", volume: "60", issue: "12", pages: "2998–3004", doi: "10.1021/jf205203b" },
+  "ong1999gewurz": { authors: "Ong, P.K., & Acree, T.E.", year: 1999, title: "Similarities in the aroma chemistry of Gewürztraminer variety wines and lychee (Litchi chinesis Sonn.) fruit", journal: "Journal of Agricultural and Food Chemistry", volume: "47", issue: "2", pages: "665–670", doi: "10.1021/jf980452j" },
+  "wood2008rotundone": { authors: "Wood, C., Siebert, T.E., Parker, M., Capone, D.L., Elsey, G.M., Pollnitz, A.P., et al.", year: 2008, title: "From wine to pepper: rotundone, an obscure sesquiterpene, is a potent spicy aroma compound", journal: "Journal of Agricultural and Food Chemistry", volume: "56", issue: "10", pages: "3738–3744", doi: "10.1021/jf800183k" },
 };
 
 // Map cite-string prefixes (or distinctive substrings) to REFERENCES keys.
@@ -8482,7 +8763,36 @@ const CITE_TO_REF = [
   ["Gong et al. 2024", "gong2024kelp"],
   ["Shusterman & Avila 2003", "shusterman2003co2"],
   ["Gecer 2022", "gecer2022lilac"],
-  ["Freidig & Goldman 2014", "freidig2014beet"]
+  ["Freidig & Goldman 2014", "freidig2014beet"],
+  ["Neiens & Steinhaus 2018", "neiens2018hops"],
+  ["Ou et al. 2024 (six hop", "ou2024hops"],
+  ["Kishimoto et al. 2006", "kishimoto2006hops"],
+  ["Kishimoto et al. 2008", "kishimoto2008hops"],
+  ["Reglitz & Steinhaus 2017", "reglitz2017hops"],
+  ["Takoi et al. 2009", "takoi2009nelson"],
+  ["Sanekata et al. 2018", "sanekata2018sorachi"],
+  ["Matsui et al. 2016", "matsui2016saaz"],
+  ["Steinhaus & Schieberle 2000", "steinhaus2000hops"],
+  ["Akiyama et al. 2008", "akiyama2008ethiopian"],
+  ["Koyner et al. 2025", "koyner2025geisha"],
+  ["Ogutu et al. 2022", "ogutu2022kenya"],
+  ["Zakidou et al. 2021", "zakidou2021origin"],
+  ["Marek et al. 2020", "marek2020coffee"],
+  ["He, Chen et al. 2025", "he2025yunnan"],
+  ["Benkwitz et al. 2012", "benkwitz2012sauvignon"],
+  ["Mayr et al. 2014", "mayr2014shiraz"],
+  ["Kotseridis, Razungles et al. 2000", "kotseridis2000merlot"],
+  ["Kotseridis & Baumes 2000", "kotseridis2000impact"],
+  ["Campo, Cacho & Ferreira 2008", "campo2008dessert"],
+  ["Stamatopoulos et al. 2016", "stamatopoulos2016dessert"],
+  ["Bailly et al. 2006", "bailly2006sauternes"],
+  ["Aznar et al. 2001", "aznar2001rioja"],
+  ["Moyano et al. 2010", "moyano2010amontillado"],
+  ["Gaspar et al. 2019", "gaspar2019madeira"],
+  ["Martins et al. 2013", "martins2013port"],
+  ["Sacks et al. 2012", "sacks2012tdn"],
+  ["Ong & Acree 1999", "ong1999gewurz"],
+  ["Wood et al. 2008", "wood2008rotundone"],
 ];
 
 function refForCite(citeString) {
@@ -8818,6 +9128,37 @@ const ORIGIN_REFERENCES = {
   smithsonianbaking: { type: "web", authors: "Smithsonian Magazine", year: "accessed 2026", title: "How baking powder changed baking", publisher: "Smithsonian Magazine", url: "https://www.smithsonianmag.com/science-nature/great-uprising-how-powder-revolutionized-baking-180963772/" },
   wikivinegar: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Vinegar", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Vinegar" },
   wikiamaretto: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Amaretto", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Amaretto" },
+  murakami2006hops: { authors: "Murakami, A., Darby, P., Javornik, B., Pais, M.S.S., Seigner, E., Lutz, A., & Svoboda, P.", year: 2006, title: "Molecular phylogeny of wild hops, Humulus lupulus L.", journal: "Heredity", volume: "97", issue: "1", pages: "66–74" },
+  huellhistory: { type: "web", authors: "Hop Research Center Hüll", year: "accessed 2026", title: "History", publisher: "Hop Research Center Hüll", url: "https://www.hopfenforschung.de/en/?p=480" },
+  huellmelonpage: { type: "web", authors: "Hop Research Center Hüll", year: "accessed 2026", title: "Huell Melon", publisher: "Hop Research Center Hüll", url: "https://www.hopfenforschung.de/en/sorte/huell-melon/" },
+  huellpolarispage: { type: "web", authors: "Hop Research Center Hüll", year: "accessed 2026", title: "Polaris", publisher: "Hop Research Center Hüll", url: "https://www.hopfenforschung.de/en/sorte/polaris/" },
+  usdacascade: { type: "web", authors: "USDA Agricultural Research Service", year: "accessed 2026", title: "Cascade (21092)", publisher: "United States Department of Agriculture", url: "https://www.ars.usda.gov/ARSUserFiles/2450/hopcultivars/21092.html" },
+  wikihopvarieties: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "List of hop varieties", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/List_of_hop_varieties" },
+  beermavericcitra: { type: "web", authors: "Beer Maverick", year: "accessed 2026", title: "The Complete History of the Citra Hop", publisher: "Beer Maverick", url: "https://beermaverick.com/the-complete-history-of-the-citra-hop" },
+  oxfordnelson: { type: "web", authors: "The Oxford Companion to Beer", year: "accessed 2026", title: "Nelson Sauvin (hop)", publisher: "Craft Beer & Brewing", url: "https://beerandbrewing.com/dictionary/0gzIMJRQrS" },
+  oxfordsorachi: { type: "web", authors: "The Oxford Companion to Beer", year: "accessed 2026", title: "Sorachi Ace (hop)", publisher: "Craft Beer & Brewing", url: "https://beerandbrewing.com/dictionary/aI3QgiQcP4" },
+  unesco2023saaz: { type: "web", authors: "UNESCO World Heritage Centre", year: 2023, title: "Žatec and the Landscape of Saaz Hops", publisher: "UNESCO", url: "https://whc.unesco.org/en/list/1558" },
+  wikicoffeehistory: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "History of coffee", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/History_of_coffee" },
+  wikigeisha: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Geisha (coffee)", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Geisha_(coffee)" },
+  wikicoffeekenya: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Coffee production in Kenya", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Coffee_production_in_Kenya" },
+  wikicoffeecolombia: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Coffee production in Colombia", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Coffee_production_in_Colombia" },
+  wikicoffeebrazil: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Coffee production in Brazil", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Coffee_production_in_Brazil" },
+  wikicoffeeguatemala: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Coffee production in Guatemala", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Coffee_production_in_Guatemala" },
+  wikicoffeechina: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Coffee production in China", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Coffee_production_in_China" },
+  wikicoffeeindonesia: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Coffee production in Indonesia", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Coffee_production_in_Indonesia" },
+  tearawine: { type: "web", authors: "Te Ara, the Encyclopedia of New Zealand", year: "accessed 2026", title: "Wine", publisher: "New Zealand Government", url: "https://teara.govt.nz/en/wine/7" },
+  wikibarossa: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Barossa Valley wine region", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Barossa_Valley_wine_region" },
+  wikivassefelix: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Vasse Felix", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Vasse_Felix" },
+  wikibordeaux: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Bordeaux wine", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Bordeaux_wine" },
+  wikisauternes: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Sauternes (wine)", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Sauternes_(wine)" },
+  riojahistory: { type: "web", authors: "Consejo Regulador DOCa Rioja", year: "accessed 2026", title: "History", publisher: "Rioja Wine", url: "https://riojawine.com/en/the-designation/history/" },
+  wikisherry: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Sherry", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Sherry" },
+  wikimadeira: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Madeira wine", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Madeira_wine" },
+  wikidouro: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Douro DOC", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Douro_DOC" },
+  wikimosel: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Mosel (wine region)", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Mosel_(wine_region)" },
+  wikigewurz: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Gewürztraminer", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Gew%C3%BCrztraminer" },
+  wikimendoza: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Mendoza wine", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Mendoza_wine" },
+  robinsonmalbec: { type: "web", authors: "JancisRobinson.com", year: "accessed 2026", title: "How Malbec got to Argentina via Chile", publisher: "JancisRobinson.com", url: "https://www.jancisrobinson.com/articles/how-malbec-got-to-argentina-via-chile" },
 };
 
 function formatOriginRef(ref) {
@@ -8958,6 +9299,10 @@ const NOTE_ICONS = {
   whitechocolate:"🤍", brownbutter:"🧈", toffee:"🍬", butterscotch:"🍮", candycorn:"🍬", cookiebutter:"🍪",
   whitecake:"🍰", yellowcake:"🎂", irishcream:"🥛", rootbeer:"🥤", balsamic:"🍶", whitevinegar:"🫙",
   acetone:"🧪",
+  // Hops, coffees and wines by region
+  hops:"🌿", cascadehop:"🍊", citrahop:"🥭", simcoehop:"🌲", nelsonhop:"🍇", huellmelonhop:"🍈", polarishop:"❄️", sorachihop:"🍋", saazhop:"🌿", hallertauhop:"🌿",
+  ethiopiancoffee:"☕", geishacoffee:"🌼", kenyancoffee:"☕", colombiancoffee:"☕", braziliancoffee:"☕", guatemalancoffee:"☕", yunnancoffee:"☕", sumatrancoffee:"☕",
+  marlboroughsauv:"🥂", barossashiraz:"🍷", margaretshiraz:"🍷", bordeauxred:"🍷", sauternes:"🍯", rioja:"🍷", jerezsherry:"🥃", madeirawine:"🥃", portwine:"🍷", moselriesling:"🥂", alsacegewurz:"🥂", mendozamalbec:"🍷",
 };
 const GROUP_ICON = { fruity:"🍑", floral:"🌸", roasted:"☕", spice:"🧂", herbal:"🌿", earthy:"🌾", nutty:"🥜",
   sweet:"🍬", fermented:"🫧", vegetal:"🥬", other:"✨" };
@@ -9345,6 +9690,7 @@ const TAXON_COMMON = {
   Cactaceae: "Cactus family", Actinidiaceae: "Kiwifruit family", Proteaceae: "Protea family",
   Euphorbiaceae: "Spurge family", Santalaceae: "Sandalwood family",
   Tuberaceae: "Truffle family", Suidae: "Pig family", Bovidae: "Cattle family",
+  Cannabaceae: "Hemp and hop family",
 };
 
 // One-sentence diagnostic ("what identifies this family") shown on a family's
@@ -9407,6 +9753,7 @@ const FAMILY_INFO = {
   Tuberaceae: "Not a plant. Fungi that fruit underground on tree roots. Their strong smell draws the animals that dig them up and spread the spores.",
   Suidae: "Not a plant. Pigs and wild boar. Bacon smells the way it does mostly because of curing, smoke and frying.",
   Bovidae: "Not a plant. Cattle, sheep, goats and antelopes. The smell of leather owes much to tanning and finishing as well as to the hide.",
+  Cannabaceae: "Hemp, hops and hackberries. Hops and hemp carry male and female flowers on separate plants, and their sticky resin glands hold the aroma.",
 };
 
 // Optional ecological annotations for family florets. These are deliberately
@@ -12964,7 +13311,7 @@ function renderNoteDetail(noteId) {
       if (rows.length === 0) return "";
       return `
     <div class="section">
-      <div class="section-title">How ${n.label}'s varietals differ</div>
+      <div class="section-title">How ${n.label}${n.label.endsWith("s") ? "'" : "'s"} varietals differ</div>
       <table class="cereal-table">
         <thead><tr><th>Variety</th><th>What sets it apart</th></tr></thead>
         <tbody>
@@ -17733,7 +18080,7 @@ function mapExportRows() {
   };
   const rows = [];
   Object.entries(ORIGIN_LAYERS).forEach(([layerId, layer]) => mapExportNotes().forEach(note => {
-    const origin = layer.record(note.id), wild = WILD_HOMES[note.id];
+    const origin = layer.record(note.id), wild = wildHomeOf(note.id);
     if (!origin) return;
     const organism = taxonPath(note).length === 3;
     const base = {
@@ -18033,7 +18380,7 @@ function placeOriginLabels() {
 // an honest account of the method so "how did you determine this" has a
 // real answer instead of a fabricated source.
 function openOriginDetail(note) {
-  const layer = ORIGIN_LAYERS[state.originLayer], origin = originRecord(note.id), wild = WILD_HOMES[note.id];
+  const layer = ORIGIN_LAYERS[state.originLayer], origin = originRecord(note.id), wild = wildHomeOf(note.id);
   closeMiscDrawer();
   const panel = document.getElementById("origins-detail-panel");
   const content = document.getElementById("origins-detail-content");
@@ -18079,7 +18426,9 @@ function openOriginDetail(note) {
 
   if (!origin) {
     const p = document.createElement("p");
-    p.textContent = `This app has no reliable record of ${note.label} for the ${layer.name} map, so it has no pin here.`;
+    p.textContent = state.originLayer === "wild" && wild
+      ? `The wild plant behind ${note.label} has one pin, under ${NOTE_BY_ID[note.subOf].label} (${wild.region}).`
+      : `This app has no reliable record of ${note.label} for the ${layer.name} map, so it has no pin here.`;
     content.append(p);
   } else if (origin.fullExplanation) {
     const p = document.createElement("p");
@@ -18135,7 +18484,8 @@ function openOriginDetail(note) {
     const there = other.record(note.id);
     const el = document.createElement(there ? "button" : "p");
     el.className = there ? `origin-layer-link ${other.pin}` : "no-source";
-    el.textContent = there ? `${other.name}: ${there.region}` : `${other.name}: not recorded`;
+    el.textContent = there ? `${other.name}: ${there.region}`
+      : id === "wild" && wild ? `${other.name}: pinned under ${NOTE_BY_ID[note.subOf].label}` : `${other.name}: not recorded`;
     if (there) { el.type = "button"; el.addEventListener("click", () => setOriginLayer(id)); }
     journey.append(el);
   });
@@ -18343,7 +18693,7 @@ function buildOriginMarkers() {
       const g = make("g", `origin-marker ${layer.pin}`);
       g.dataset.note = note.id;
       g.dataset.x = x; g.dataset.y = y;
-      const wild = WILD_HOMES[note.id];
+      const wild = wildHomeOf(note.id);
       if (state.originLayer !== "wild" && wild) travels.append(...originTravel(note.id, wild, [[x, y]]));
       g.setAttribute("role", "button");
       g.setAttribute("tabindex", "0");
