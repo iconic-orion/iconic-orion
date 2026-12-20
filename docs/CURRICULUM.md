@@ -39,6 +39,10 @@ Total: about 4 hours. Sessions 0 through 3 form a complete **core course** of ab
 - **Weekly series:** one session a week, with the "between sessions" practice below.
 - **Self-guided:** the learner reads the "Say" and "Try" prompts themselves and keeps a notebook.
 
+**Standalone demos.** Short tastings that work without the full course:
+
+- [Why does Ethiopian coffee taste so different from Guatemalan?](demos/coffee-origins.md) (45 minutes)
+
 ---
 
 ## 3. Materials
