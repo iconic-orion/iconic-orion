@@ -41,7 +41,7 @@ Total: about 4 hours. Sessions 0 through 3 form a complete **core course** of ab
 
 **Standalone demos.** Short tastings that work without the full course:
 
-- [Why does Ethiopian coffee taste so different from Guatemalan?](demos/coffee-origins.md) (45 minutes)
+- [What am I smelling?](demos/mystery-aroma.md), a mystery aroma from the pantry (30 minutes)
 
 ---
 
