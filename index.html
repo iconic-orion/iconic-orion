@@ -705,6 +705,7 @@
      click target, so a reader doesn't need to land precisely on the glyph. */
   label.has-varietal-toggle { cursor: pointer; }
   .note-subrows { padding-left: 16px; border-left: 1px solid var(--line); margin-left: 4px; }
+  .note-evidence { margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: var(--ink); }
   .note-umbrella-mark { color: var(--accent); font-weight: 800; margin-left: 1px; }
   .note-umbrella-explainer { margin: 6px 8px 10px 0; padding: 9px 10px;
     border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
@@ -2533,6 +2534,8 @@
   .tx-oak-label-trunk { pointer-events: none; font-weight: 700; }
   .tx-oak-label.tx-oak-tasted { fill: #ffffff; font-weight: 800; }
   .tx-oak-label.tx-oak-lit { fill: var(--accent); }
+  .tx-oak-moss { fill: #6f9a3f; stroke: #3f5d24; stroke-width: 2; }
+  .tx-oak-moss-tips { fill: none; stroke: #b5cf7a; stroke-width: 2.5; stroke-linecap: round; }
   .tx-oak-bee .wing { fill: #cfdde2; stroke: #7f929a; stroke-width: 2; }
   .tx-oak-bee .body { fill: #e3a735; stroke: #3a2913; stroke-width: 2.5; }
   .tx-oak-bee .stripe { fill: none; stroke: #3a2913; stroke-width: 6; }
@@ -3129,7 +3132,7 @@
   .omc-zoom button { width: 26px; height: 26px; border-radius: 4px; font-size: 15px; font-weight: 600; }
 
   #origins-legend {
-    padding: 8px 16px;
+    padding: 8px 16px 48px; /* clear of the Enter experience button */
     font-size: 11px; line-height: 1; color: var(--ink-dim);
     border-top: 1px solid var(--line);
     display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
@@ -3150,6 +3153,20 @@
      the zoom buttons or a pin. setWorkspace() moves it there and back. */
   #origins-view > #tasting-tray { position: static; transform: none; align-self: center; flex-shrink: 0; margin: 6px 12px; }
   .tray-chip.off-map { border-style: dashed; opacity: 0.65; }
+  #origins-misc-open { min-height: 32px; padding: 5px 12px; border: 1px dashed var(--accent); border-radius: 999px;
+    background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+  #origins-misc-open:hover, #origins-misc-open[aria-expanded="true"] { background: var(--accent); color: #16130f; }
+  #origins-misc-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .misc-item { border-top: 1px solid var(--line); }
+  .misc-item > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-size: 13px; font-weight: 650; cursor: pointer; list-style: none; }
+  .misc-item > summary::-webkit-details-marker { display: none; }
+  .misc-item > summary::after { content: "▾"; margin-left: auto; color: var(--accent); }
+  .misc-item[open] > summary::after { content: "▴"; }
+  .misc-item > summary:focus-visible { outline: 2px solid var(--accent); }
+  .misc-item label { display: block; margin: 10px 0 4px; color: var(--ink); font-size: 12px; font-weight: 650; line-height: 1.4; }
+  .misc-item textarea { width: 100%; min-height: 64px; box-sizing: border-box; padding: 8px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--panel-2); color: var(--ink); font: inherit; font-size: 16px; resize: vertical; }
+  .misc-area { fill: var(--accent); fill-opacity: 0.2; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; pointer-events: none; }
   #origins-more { flex-basis: 100%; }
   #origins-more > summary { display: none; min-height: 32px; align-items: center; color: var(--accent); font-weight: 700; cursor: pointer; }
   #origins-more > summary::after { content: " ▾"; white-space: pre; }
@@ -3194,6 +3211,7 @@
     #origins-legend-origin { gap: 10px 16px; }
     #origins-more > summary { display: flex; }
     #origins-view .tray-title { display: none; }
+    #origins-body:has(#origins-detail-panel:not([hidden])) ~ #tasting-tray { margin-bottom: 66px; }
     #origins-layers button { min-height: 36px; padding: 5px 9px; }
     /* An open note needs the room more than the key does. */
     #origins-body:has(#origins-detail-panel:not([hidden])) ~ #origins-legend, #origins-body:has(#origins-detail-panel:not([hidden])) #origins-subtitle { display: none; }
@@ -4902,6 +4920,7 @@
       <span class="ol-item" data-on="grown modern"><svg width="24" height="10" style="color:var(--pin-wild)"><line x1="2" y1="5" x2="22" y2="5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="20" cy="5" r="2.5" fill="currentColor"/></svg>Back to its wild home</span>
       <span class="ol-item" data-on="wild"><svg width="24" height="10"><line x1="2" y1="5" x2="22" y2="5" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="5" r="3.5" fill="currentColor"/></svg>Known place</span>
       <span class="ol-item" data-on="wild"><svg width="24" height="10"><line x1="2" y1="5" x2="22" y2="5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="4" cy="5" r="3.5" fill="currentColor"/></svg>Approximate place</span>
+      <button type="button" id="origins-misc-open"></button>
       <span class="ol-sep">·</span>
       <!-- Map-local visibility filters (see buildOriginsLegendFilters()): the
            master "only my experience" declutter switch plus one checkbox per flavor
@@ -5060,7 +5079,7 @@
   <div id="taxonomy-tree-scroll">
     <svg id="taxonomy-svg"></svg>
   </div>
-  <p id="taxonomy-legend-note">The oak holds the plants, dividing from Order to Family to Genus to Species. Notes that share a species are leaves on one twig: some are varieties, some are parts of the plant and some are preparations. Fungi run through the soil as a mycelium. The network is a picture, since neither of these two fungi is known to partner with oak roots. Animals stand around the trunk, and protists are under the magnifier. Process notes and umbrella terms such as Berry* stay on the Wheel because they are not single organisms.</p>
+  <p id="taxonomy-legend-note">The oak holds the plants, dividing from Order to Family to Genus to Species. Notes that share a species are leaves on one twig: some are varieties, some are parts of the plant and some are preparations. Fungi run through the soil as a mycelium. The network is a picture. Truffles do live on oak roots, but mushroom and yeast do not. Moss is a plant with no wood, so it grows on the trunk. Animals stand on the ground, and protists are under the magnifier. Process notes and umbrella terms such as Berry* stay on the Wheel because they are not single organisms.</p>
 </div>
 <button type="button" id="taxonomy-sheet-handle" aria-label="Resize Tree detail panel" aria-valuetext="Half height" title="Drag to resize detail; tap to change height">
   <span class="taxonomy-sheet-grip" aria-hidden="true"></span>
@@ -5298,7 +5317,8 @@ const NOTES = [
   { id: "mango",       label: "Mango",              group: "fruity",   common: false, genus: "Mangifera", family: "Anacardiaceae", order: "Sapindales", species: "Mangifera indica" },
   { id: "lychee",      label: "Lychee",              group: "fruity",   common: true,  genus: "Litchi", family: "Sapindaceae", order: "Sapindales", species: "Litchi chinensis" },
   { id: "passionfruit",label: "Passionfruit",       group: "fruity",   common: false, genus: "Passiflora", family: "Passifloraceae", order: "Malpighiales", species: "Passiflora edulis" },
-  { id: "grape",       label: "Grape / concord",    group: "fruity",   common: true,  genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis spp." },
+  { id: "grape",       label: "Grape",              group: "fruity",   common: true,  genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera",
+    evidenceNote: "Measured in Hutai-8, a table grape bred from European and American grapes. The candy-like grape smell belongs to Concord grape, which has its own note." },
   { id: "cucumber",    label: "Cucumber",           group: "fruity",   common: true,  genus: "Cucumis", family: "Cucurbitaceae", order: "Cucurbitales", species: "Cucumis sativus" },
   { id: "melonrind",   label: "Melon rind",         group: "fruity",   common: false, genus: "Cucumis", family: "Cucurbitaceae", order: "Cucurbitales", species: "Cucumis melo", leafKind: "part" },
   { id: "watermelon",  label: "Watermelon",         group: "fruity",   common: true,  genus: "Citrullus", family: "Cucurbitaceae", order: "Cucurbitales", species: "Citrullus lanatus" },
@@ -5388,10 +5408,9 @@ const NOTES = [
   { id: "pecan",       label: "Pecan",              group: "nutty",    common: true,  genus: "Carya", family: "Juglandaceae", order: "Fagales", species: "Carya illinoinensis" },
   { id: "walnut",      label: "Walnut",              group: "nutty",    common: true,  genus: "Juglans", family: "Juglandaceae", order: "Fagales", species: "Juglans regia" },
   // earthy
-  // The note's own label calls out cedar specifically, so "Woody / cedar"
-  // anchors to genus Cedrus rather than the umbrella bucket — same family
-  // (Pinaceae) as Pine, different genus.
-  { id: "woody",       label: "Woody / cedar",      group: "earthy",  common: true,  genus: "Cedrus", family: "Pinaceae", order: "Pinales", species: "Cedrus spp." },
+  // Cedar has its own note, so Woody is the broad word for many unrelated trees.
+  { id: "woody",       label: "Woody",              group: "earthy",  common: true,  taxonBucket: "umbrella",
+    umbrellaNote: "It gathers the main compounds of the woods on this wheel: cedar, sandalwood, oak and pine. Those trees sit in three plant families. If you can name the wood, score that note instead." },
   { id: "pine",        label: "Pine / resin",       group: "herbal",  common: true,  genus: "Pinus", family: "Pinaceae", order: "Pinales", species: "Pinus spp." },
   // Eucalyptus is Myrtaceae, not even close to pine's Pinaceae — promoted to
   // its own standalone slider (it has its own real, sourced compounds and is
@@ -5500,7 +5519,91 @@ const NOTES = [
 ,
   // Other: real perceptions that are not a food's own smell. CO₂ has almost no
   // odor. It turns to carbonic acid on the wet lining of the nose and is felt.
-  { id: "carbonation", label: "Carbonation / sparkling water", group: "other", common: true, taxonBucket: "process" }];
+  { id: "carbonation", label: "Carbonation / sparkling water", group: "other", common: true, taxonBucket: "process" },
+  // Second tasting list: 60-odd requested notes. Recipes and solvents are "process".
+  { id: "roastedcoconut", label: "Roasted coconut", group: "nutty", common: true, subOf: "coconut", genus: "Cocos", family: "Arecaceae", order: "Arecales", species: "Cocos nucifera", leafKind: "preparation" },
+  { id: "makrutlime", label: "Makrut (kefir) lime", group: "fruity", common: true, genus: "Citrus", family: "Rutaceae", order: "Sapindales", species: "Citrus hystrix" },
+  { id: "keylime", label: "Key lime", group: "fruity", common: true, genus: "Citrus", family: "Rutaceae", order: "Sapindales", species: "Citrus × aurantiifolia" },
+  { id: "guava", label: "Guava", group: "fruity", common: true, genus: "Psidium", family: "Myrtaceae", order: "Myrtales", species: "Psidium guajava" },
+  { id: "grannysmith", label: "Granny Smith apple", group: "fruity", common: true, genus: "Malus", family: "Rosaceae", order: "Rosales", species: "Malus domestica", leafKind: "variety" },
+  { id: "blackcherry", label: "Black cherry", group: "fruity", common: true, subOf: "cherry", genus: "Prunus", family: "Rosaceae", order: "Rosales", species: "Prunus avium" },
+  { id: "tartcherry", label: "Tart cherry", group: "fruity", common: true, subOf: "cherry", genus: "Prunus", family: "Rosaceae", order: "Rosales", species: "Prunus cerasus" },
+  { id: "whitepeach", label: "White peach", group: "fruity", common: true, subOf: "stonefruit", genus: "Prunus", family: "Rosaceae", order: "Rosales", species: "Prunus persica", leafKind: "variety" },
+  { id: "apricot", label: "Apricot", group: "fruity", common: true, genus: "Prunus", family: "Rosaceae", order: "Rosales", species: "Prunus armeniaca" },
+  { id: "prune", label: "Prune", group: "fruity", common: true, genus: "Prunus", family: "Rosaceae", order: "Rosales", species: "Prunus domestica", leafKind: "preparation", noCompoundNote: "A prune is a dried European plum. No study that ties its smell to a compound was confirmed, so none is linked here." },
+  { id: "concord", label: "Concord grape", group: "fruity", common: true, genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis labrusca" },
+  { id: "blackraisin", label: "Black raisin", group: "fruity", common: true, genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation" },
+  { id: "goldenraisin", label: "Golden raisin", group: "fruity", common: true, genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation" },
+  { id: "pricklypear", label: "Prickly pear", group: "fruity", common: true, genus: "Opuntia", family: "Cactaceae", order: "Caryophyllales", species: "Opuntia ficus-indica" },
+  { id: "dragonfruit", label: "Pink dragon fruit", group: "fruity", common: true, genus: "Selenicereus", family: "Cactaceae", order: "Caryophyllales", species: "Selenicereus undatus" },
+  { id: "huckleberry", label: "Huckleberry", group: "fruity", common: true, genus: "Vaccinium", family: "Ericaceae", order: "Ericales", species: "Vaccinium membranaceum", noCompoundNote: "No aroma study of the western huckleberry was found, so no compound is linked. Blueberry is its close relative." },
+  { id: "kiwi", label: "Kiwi", group: "fruity", common: true, genus: "Actinidia", family: "Actinidiaceae", order: "Ericales", species: "Actinidia chinensis" },
+  { id: "blueraspberry", label: "Blue raspberry flavor", group: "fruity", common: true, taxonBucket: "process",
+    evidenceNote: "No analysis of blue raspberry flavoring was found. It is usually described as a blend of banana, pineapple and cherry flavors, so these links come from those fruits." },
+  { id: "elderflower", label: "Elderflower", group: "floral", common: true, genus: "Sambucus", family: "Viburnaceae", order: "Dipsacales", species: "Sambucus nigra", leafKind: "part" },
+  { id: "hibiscus", label: "Hibiscus / jamaica", group: "floral", common: true, genus: "Hibiscus", family: "Malvaceae", order: "Malvales", species: "Hibiscus sabdariffa" },
+  { id: "thaichili", label: "Thai chili", group: "spice", common: true, genus: "Capsicum", family: "Solanaceae", order: "Solanales", species: "Capsicum annuum", leafKind: "variety",
+    evidenceNote: "No study of Thai chili was found, so these links are borrowed from jalapeño." },
+  { id: "jalapeno", label: "Jalapeño", group: "spice", common: true, genus: "Capsicum", family: "Solanaceae", order: "Solanales", species: "Capsicum annuum", leafKind: "variety" },
+  { id: "chipotle", label: "Chipotle", group: "spice", common: true, genus: "Capsicum", family: "Solanaceae", order: "Solanales", species: "Capsicum annuum", leafKind: "preparation",
+    evidenceNote: "No study of chipotle was found, so these links are borrowed from smoked paprika, another smoked pepper." },
+  { id: "habanero", label: "Habanero", group: "spice", common: true, genus: "Capsicum", family: "Solanaceae", order: "Solanales", species: "Capsicum chinense" },
+  { id: "turmeric", label: "Turmeric", group: "spice", common: true, genus: "Curcuma", family: "Zingiberaceae", order: "Zingiberales", species: "Curcuma longa" },
+  { id: "juniper", label: "Juniper berry", group: "herbal", common: true, genus: "Juniperus", family: "Cupressaceae", order: "Cupressales", species: "Juniperus communis" },
+  { id: "lemongrass", label: "Lemongrass", group: "herbal", common: true, genus: "Cymbopogon", family: "Poaceae", order: "Poales", species: "Cymbopogon citratus" },
+  { id: "basil", label: "Basil", group: "herbal", common: true, genus: "Ocimum", family: "Lamiaceae", order: "Lamiales", species: "Ocimum basilicum" },
+  { id: "dill", label: "Dill", group: "herbal", common: true, genus: "Anethum", family: "Apiaceae", order: "Apiales", species: "Anethum graveolens" },
+  { id: "fennel", label: "Fennel", group: "herbal", common: true, genus: "Foeniculum", family: "Apiaceae", order: "Apiales", species: "Foeniculum vulgare" },
+  { id: "hay", label: "Hay", group: "herbal", common: true, genus: "Anthoxanthum", family: "Poaceae", order: "Poales", species: "Anthoxanthum odoratum" },
+  { id: "marshmallowroot", label: "Marshmallow root", group: "herbal", common: true, genus: "Althaea", family: "Malvaceae", order: "Malvales", species: "Althaea officinalis", leafKind: "part", noCompoundNote: "No aroma study of marshmallow root was found, so no compound is linked. The sweet called marshmallow is now usually made without the plant." },
+  { id: "bitters", label: "Bitters", group: "herbal", common: true, taxonBucket: "process", noCompoundNote: "Bitters are blends, and each maker keeps its own recipe. Much of what you notice is bitterness, which is a taste. No analysis of their smell was found, so no compound is linked." },
+  { id: "cutgrass", label: "Cut grass", group: "earthy", common: true, subOf: "green", genus: "Poa", family: "Poaceae", order: "Poales", species: "Poa spp." },
+  { id: "cedar", label: "Cedar", group: "earthy", common: true, genus: "Cedrus", family: "Pinaceae", order: "Pinales", species: "Cedrus spp." },
+  { id: "sandalwood", label: "Sandalwood", group: "earthy", common: true, genus: "Santalum", family: "Santalaceae", order: "Santalales", species: "Santalum album" },
+  { id: "oakbarrel", label: "Oak barrel", group: "earthy", common: true, genus: "Quercus", family: "Fagaceae", order: "Fagales", species: "Quercus spp." },
+  { id: "hickory", label: "Hickory", group: "earthy", common: true, genus: "Carya", family: "Juglandaceae", order: "Fagales", species: "Carya ovata", noCompoundNote: "No aroma study of unsmoked hickory was found, so no compound is linked. Smoked hickory has its own note." },
+  { id: "moss", label: "Moss", group: "earthy", common: true, order: "Bryophyta", kingdom: "Plantae",
+    evidenceNote: "Measured in Neckeropsis undulata, a moss from the Brazilian Amazon. Other mosses also give off 1-octen-3-ol, and each species has its own mix." },
+  { id: "truffle", label: "Truffle", group: "earthy", common: true, genus: "Tuber", family: "Tuberaceae", order: "Pezizales", species: "Tuber spp.", kingdom: "Fungi" },
+  { id: "leather", label: "Leather", group: "earthy", common: true, genus: "Bos", family: "Bovidae", order: "Artiodactyla", species: "Bos taurus", kingdom: "Animalia" },
+  { id: "rubber", label: "Rubber", group: "earthy", common: true, genus: "Hevea", family: "Euphorbiaceae", order: "Malpighiales", species: "Hevea brasiliensis" },
+  { id: "redbell", label: "Red bell pepper", group: "vegetal", common: true, subOf: "bellpepper", genus: "Capsicum", family: "Solanaceae", order: "Solanales", species: "Capsicum annuum", leafKind: "variety" },
+  { id: "yellowbell", label: "Yellow bell pepper", group: "vegetal", common: true, subOf: "bellpepper", genus: "Capsicum", family: "Solanaceae", order: "Solanales", species: "Capsicum annuum", leafKind: "variety" },
+  { id: "roastedbell", label: "Roasted bell pepper", group: "vegetal", common: true, subOf: "bellpepper", genus: "Capsicum", family: "Solanaceae", order: "Solanales", species: "Capsicum annuum", leafKind: "preparation",
+    evidenceNote: "The study behind these links roasted the seeds of peppers. No study of the roasted flesh was found." },
+  { id: "pumpkin", label: "Pumpkin", group: "vegetal", common: true, genus: "Cucurbita", family: "Cucurbitaceae", order: "Cucurbitales", species: "Cucurbita spp." },
+  { id: "sweetcorn", label: "Sweet corn", group: "vegetal", common: true, genus: "Zea", family: "Poaceae", order: "Poales", species: "Zea mays", leafKind: "variety" },
+  { id: "smokedhickory", label: "Smoked hickory", group: "roasted", common: true, subOf: "smoky", genus: "Carya", family: "Juglandaceae", order: "Fagales", species: "Carya ovata", leafKind: "preparation" },
+  { id: "bacon", label: "Bacon", group: "roasted", common: true, genus: "Sus", family: "Suidae", order: "Artiodactyla", species: "Sus scrofa domesticus", kingdom: "Animalia" },
+  { id: "tar", label: "Tar", group: "roasted", common: true, taxonBucket: "process" },
+  { id: "macadamia", label: "Macadamia nut", group: "nutty", common: true, genus: "Macadamia", family: "Proteaceae", order: "Proteales", species: "Macadamia integrifolia", noCompoundNote: "The macadamia study found here follows how the nut goes stale in storage. It does not name what makes a fresh one smell like macadamia, so no compound is linked." },
+  { id: "amaretto", label: "Amaretto", group: "nutty", common: true, taxonBucket: "process",
+    evidenceNote: "No study of amaretto was found, so this link comes from a study of apricot kernels, which flavor many amarettos." },
+  { id: "darkchocolate", label: "Dark chocolate", group: "sweet", common: true, subOf: "chocolate", genus: "Theobroma", family: "Malvaceae", order: "Malvales", species: "Theobroma cacao", leafKind: "preparation" },
+  { id: "milkchocolate", label: "Milk chocolate", group: "sweet", common: true, subOf: "chocolate", genus: "Theobroma", family: "Malvaceae", order: "Malvales", species: "Theobroma cacao", leafKind: "preparation" },
+  { id: "whitechocolate", label: "White chocolate", group: "sweet", common: true, genus: "Theobroma", family: "Malvaceae", order: "Malvales", species: "Theobroma cacao", leafKind: "preparation",
+    evidenceNote: "No study of white chocolate was found, so these links come from studies of vanilla and cream." },
+  { id: "brownbutter", label: "Brown butter", group: "sweet", common: true, taxonBucket: "process" },
+  { id: "toffee", label: "Toffee", group: "sweet", common: true, taxonBucket: "process",
+    evidenceNote: "No study of toffee was found, so these links come from studies of browned butter and cooked sugar." },
+  { id: "butterscotch", label: "Butterscotch", group: "sweet", common: true, taxonBucket: "process",
+    evidenceNote: "No study of butterscotch was found, so these links come from studies of browned butter, brown sugar and vanilla." },
+  { id: "candycorn", label: "Candy corn", group: "sweet", common: true, taxonBucket: "process",
+    evidenceNote: "No study of candy corn was found, so these links come from studies of vanilla and honey, its two named flavors." },
+  { id: "cookiebutter", label: "Cookie butter", group: "sweet", common: true, taxonBucket: "process",
+    evidenceNote: "No study of the spread was found, so these links come from studies of baked biscuits, cinnamon and cooked sugar. Belgian speculoos leans on caramelized sugar, and Dutch speculaas leans on spice." },
+  { id: "whitecake", label: "White cake", group: "sweet", common: true, taxonBucket: "process",
+    evidenceNote: "These links come from studies of sponge cake and vanilla. White cake leaves out the egg yolk." },
+  { id: "yellowcake", label: "Yellow cake", group: "sweet", common: true, taxonBucket: "process",
+    evidenceNote: "These links come from studies of sponge cake, vanilla and butter. Yellow cake keeps the egg yolk." },
+  { id: "irishcream", label: "Irish cream flavor", group: "sweet", common: true, taxonBucket: "process",
+    evidenceNote: "No study of Irish cream was found, so these links come from studies of cream and whiskey. The whiskey study used American bourbon." },
+  { id: "rootbeer", label: "Root beer flavor", group: "sweet", common: true, taxonBucket: "process",
+    evidenceNote: "No study of root beer was found, so these links come from studies of its ingredients. Recipes vary. Sweet birch, wintergreen, vanilla and anise are common in them. Sassafras once led the flavor, until the United States banned its safrole in 1960." },
+  { id: "balsamic", label: "Balsamic vinegar", group: "fermented", common: true, genus: "Vitis", family: "Vitaceae", order: "Vitales", species: "Vitis vinifera", leafKind: "preparation" },
+  { id: "whitevinegar", label: "White vinegar", group: "fermented", common: true, taxonBucket: "process" },
+  { id: "acetone", label: "Acetone", group: "other", common: true, taxonBucket: "process" }
+];
 
 // Compounds with class, literature anchor, odor-threshold tier, and specificity.
 // threshold tiers: "very-low" (sub-ppt to ppt — everyone smells trace amounts),
@@ -5632,7 +5735,28 @@ const COMPOUNDS = [
   { id: "peitc",         label: "Phenethyl isothiocyanate", class: "isothiocyanate", commonName: "PEITC", threshold: "low", specificity: "shared", thresholdSrc: "The relatively dominant isothiocyanate in horseradish powder, vs. wasabi's AITC-plus-PEITC mix (Sultana, Savage, McNeil, Porter & Clark 2003).", note: "Present in both wasabi and horseradish, but proportionally more dominant in horseradish — part of its more singular, sinus-clearing heat versus wasabi's greener complexity." },
   { id: "hemf",          label: "HEMF",              class: "furanone", commonName: "4-hydroxy-2(or 5)-ethyl-5(or 2)-methyl-3(2H)-furanone", threshold: "very-low", specificity: "shared", thresholdSrc: "Character-impact compound of both miso and shoyu/soy sauce, formed by yeast during fermentation (Kumazawa, Kaneko & Nishimura 2013).", note: "A sweet, caramel-like furanone — the shared backbone of miso and soy sauce's aroma, both being fermented-soybean products made by related koji/yeast processes." },
   { id: "methylfuranthiol", label: "2-Methyl-3-furanthiol", class: "thiol", threshold: "very-low", specificity: "signature", thresholdSrc: "Identified as contributing the cooked meat-like aroma of fermented soy sauce, on top of its shared HEMF base (Meng, Kitagawa, Imamura, Katayama, Obata & Sugawara 2017).", note: "Soy sauce's addition beyond the caramel HEMF it shares with miso — a meaty, savory thiol that's part of why soy sauce reads more umami-forward than miso's sweeter ferment." },
-  { id: "carbonicacid",  label: "Carbonic acid",     class: "inorganic-acid", commonName: "H₂CO₃, from dissolved CO₂", threshold: "high", specificity: "signature", thresholdSrc: "Some people felt it in the nose at or below 20% CO₂ in air, others only above 30% (Shusterman & Avila 2003).", note: "The prickle of sparkling water. CO₂ has almost no smell of its own. On the wet lining of the nose it becomes carbonic acid, which releases acid, and the trigeminal nerve reports a sharp sting." }
+  { id: "carbonicacid",  label: "Carbonic acid",     class: "inorganic-acid", commonName: "H₂CO₃, from dissolved CO₂", threshold: "high", specificity: "signature", thresholdSrc: "Some people felt it in the nose at or below 20% CO₂ in air, others only above 30% (Shusterman & Avila 2003).", note: "The prickle of sparkling water. CO₂ has almost no smell of its own. On the wet lining of the nose it becomes carbonic acid, which releases acid, and the trigeminal nerve reports a sharp sting." },
+  { id: "z3hexenal", label: "(Z)-3-Hexenal", class: "aldehyde", commonName: "leaf aldehyde", threshold: "very-low", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Freshly cut leaf. Plants make it within seconds of being broken." },
+  { id: "hexenylac", label: "cis-3-Hexenyl acetate", class: "ester", threshold: "low", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Green, sweet and grassy. The main scent given off by freshly cut grass." },
+  { id: "hex2mb", label: "Hexyl 2-methylbutanoate", class: "ester", threshold: "medium", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Green-apple ester." },
+  { id: "mha3", label: "3-Mercaptohexyl acetate", class: "thiol", threshold: "very-low", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Guava and passionfruit. A sulfur compound that smells tropical at trace levels." },
+  { id: "roseoxide", label: "cis-Rose oxide", class: "terpene", threshold: "low", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Floral and a little green. One of the compounds that gives elderflower its own scent." },
+  { id: "habaneroester", label: "6-Methyl-(E)-4-heptenyl 3-methylbutanoate", class: "ester", commonName: "habanero ester", threshold: "medium", specificity: "signature", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Fruity ester that stood out when habanero was compared with other chilies." },
+  { id: "arturmerone", label: "ar-Turmerone", class: "ketone", threshold: "high", specificity: "signature", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Warm and earthy. A main part of turmeric oil." },
+  { id: "dillether", label: "Dill ether", class: "terpene", threshold: "low", specificity: "signature", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "The character compound of fresh dill leaf." },
+  { id: "fenchone", label: "Fenchone", class: "ketone", threshold: "medium", specificity: "signature", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Camphor-like and bitter. It helps set fennel apart from anise." },
+  { id: "estragole", label: "Estragole", class: "phenylpropene", commonName: "methyl chavicol", threshold: "medium", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Sweet anise scent in Thai basil and fennel." },
+  { id: "coumarin", label: "Coumarin", class: "lactone", threshold: "medium", specificity: "signature", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Sweet dried hay." },
+  { id: "santalol", label: "α-Santalol", class: "terpene", threshold: "medium", specificity: "signature", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Creamy wood. A main part of East Indian sandalwood oil." },
+  { id: "atlantone", label: "(E)-α-Atlantone", class: "ketone", threshold: "medium", specificity: "signature", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "The largest part of Atlas cedar wood oil." },
+  { id: "himachalene", label: "β-Himachalene", class: "terpene", threshold: "high", specificity: "signature", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Woody sesquiterpene from true cedars." },
+  { id: "whiskylactone", label: "cis-Whisky lactone", class: "lactone", commonName: "oak lactone", threshold: "medium", specificity: "signature", thresholdSrc: "~20 µg/L (Cameleyre et al. 2020).", note: "Coconut and fresh oak. It moves from barrel wood into what the barrel holds." },
+  { id: "syringol", label: "Syringol", class: "phenol", commonName: "2,6-dimethoxyphenol", threshold: "high", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Sweet wood smoke. It comes from the lignin of hardwoods." },
+  { id: "btmm", label: "Bis(methylthio)methane", class: "sulfide", commonName: "2,4-dithiapentane", threshold: "very-low", specificity: "signature", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "The garlicky heart of white truffle." },
+  { id: "aceticacid", label: "Acetic acid", class: "acid", threshold: "high", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Sharp vinegar. At strength you feel it as a sting as well as smell it." },
+  { id: "propanone", label: "Acetone", class: "ketone", commonName: "2-propanone", threshold: "high", specificity: "signature", thresholdSrc: "~41 ppm in air for people not exposed to it at work (Wysocki et al. 1997).", note: "Nail polish remover. People who work around it need far more of it before they notice." },
+  { id: "nonanone2", label: "2-Nonanone", class: "ketone", threshold: "medium", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Fruity and creamy ketone from heated milk fat." },
+  { id: "pentylfuran", label: "2-Pentylfuran", class: "furan", threshold: "medium", specificity: "shared", thresholdSrc: "This tier is an estimate. No measured value has been checked yet.", note: "Beany and green. It forms as plant fats oxidize." },
 ];
 
 // Edges: note -> compound, weight 0..1 (strength of association), with citation
@@ -5783,8 +5907,6 @@ const EDGES = [
   { note: "walnut",   cpd: "sotolon",       w: 0.90, cite: "Stübner & Steinhaus 2023 (with nona-2,4,6-trienal, reconstructs characteristic walnut aroma)." },
 
   // Earthy
-  { note: "woody",      cpd: "bcaryo",   w: 0.70, cite: "Jirovetz et al. 2002." },
-  { note: "woody",      cpd: "gnonal",   w: 0.45, cite: "Lee & Noble 2003 (oak lactones-adjacent)." },
   { note: "pine",       cpd: "apinene",  w: 0.95, cite: "Ohloff 1994." },
   { note: "pine",       cpd: "myrcene",  w: 0.45, cite: "Ohloff 1994." },
   { note: "eucalyptus", cpd: "cineole",  w: 0.90, cite: "Mulyaningsih et al. 2010 (1,8-cineole, dominant Eucalyptus globulus leaf-oil component)." },
@@ -5842,7 +5964,6 @@ const EDGES = [
 
   { note: "mushroom",   cpd: "octen3ol", w: 0.90, cite: "Combet et al. 2006 (1-octen-3-ol, mushroom alcohol)." },
   { note: "mushroom",   cpd: "geosmin",  w: 0.70, cite: "Combet et al. 2006 (geosmin in some mushroom species)." },
-  { note: "woody",      cpd: "geosmin",  w: 0.25, cite: "Darriet et al. 2000 (geosmin, soil/wet-earth crossover)." },
 
   { note: "berry",      cpd: "furaneol", w: 0.50, cite: "Schwab et al. 2008 (furaneol in strawberries)." },
   { note: "caramel",    cpd: "furaneol", w: 0.45, cite: "Buttery et al. 1995 (furaneol, Maillard caramel-cooked-sugar)." },
@@ -5852,9 +5973,6 @@ const EDGES = [
   { note: "lavender",   cpd: "cineole",  w: 0.30, cite: "Lis-Balchin 2002 (1,8-cineole, minor lavender constituent)." },
 
   // ---- Library expansion edges ----
-  // Grape / concord
-  { note: "grape",      cpd: "methanthr", w: 0.90, cite: "Wang & De Luca 2005 (methyl anthranilate, Concord 'foxy' impact)." },
-  { note: "grape",      cpd: "bdam",      w: 0.40, cite: "Sefton et al. 2011 (β-damascenone in grape)." },
   // Raspberry
   { note: "raspberry",  cpd: "raspketone", w: 0.92, cite: "Larsen & Poll 1990 (raspberry ketone, character impact)." },
   { note: "raspberry",  cpd: "ionone",    w: 0.50, cite: "Larsen & Poll 1990 (β-ionone among key raspberry odorants)." },
@@ -6025,7 +6143,158 @@ const EDGES = [
   { note: "kelp",       cpd: "octen3ol",  w: 0.55, cite: "Zhu et al. 2021 (1-octen-3-ol, the most abundant alcohol in kelp, odor activity value about 45)." },
   { note: "kelp",       cpd: "hexanal",   w: 0.35, cite: "Gong et al. 2024 (hexanal, a main contributor to the fishy odor of unfermented kelp seedling)." },
   // Carbonation: a trigeminal link, felt in the nose and not smelled.
-  { note: "carbonation", cpd: "carbonicacid", w: 0.95, cite: "Shusterman & Avila 2003 (CO₂ lowered the pH of the nasal lining in all eight people tested, and the drop tracked how strong it felt)." }
+  { note: "carbonation", cpd: "carbonicacid", w: 0.95, cite: "Shusterman & Avila 2003 (CO₂ lowered the pH of the nasal lining in all eight people tested, and the drop tracked how strong it felt)." },
+  // Second tasting list
+  { note: "roastedcoconut", cpd: "ddecal", w: 0.80, cite: "Saittagaroon, Kawakishi & Namiki 1984 (δ-lactones in roasted coconut)." },
+  { note: "roastedcoconut", cpd: "dempyr", w: 0.50, cite: "Saittagaroon, Kawakishi & Namiki 1984 (pyrazines in roasted coconut. This one stands in for the group)." },
+  { note: "makrutlime", cpd: "citronellal", w: 0.90, cite: "Warsito, Palungan & Utomo 2017 (citronellal, about 46% of the oil)." },
+  { note: "makrutlime", cpd: "linalool", w: 0.30, cite: "Warsito, Palungan & Utomo 2017 (linalool, about 13% of the oil)." },
+  { note: "keylime", cpd: "limonene", w: 0.85, cite: "Chisholm et al. 2003 (key lime oil)." },
+  { note: "keylime", cpd: "geranial", w: 0.60, cite: "Chisholm et al. 2003 (key lime oil)." },
+  { note: "guava", cpd: "mha3", w: 0.80, cite: "Steinhaus et al. 2009 (pink guava key odorant)." },
+  { note: "guava", cpd: "z3hexenal", w: 0.65, cite: "Steinhaus et al. 2009 (pink guava key odorant)." },
+  { note: "guava", cpd: "mh3", w: 0.60, cite: "Steinhaus et al. 2009 (pink guava key odorant)." },
+  { note: "guava", cpd: "furaneol", w: 0.50, cite: "Steinhaus et al. 2009 (pink guava key odorant)." },
+  { note: "guava", cpd: "etbut", w: 0.45, cite: "Steinhaus et al. 2009 (pink guava key odorant)." },
+  { note: "grannysmith", cpd: "hexanal", w: 0.75, cite: "Jesenko, Vidrih & Zlatić 2025 (among the most influential compounds in stored fruit)." },
+  { note: "grannysmith", cpd: "hex2mb", w: 0.60, cite: "Jesenko, Vidrih & Zlatić 2025 (among the most influential compounds in stored fruit)." },
+  { note: "blackcherry", cpd: "benzald", w: 0.70, cite: "Sun et al. 2010 (sweet cherry cultivars)." },
+  { note: "blackcherry", cpd: "hexanal", w: 0.50, cite: "Sun et al. 2010 (sweet cherry cultivars)." },
+  { note: "blackcherry", cpd: "hex2enal", w: 0.55, cite: "Sun et al. 2010 (sweet cherry cultivars)." },
+  { note: "tartcherry", cpd: "benzald", w: 0.90, cite: "Zlatić et al. 2017 (freeze-dried sour cherry puree)." },
+  { note: "tartcherry", cpd: "hex2enal", w: 0.35, cite: "Zlatić et al. 2017 (freeze-dried sour cherry puree)." },
+  { note: "whitepeach", cpd: "e2non", w: 0.55, cite: "Liu et al. 2022 (more in the white-fleshed peach than in the yellow one)." },
+  { note: "apricot", cpd: "ionone", w: 0.75, cite: "Xi et al. 2016 (β-ionone in ripening apricots)." },
+  { note: "apricot", cpd: "gdecal", w: 0.70, cite: "Xi et al. 2016 (γ-decalactone in ripening apricots)." },
+  { note: "concord", cpd: "methanthr", w: 0.95, cite: "Wang & De Luca 2005 (methyl anthranilate, Concord 'foxy' impact)." },
+  { note: "blackraisin", cpd: "pentylfuran", w: 0.55, cite: "Wang et al. 2020 (sun-dried Thompson Seedless)." },
+  { note: "goldenraisin", cpd: "pentylfuran", w: 0.35, cite: "Wang et al. 2020 (air-dried Thompson Seedless, the closest match measured)." },
+  { note: "pricklypear", cpd: "nonadienal", w: 0.70, cite: "Andreu-Coll et al. 2020 (2,6-nonadienal in the pulp)." },
+  { note: "pricklypear", cpd: "hex2enal", w: 0.50, cite: "Andreu-Coll et al. 2020 (2-hexenal in the pulp)." },
+  { note: "pricklypear", cpd: "limonene", w: 0.30, cite: "Andreu-Coll et al. 2020 (limonene in the pulp)." },
+  { note: "dragonfruit", cpd: "hexanal", w: 0.60, cite: "Wu et al. 2022 (grassy aldehydes in white-fleshed pitaya)." },
+  { note: "kiwi", cpd: "hex2enal", w: 0.75, cite: "Huang et al. 2025 (C6 aldehydes shape how kiwifruit smells)." },
+  { note: "kiwi", cpd: "hexanal", w: 0.65, cite: "Huang et al. 2025 (C6 aldehydes shape how kiwifruit smells)." },
+  { note: "elderflower", cpd: "roseoxide", w: 0.85, cite: "Jørgensen et al. 2000 (elderflower drink)." },
+  { note: "elderflower", cpd: "linalool", w: 0.50, cite: "Jørgensen et al. 2000 (elderflower drink)." },
+  { note: "elderflower", cpd: "bdam", w: 0.45, cite: "Jørgensen et al. 2000 (elderflower drink)." },
+  { note: "hibiscus", cpd: "octen3ol", w: 0.55, cite: "Ramírez-Rodrigues et al. 2011 (hibiscus infusions)." },
+  { note: "hibiscus", cpd: "hexanal", w: 0.40, cite: "Ramírez-Rodrigues et al. 2011 (infusions of dried hibiscus)." },
+  { note: "thaichili", cpd: "ibmp", w: 0.55, cite: "Azcarate & Barringer 2010 (borrowed from jalapeño, the same species. No Thai chili study was found)." },
+  { note: "thaichili", cpd: "z3hexenal", w: 0.50, cite: "Azcarate & Barringer 2010 (borrowed from jalapeño, the same species)." },
+  { note: "jalapeno", cpd: "ibmp", w: 0.70, cite: "Azcarate & Barringer 2010 (fresh jalapeño)." },
+  { note: "jalapeno", cpd: "z3hexenal", w: 0.70, cite: "Azcarate & Barringer 2010 (fresh jalapeño)." },
+  { note: "jalapeno", cpd: "hex2enal", w: 0.50, cite: "Azcarate & Barringer 2010 (fresh jalapeño)." },
+  { note: "jalapeno", cpd: "hexanal", w: 0.40, cite: "Azcarate & Barringer 2010 (fresh jalapeño)." },
+  { note: "chipotle", cpd: "guaiacol", w: 0.80, cite: "Martín et al. 2017 (smoke phenols in smoked paprika, the closest study found)." },
+  { note: "habanero", cpd: "habaneroester", w: 0.85, cite: "Murakami et al. 2019 (habanero compared with other chilies)." },
+  { note: "turmeric", cpd: "arturmerone", w: 0.85, cite: "Jenie et al. 2024 (turmeric oil)." },
+  { note: "juniper", cpd: "apinene", w: 0.90, cite: "Höferl et al. 2014 (α-pinene, about 51% of the oil)." },
+  { note: "juniper", cpd: "myrcene", w: 0.40, cite: "Höferl et al. 2014 (myrcene, about 8% of the oil)." },
+  { note: "juniper", cpd: "limonene", w: 0.25, cite: "Höferl et al. 2014 (juniper berry oil)." },
+  { note: "lemongrass", cpd: "geranial", w: 0.95, cite: "Lewinsohn et al. 1998 (citral in lemongrass leaves)." },
+  { note: "basil", cpd: "eugenol", w: 0.70, cite: "Zhang, Abu-Abied et al. 2025 (Genovese type basil)." },
+  { note: "basil", cpd: "estragole", w: 0.50, cite: "Zhang, Abu-Abied et al. 2025 (Thai type basil)." },
+  { note: "dill", cpd: "dillether", w: 0.90, cite: "Blank & Grosch 1991 (dill herb)." },
+  { note: "dill", cpd: "carvone", w: 0.50, cite: "Blank & Grosch 1991 (dill seed)." },
+  { note: "fennel", cpd: "anethole", w: 0.85, cite: "Zeller & Rychlik 2006 (fennel fruits and tea)." },
+  { note: "fennel", cpd: "fenchone", w: 0.60, cite: "Zeller & Rychlik 2006 (fennel fruits and tea)." },
+  { note: "fennel", cpd: "estragole", w: 0.40, cite: "Zeller & Rychlik 2006 (fennel fruits and tea)." },
+  { note: "hay", cpd: "coumarin", w: 0.90, cite: "Tava 2001 (sweet vernal grass)." },
+  { note: "cutgrass", cpd: "hexenylac", w: 0.90, cite: "Harvey, Zahardis & Petrucci 2014 (the largest emission from cut lawn grass)." },
+  { note: "cutgrass", cpd: "cishexenol", w: 0.70, cite: "Harvey, Zahardis & Petrucci 2014 (cut lawn grass)." },
+  // Woods together, and flavors built from studies of their ingredients
+  { note: "moss", cpd: "octen3ol", w: 0.80, cite: "Miranda et al. 2021 (about 36% of the volatiles of Neckeropsis undulata moss)." },
+  { note: "moss", cpd: "hexanal", w: 0.35, cite: "Miranda et al. 2021 (about 10% of the volatiles of Neckeropsis undulata moss)." },
+  { note: "grape", cpd: "hexanal", w: 0.50, cite: "Yao et al. 2021 (highest odor activity value in Hutai-8 table grape)." },
+  { note: "grape", cpd: "bdam", w: 0.50, cite: "Yao et al. 2021 (β-damascenone, a significant contributor in Hutai-8 table grape)." },
+  { note: "grape", cpd: "hex2enal", w: 0.40, cite: "Yao et al. 2021 (a significant contributor in Hutai-8 table grape)." },
+  { note: "woody", cpd: "bcaryo", w: 0.50, cite: "Jirovetz et al. 2002." },
+  { note: "woody", cpd: "apinene", w: 0.50, cite: "Ohloff 1994 (pine)." },
+  { note: "woody", cpd: "atlantone", w: 0.45, cite: "Satrani et al. 2006 (Atlas cedar wood oil)." },
+  { note: "woody", cpd: "himachalene", w: 0.35, cite: "Satrani et al. 2006 (Atlas cedar wood oil)." },
+  { note: "woody", cpd: "santalol", w: 0.50, cite: "Heuberger, Hongratanaworakit & Buchbauer 2006 (East Indian sandalwood oil)." },
+  { note: "woody", cpd: "whiskylactone", w: 0.50, cite: "Spillman, Sefton & Gawel 2004 (oak-matured wines)." },
+  { note: "woody", cpd: "vanillin", w: 0.30, cite: "Spillman, Sefton & Gawel 2004 (oak-matured wines)." },
+  { note: "woody", cpd: "eugenol", w: 0.25, cite: "Spillman, Sefton & Gawel 2004 (oak-matured wines)." },
+  { note: "rootbeer", cpd: "methylsalicylate", w: 0.80, cite: "Dosoky et al. 2022 (93 to 99% of sweet birch bark oil. Wintergreen oil is nearly the same)." },
+  { note: "rootbeer", cpd: "vanillin", w: 0.50, cite: "Takahashi et al. 2013 (cured vanilla beans)." },
+  { note: "rootbeer", cpd: "anethole", w: 0.35, cite: "Ohloff 1994 (anethole, anise/fennel principal)." },
+  { note: "amaretto", cpd: "benzald", w: 0.95, cite: "Jin et al. 2018 (a major aroma of bitter apricot kernel oil)." },
+  { note: "irishcream", cpd: "ddecal", w: 0.50, cite: "Schlutt et al. 2007 (among the strongest odorants of full-fat cream)." },
+  { note: "irishcream", cpd: "vanillin", w: 0.50, cite: "Poisson & Schieberle 2008 (bourbon whisky)." },
+  { note: "irishcream", cpd: "whiskylactone", w: 0.40, cite: "Poisson & Schieberle 2008 (bourbon whisky)." },
+  { note: "irishcream", cpd: "bdam", w: 0.30, cite: "Poisson & Schieberle 2008 (the strongest odorant in bourbon whisky)." },
+  { note: "whitechocolate", cpd: "vanillin", w: 0.80, cite: "Takahashi et al. 2013 (cured vanilla beans)." },
+  { note: "whitechocolate", cpd: "ddecal", w: 0.45, cite: "Schlutt et al. 2007 (among the strongest odorants of full-fat cream)." },
+  { note: "toffee", cpd: "furaneol", w: 0.60, cite: "Best et al. 2026 (brown butter)." },
+  { note: "toffee", cpd: "diacetyl", w: 0.55, cite: "Best et al. 2026 (brown butter)." },
+  { note: "toffee", cpd: "maltol", w: 0.50, cite: "Pittet et al. 1970 (maltol, caramel character)." },
+  { note: "toffee", cpd: "nonanone2", w: 0.30, cite: "Best et al. 2026 (brown butter)." },
+  { note: "butterscotch", cpd: "diacetyl", w: 0.65, cite: "Best et al. 2026 (brown butter)." },
+  { note: "butterscotch", cpd: "furaneol", w: 0.55, cite: "Best et al. 2026 (brown butter)." },
+  { note: "butterscotch", cpd: "furfural", w: 0.40, cite: "Liu, Wan, Xie & Chen 2021 (brown sugar)." },
+  { note: "butterscotch", cpd: "bdam", w: 0.30, cite: "Liu, Wan, Xie & Chen 2021 (brown sugar)." },
+  { note: "butterscotch", cpd: "vanillin", w: 0.30, cite: "Takahashi et al. 2013 (cured vanilla beans)." },
+  { note: "candycorn", cpd: "vanillin", w: 0.60, cite: "Takahashi et al. 2013 (cured vanilla beans)." },
+  { note: "candycorn", cpd: "phenylacet", w: 0.45, cite: "Serra Bonvehí & Ventura Coll 2003 (honey)." },
+  { note: "candycorn", cpd: "phenethanol", w: 0.30, cite: "Serra Bonvehí & Ventura Coll 2003 (honey)." },
+  { note: "cookiebutter", cpd: "cinnamald", w: 0.60, cite: "Friedman 2017 (cinnamon bark oil)." },
+  { note: "cookiebutter", cpd: "furfural", w: 0.50, cite: "Acquaticci et al. 2024 (baked biscuits)." },
+  { note: "cookiebutter", cpd: "maltol", w: 0.40, cite: "Pittet et al. 1970 (maltol, caramel character)." },
+  { note: "blueraspberry", cpd: "iaac", w: 0.55, cite: "Salmon et al. 1996 (isoamyl acetate, banana signature)." },
+  { note: "blueraspberry", cpd: "etbut", w: 0.50, cite: "Berger 2007; Steingass, Carle & Schmarr 2015 (ethyl butanoate, pineapple ester profile)." },
+  { note: "blueraspberry", cpd: "benzald", w: 0.35, cite: "Ohloff 1994 (benzaldehyde, cherry-pit/almond kernel accent)." },
+  { note: "whitecake", cpd: "vanillin", w: 0.65, cite: "Takahashi et al. 2013 (cured vanilla beans)." },
+  { note: "whitecake", cpd: "furfural", w: 0.50, cite: "Garvey et al. 2021 (the strongest contributor in baked sponge cake)." },
+  { note: "yellowcake", cpd: "vanillin", w: 0.55, cite: "Takahashi et al. 2013 (cured vanilla beans)." },
+  { note: "yellowcake", cpd: "furfural", w: 0.50, cite: "Garvey et al. 2021 (the strongest contributor in baked sponge cake)." },
+  { note: "yellowcake", cpd: "diacetyl", w: 0.45, cite: "Best et al. 2026 (brown butter)." },
+  { note: "cedar", cpd: "atlantone", w: 0.80, cite: "Satrani et al. 2006 (Atlas cedar wood oil, about 29%)." },
+  { note: "cedar", cpd: "himachalene", w: 0.55, cite: "Satrani et al. 2006 (Atlas cedar wood oil, about 15%)." },
+  { note: "sandalwood", cpd: "santalol", w: 0.95, cite: "Heuberger, Hongratanaworakit & Buchbauer 2006 (East Indian sandalwood oil)." },
+  { note: "oakbarrel", cpd: "whiskylactone", w: 0.90, cite: "Spillman, Sefton & Gawel 2004 (oak-matured wines)." },
+  { note: "oakbarrel", cpd: "vanillin", w: 0.60, cite: "Spillman, Sefton & Gawel 2004 (oak-matured wines)." },
+  { note: "oakbarrel", cpd: "eugenol", w: 0.40, cite: "Spillman, Sefton & Gawel 2004 (oak-matured wines)." },
+  { note: "oakbarrel", cpd: "furfural", w: 0.30, cite: "Spillman, Sefton & Gawel 2004 (oak-matured wines)." },
+  { note: "truffle", cpd: "btmm", w: 0.85, cite: "Schmidberger & Schieberle 2017 (white Alba truffle)." },
+  { note: "truffle", cpd: "methional", w: 0.55, cite: "Schmidberger & Schieberle 2017 (white Alba truffle)." },
+  { note: "truffle", cpd: "diacetyl", w: 0.50, cite: "Schmidberger & Schieberle 2017 (Alba and Burgundy truffles)." },
+  { note: "truffle", cpd: "dms", w: 0.40, cite: "Marco et al. 2024 (ripe black truffle)." },
+  { note: "leather", cpd: "hexanal", w: 0.35, cite: "Mu et al. 2025 (measured coming off leather. The study did not test smell)." },
+  { note: "rubber", cpd: "isovalericacid", w: 0.50, cite: "Hoven et al. 2003 (volatile fatty acids behind the smell of natural rubber)." },
+  { note: "rubber", cpd: "butyricacid", w: 0.40, cite: "Hoven et al. 2003 (volatile fatty acids behind the smell of natural rubber)." },
+  { note: "rubber", cpd: "aceticacid", w: 0.30, cite: "Hoven et al. 2003 (volatile fatty acids behind the smell of natural rubber)." },
+  { note: "redbell", cpd: "hex2enal", w: 0.65, cite: "Luning et al. 1994 (higher once bell peppers turn red)." },
+  { note: "redbell", cpd: "hexanal", w: 0.50, cite: "Luning et al. 1994 (present at every stage)." },
+  { note: "yellowbell", cpd: "hex2enal", w: 0.50, cite: "Luning et al. 1994 (higher once bell peppers start to turn. Yellow fruit was not studied on its own)." },
+  { note: "yellowbell", cpd: "z3hexenal", w: 0.35, cite: "Luning et al. 1994 (falls as bell peppers ripen)." },
+  { note: "roastedbell", cpd: "dempyr", w: 0.45, cite: "Kim, Park & Cho 2022 (pyrazines in roasted red pepper seeds. No study of the roasted flesh was found)." },
+  { note: "pumpkin", cpd: "methional", w: 0.60, cite: "Chai et al. 2026 (steamed pumpkin)." },
+  { note: "pumpkin", cpd: "diacetyl", w: 0.45, cite: "Chai et al. 2026 (steamed pumpkin)." },
+  { note: "pumpkin", cpd: "acetylpyrroline", w: 0.45, cite: "Li et al. 2022 (the taro-like scent of some pumpkins)." },
+  { note: "sweetcorn", cpd: "dms", w: 0.85, cite: "Azanza, Juvik & Klein 1994 (sweet corn kernels)." },
+  { note: "smokedhickory", cpd: "guaiacol", w: 0.90, cite: "Rizzo et al. 2022 (wood smoke, measured in smoked cheddar)." },
+  { note: "smokedhickory", cpd: "syringol", w: 0.80, cite: "Rizzo et al. 2022 (wood smoke, measured in smoked cheddar)." },
+  { note: "bacon", cpd: "edmpyr", w: 0.55, cite: "Timón et al. 2004 (pyrazines in fried bacon. This one stands in for the group)." },
+  { note: "bacon", cpd: "guaiacol", w: 0.55, cite: "Zhou et al. 2020 (smoke phenols in bacon)." },
+  { note: "bacon", cpd: "furfural", w: 0.40, cite: "Zhou et al. 2020 (bacon)." },
+  { note: "bacon", cpd: "hexanal", w: 0.35, cite: "Zhou et al. 2020 (bacon)." },
+  { note: "tar", cpd: "guaiacol", w: 0.80, cite: "Song, Tahmasebi & Yu 2014 (phenols from heated pine)." },
+  { note: "darkchocolate", cpd: "edmpyr", w: 0.80, cite: "Liu et al. 2015 (more pyrazines in dark than in milk chocolate)." },
+  { note: "darkchocolate", cpd: "vanillin", w: 0.50, cite: "Seyfried & Granvogl 2019 (dark chocolate)." },
+  { note: "darkchocolate", cpd: "isovalericacid", w: 0.40, cite: "Seyfried & Granvogl 2019 (dark chocolate)." },
+  { note: "darkchocolate", cpd: "aceticacid", w: 0.40, cite: "Seyfried & Granvogl 2019 (dark chocolate)." },
+  { note: "darkchocolate", cpd: "linalool", w: 0.30, cite: "Seyfried & Granvogl 2019 (dark chocolate)." },
+  { note: "milkchocolate", cpd: "vanillin", w: 0.75, cite: "Fricke & Schieberle 2020 (milk chocolate)." },
+  { note: "milkchocolate", cpd: "ddecal", w: 0.45, cite: "Liu et al. 2015 (more lactones in milk than in dark chocolate)." },
+  { note: "milkchocolate", cpd: "butyricacid", w: 0.35, cite: "Fricke & Schieberle 2020 (milk chocolate)." },
+  { note: "brownbutter", cpd: "furaneol", w: 0.80, cite: "Best et al. 2026 (brown butter)." },
+  { note: "brownbutter", cpd: "diacetyl", w: 0.70, cite: "Best et al. 2026 (brown butter)." },
+  { note: "brownbutter", cpd: "nonanone2", w: 0.50, cite: "Best et al. 2026 (brown butter)." },
+  { note: "balsamic", cpd: "aceticacid", w: 0.80, cite: "Ho et al. 2017 (acetic acid, the main volatile of vinegars)." },
+  { note: "whitevinegar", cpd: "aceticacid", w: 0.95, cite: "Ho et al. 2017 (acetic acid, the main volatile of vinegars)." },
+  { note: "acetone", cpd: "propanone", w: 0.95, cite: "Wysocki et al. 1997 (the smell of acetone itself)." },
 ];
 
 // Per-class colors for compound nodes + legend. Distinct per class so the legend
@@ -6177,7 +6446,28 @@ const COMPOUND_ORIGINS = {
   msitc:         "Wasabi specifically, alongside AITC — the compound most responsible for telling wasabi and horseradish apart by smell.",
   peitc:         "Horseradish, where it's relatively more dominant than in wasabi; also watercress and other Brassicaceae.",
   hemf:          "Miso and soy sauce (shoyu) — both fermented-soybean products made by related koji/yeast processes that produce this same caramel-like furanone.",
-  methylfuranthiol: "Soy sauce specifically, contributing its cooked-meat-like note on top of the HEMF base it shares with miso."
+  methylfuranthiol: "Soy sauce specifically, contributing its cooked-meat-like note on top of the HEMF base it shares with miso.",
+  z3hexenal: "Cut leaves, jalapeño, guava, unripe fruit.",
+  hexenylac: "Freshly cut grass and many wounded green leaves.",
+  hex2mb: "Apples, especially green ones.",
+  mha3: "Guava, passionfruit.",
+  roseoxide: "Elderflower, rose, lychee.",
+  habaneroester: "Habanero chili.",
+  arturmerone: "Turmeric root oil.",
+  dillether: "Fresh dill leaf.",
+  fenchone: "Fennel seed and bulb.",
+  estragole: "Thai basil, tarragon, fennel.",
+  coumarin: "Sweet vernal grass hay, tonka bean.",
+  santalol: "Sandalwood heartwood oil.",
+  atlantone: "Atlas cedar wood oil.",
+  himachalene: "Atlas cedar wood oil.",
+  whiskylactone: "Oak barrels and what is aged in them.",
+  syringol: "Hardwood smoke, smoked foods.",
+  btmm: "White truffle.",
+  aceticacid: "Vinegar, sourdough, fermenting cacao.",
+  propanone: "Solvents, nail polish remover.",
+  nonanone2: "Brown butter, blue cheese.",
+  pentylfuran: "Raisins, soybeans.",
 };
 
 // Where people first grew, made or used each note. lat/lon mark the region
@@ -6495,6 +6785,154 @@ const FIRST_CULTIVATED = {
                   modernNote: "Built on a much older Chinese fermented-soybean-paste tradition (jiang), adapted in Japan over many centuries into the miso known today." },
   soysauce:     { region: "China", lat: 32, lon: 112, certainty: "approximate",
                   modernNote: "Soy sauce and miso share the same deep roots in Chinese fermented-soybean jiang traditions before diverging into the distinct products known today." },
+  thaichili: { region: "Central-east Mexico", lat: 19.6, lon: -98.6, certainty: "approximate", country: "Mexico",
+    cultivationDate: "Crop, language, climate and genetic evidence together place chili domestication in central-east Mexico.",
+    modernNote: "The Thai chili is a much later Asian variety. Chilies reached Asia only after 1492.",
+    citeKeys: ["kraft2014chili"] },
+  jalapeno: { region: "Central-east Mexico", lat: 18.5, lon: -97.4, certainty: "approximate", country: "Mexico",
+    cultivationDate: "Crop, language, climate and genetic evidence together place chili domestication in central-east Mexico.",
+    modernNote: "The name jalapeño comes from Xalapa in Veracruz.",
+    citeKeys: ["kraft2014chili"] },
+  chipotle: { region: "Central-east Mexico", lat: 20.8, lon: -99.3, certainty: "approximate", country: "Mexico",
+    cultivationDate: "Crop, language, climate and genetic evidence together place chili domestication in central-east Mexico.",
+    modernNote: "A chipotle is a ripe jalapeño, smoked and dried.",
+    citeKeys: ["kraft2014chili"] },
+  redbell: { region: "Central-east Mexico", lat: 21.6, lon: -101.2, certainty: "approximate", country: "Mexico",
+    cultivationDate: "Crop, language, climate and genetic evidence together place chili domestication in central-east Mexico.",
+    modernNote: "Sweet bell peppers are a much later selection. Red is the ripe stage of most green ones.",
+    citeKeys: ["kraft2014chili"] },
+  yellowbell: { region: "Central-east Mexico", lat: 19.3, lon: -101.4, certainty: "approximate", country: "Mexico",
+    cultivationDate: "Crop, language, climate and genetic evidence together place chili domestication in central-east Mexico.",
+    modernNote: "Sweet bell peppers are a much later selection.",
+    citeKeys: ["kraft2014chili"] },
+  roastedbell: { region: "Central-east Mexico", lat: 17.8, lon: -95.8, certainty: "approximate", country: "Mexico",
+    cultivationDate: "Crop, language, climate and genetic evidence together place chili domestication in central-east Mexico.",
+    modernNote: "Sweet bell peppers are a much later selection.",
+    citeKeys: ["kraft2014chili"] },
+  guava: { region: "Brazilian Amazon", lat: -5, lon: -61.6, certainty: "approximate", country: "Brazil",
+    cultivationDate: "Genetic analysis points to the Amazon as the place where guava was first farmed.",
+    citeKeys: ["arevalo2024guava"] },
+  grannysmith: { region: "Eastwood, Sydney", lat: -33.8, lon: 150.9, certainty: "known", country: "Australia",
+    cultivationDate: "Maria Ann Smith found the seedling on her orchard. The fruit was shown in 1868.",
+    modernNote: "Every Granny Smith tree is a graft that traces back to that one seedling.",
+    citeKeys: ["rydegrannysmith"] },
+  pumpkin: { region: "Oaxaca, Mexico", lat: 16.9, lon: -96.4, certainty: "known", country: "Mexico",
+    cultivationDate: "Squash seeds show people growing Cucurbita pepo about 10,000 years ago.",
+    modernNote: "This is one of the earliest crops known in the Americas.",
+    citeKeys: ["smith1997pumpkin"] },
+  blackcherry: { region: "Anatolia and the Caucasus", lat: 40.6, lon: 40, certainty: "approximate", country: "Turkey",
+    cultivationDate: "Genetic research traces farmed sweet cherry to the Caucasus and Black Sea region.",
+    modernNote: "Farmed sweet cherries carry less diversity than wild ones.",
+    citeKeys: ["schropfer2024cherry", "pinosio2020cherry"] },
+  pricklypear: { region: "Central Mexico", lat: 20.6, lon: -100.4, certainty: "approximate", country: "Mexico",
+    cultivationDate: "DNA places the first farming of prickly pear in central Mexico.",
+    modernNote: "It has been farmed so long that its origins are hard to trace.",
+    citeKeys: ["griffith2004opuntia"] },
+  whitepeach: { region: "Yangzi River valley, China", lat: 29.6, lon: 119.4, certainty: "approximate", country: "China",
+    cultivationDate: "People in the lower Yangzi valley were selecting peaches by about 8,000 years ago.",
+    modernNote: "The peaches found there do not show flesh color.",
+    citeKeys: ["zheng2014peach"] },
+  grape: { region: "Western Asia", lat: 36.8, lon: 37, certainty: "approximate",
+    cultivationDate: "Genomes place the first farming of table grapes in Western Asia about 11,000 years ago.",
+    citeKeys: ["dong2023grape"] },
+  concord: { region: "Concord, Massachusetts", lat: 42.4, lon: -71.6, certainty: "known", country: "United States",
+    cultivationDate: "Ephraim Bull raised this grape from seed in Concord, Massachusetts, in the 1840s.",
+    modernNote: "DNA shows mostly native fox grape with some European wine grape.",
+    citeKeys: ["wen2020concord"] },
+  blackraisin: { region: "Western Asia", lat: 32.4, lon: 36.4, certainty: "approximate",
+    cultivationDate: "Genomes place the first farming of table grapes in Western Asia about 11,000 years ago.",
+    modernNote: "The pin marks the grape. No first place for raisins is known.",
+    citeKeys: ["dong2023grape"] },
+  goldenraisin: { region: "Western Asia", lat: 34, lon: 37.6, certainty: "approximate",
+    cultivationDate: "Genomes place the first farming of table grapes in Western Asia about 11,000 years ago.",
+    modernNote: "The pin marks the grape. No first place for raisins is known.",
+    citeKeys: ["dong2023grape"] },
+  apricot: { region: "Central Asia", lat: 41.2, lon: 72.4, certainty: "approximate",
+    cultivationDate: "Genomes show farmed apricots coming from wild Central Asian trees.",
+    modernNote: "Chinese and European apricots were domesticated separately.",
+    citeKeys: ["groppi2021apricot"] },
+  keylime: { region: "Eastern Himalayan foothills", lat: 27, lon: 91, certainty: "approximate",
+    cultivationDate: "Wild citrus spread out from the foothills of the Himalaya, and limes were carried west in cultivation.",
+    modernNote: "Key lime is a cross between citron and micrantha, a small papeda.",
+    citeKeys: ["wu2018citrus", "curk2016limes"] },
+  turmeric: { region: "Southwestern India", lat: 12.4, lon: 76.4, certainty: "approximate", country: "India",
+    cultivationDate: "Turmeric is known only from cultivation, and its home is recorded as southwestern India.",
+    modernNote: "The exact place and date it was first farmed are not known.",
+    citeKeys: ["govaerts2021wcvp"] },
+  sweetcorn: { region: "Central Balsas Valley", lat: 18.2, lon: -101.2, certainty: "approximate", country: "Mexico",
+    cultivationDate: "Maize starch from the Balsas Valley is about 8,700 years old.",
+    modernNote: "Sweet corn is a later kind of maize that stays sugary when picked young.",
+    citeKeys: ["piperno2009maize"] },
+  darkchocolate: { region: "Mesoamerica", lat: 14.8, lon: -86.8, certainty: "approximate", country: "Honduras",
+    cultivationDate: "Cacao drinks at Puerto Escondido, Honduras, date to before 1000 BCE.",
+    modernNote: "Solid eating chocolate came much later, in the 1800s.",
+    citeKeys: ["henderson2007cacao"] },
+  milkchocolate: { region: "Vevey, Switzerland", lat: 46.5, lon: 7, certainty: "known", country: "Switzerland",
+    cultivationDate: "Daniel Peter made milk chocolate in Vevey in 1875.",
+    modernNote: "The cacao itself comes from the tropics.",
+    citeKeys: ["swissinfochocolate"] },
+  whitechocolate: { region: "Switzerland", lat: 47.2, lon: 8.4, certainty: "approximate", country: "Switzerland",
+    cultivationDate: "Nestlé brought out a white chocolate bar in Switzerland in 1936.",
+    modernNote: "White chocolate uses cocoa butter and leaves out the brown cocoa solids.",
+    citeKeys: ["wikiwhitechocolate"] },
+  bacon: { region: "Southwest Asia", lat: 37.2, lon: 41.2, certainty: "approximate", country: "Turkey",
+    cultivationDate: "Pigs were domesticated in Southwest Asia around 8,500 BCE.",
+    modernNote: "The pin marks the pig. No first place for bacon is known.",
+    citeKeys: ["ottoni2012pig"] },
+  leather: { region: "Near East", lat: 35.4, lon: 40.2, certainty: "approximate", country: "Syria",
+    cultivationDate: "Cattle were domesticated in the Near East about 10,500 years ago.",
+    modernNote: "The pin marks the cow. No first place for leather is known.",
+    citeKeys: ["bollongino2012cattle"] },
+  tar: { region: "Sweden", lat: 60.4, lon: 16.4, certainty: "approximate", country: "Sweden",
+    cultivationDate: "Scandinavians were making tar on a large scale by the 8th century.",
+    modernNote: "Tar is much older than this. The pin marks early large-scale making.",
+    citeKeys: ["hennius2018tar"] },
+  rootbeer: { region: "Philadelphia", lat: 40.2, lon: -75.6, certainty: "known", country: "United States",
+    cultivationDate: "Charles Hires sold root beer in Philadelphia from the mid 1870s.",
+    modernNote: "It grew out of older root drinks. Sassafras oil left most recipes after the United States banned safrole in 1960.",
+    citeKeys: ["whyyrootbeer"] },
+  candycorn: { region: "Philadelphia", lat: 40.9, lon: -77.4, certainty: "approximate", country: "United States",
+    cultivationDate: "Candy corn is usually traced to a Philadelphia candy maker in the 1880s.",
+    modernNote: "The story is oral tradition, and nobody knows for sure.",
+    citeKeys: ["natgeocandycorn"] },
+  blueraspberry: { region: "Cincinnati, Ohio", lat: 39.4, lon: -84, certainty: "approximate", country: "United States",
+    cultivationDate: "The flavor is usually credited to Gold Medal of Cincinnati, around 1958.",
+    modernNote: "This credit is unconfirmed.",
+    citeKeys: ["wikiblueraspberry"] },
+  irishcream: { region: "Dublin, Ireland", lat: 53.2, lon: -6.7, certainty: "known", country: "Ireland",
+    cultivationDate: "Irish cream was developed in 1973 and launched in Dublin in 1974.",
+    citeKeys: ["irishtimesbaileys"] },
+  bitters: { region: "Ciudad Bolívar, Venezuela", lat: 7.8, lon: -63.4, certainty: "known", country: "Venezuela",
+    cultivationDate: "Johann Siegert made his aromatic bitters here in 1824, when the town was called Angostura.",
+    modernNote: "Other herbal bitters are older. This pin marks the best known kind.",
+    citeKeys: ["angosturastory"] },
+  cookiebutter: { region: "Lembeke, Belgium", lat: 51, lon: 4, certainty: "approximate", country: "Belgium",
+    cultivationDate: "Speculoos biscuits have been baked at Lembeke since 1932. The spread made from them was on sale by 2007.",
+    citeKeys: ["lowcountriesspeculoos"] },
+  macadamia: { region: "Hawaii", lat: 19.8, lon: -155.5, certainty: "approximate", country: "United States",
+    cultivationDate: "Breeders in Hawaii selected cultivars from trees that came from Mount Bauple, Australia.",
+    modernNote: "Macadamia became a crop only a few generations ago.",
+    citeKeys: ["lin2022macadamia"] },
+  kiwi: { region: "Whanganui, New Zealand", lat: -39.7, lon: 175.1, certainty: "known", country: "New Zealand",
+    cultivationDate: "Seed from China reached New Zealand in 1904, and the first vines there grew in Whanganui.",
+    modernNote: "It was sold as Chinese gooseberry before it was renamed.",
+    citeKeys: ["tearakiwifruit", "ferguson1983kiwi"] },
+  hibiscus: { region: "Sudan", lat: 14, lon: 31, certainty: "approximate", country: "Sudan",
+    cultivationDate: "Roselle may have been domesticated in Sudan about 6,000 years ago.",
+    modernNote: "It was probably grown first for its seeds, and later for its leaves and red calyces.",
+    citeKeys: ["prosearoselle"] },
+  balsamic: { region: "Modena, Italy", lat: 44.6, lon: 10.9, certainty: "known", country: "Italy",
+    cultivationDate: "The name balsamic is said to appear in the Este family records at Modena in 1747.",
+    modernNote: "Vinegar making at the Este court is thought to be older than the name.",
+    citeKeys: ["wikibalsamic"] },
+  butterscotch: { region: "Doncaster, England", lat: 53.5, lon: -1.2, certainty: "approximate", country: "United Kingdom",
+    cultivationDate: "An 1896 account says Samuel Parkinson began making it in Doncaster in 1817.",
+    modernNote: "The oldest firm records are from the 1840s, so the earlier date is hard to prove.",
+    citeKeys: ["worldwidewordsbutterscotch"] },
+  amaretto: { region: "Saronno, Italy", lat: 45.6, lon: 9, certainty: "approximate", country: "Italy",
+    cultivationDate: "Saronno claims amaretto, with a legend set in 1525.",
+    modernNote: "The legend is brand history. When it was first made is not documented.",
+    citeKeys: ["wikiamaretto"] },
 };
 
 // What a pin on the First cultivated map marks, for notes where it is not
@@ -6508,9 +6946,9 @@ const CULTIVATION_BASIS_TEXT = {
 };
 const CULTIVATION_BASIS = Object.fromEntries(Object.entries({
   recent: ["peppermint"],
-  parents: ["lemon", "orange", "orangeblossom", "lime"],
-  arose: ["grapefruit", "meyerlemon", "bloodorange"],
-  made: ["winey", "buttery", "miso", "soysauce"],
+  parents: ["lemon", "orange", "orangeblossom", "lime", "keylime"],
+  arose: ["grapefruit", "meyerlemon", "bloodorange", "grannysmith", "concord"],
+  made: ["winey", "buttery", "miso", "soysauce", "milkchocolate", "whitechocolate", "rootbeer", "candycorn", "blueraspberry", "irishcream", "bitters", "cookiebutter", "balsamic", "butterscotch", "amaretto"],
 }).flatMap(([basis, ids]) => ids.map(id => [id, basis])));
 
 // Present-day production and cultural records for coffee, cacao and vanilla,
@@ -6952,6 +7390,170 @@ const WILD_HOMES = {
     plants: [["Glycine soja", "wild soybean", "Russian Far East to China and temperate eastern Asia", "920989-1"]],
     note: "The soybean's wild ancestor grew here. Soy sauce came later, from people.",
     citeKeys: ["govaerts2021wcvp"] },
+  roastedcoconut: { region: "Philippines", lat: 8.2, lon: 124.9, certainty: "approximate", kind: "same",
+    plants: [["Cocos nucifera", "coconut", "Central Malesia to southwestern Pacific", "666160-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  makrutlime: { region: "Yunnan, China", lat: 23.9, lon: 101.6, certainty: "approximate", kind: "same",
+    plants: [["Citrus hystrix", "makrut lime", "Eastern Himalaya to China (Yunnan, northern Guangxi) and Wallis Island", "771927-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  keylime: { region: "Eastern Himalaya", lat: 27.2, lon: 94.2, certainty: "approximate", kind: "parents",
+    plants: [["Citrus medica", "citron", "West-central Himalaya to Myanmar", "59603-2"]],
+    note: "Key lime is a cross between citron and a small wild papeda called micrantha.",
+    citeKeys: ["govaerts2021wcvp", "curk2016limes"] },
+  guava: { region: "Brazilian Amazon", lat: -6.5, lon: -64, certainty: "approximate", kind: "ancestor",
+    plants: [["Psidium guajava", "guava", "Known only in cultivation, recorded from Peru", "600841-1"]],
+    note: "Genetic work points to the Amazon. The exact place is not known.",
+    citeKeys: ["govaerts2021wcvp", "arevalo2024guava"] },
+  grannysmith: { region: "Tian Shan mountains, Central Asia", lat: 43.4, lon: 79.6, certainty: "approximate", kind: "ancestor",
+    plants: [["Malus domestica", "apple, with its wild Central Asian form", "Afghanistan to central Asia and Xinjiang", "726282-1"]],
+    note: "Granny Smith is a farmed apple. The pin marks the home of wild apples.",
+    citeKeys: ["govaerts2021wcvp"] },
+  blackcherry: { region: "Balkans", lat: 44, lon: 21, certainty: "approximate", kind: "same",
+    plants: [["Prunus avium", "sweet cherry", "Europe to Afghanistan, northern Africa", "30093848-2"]],
+    note: "Black cherry here means a dark sweet cherry.",
+    citeKeys: ["govaerts2021wcvp"] },
+  tartcherry: { region: "Caucasus", lat: 43.2, lon: 43.2, certainty: "approximate", kind: "same",
+    plants: [["Prunus cerasus", "tart cherry", "Caucasus", "729574-1"]],
+    note: "Tart cherry began as a cross between sweet cherry and ground cherry.",
+    citeKeys: ["govaerts2021wcvp", "bird2022cherry"] },
+  whitepeach: { region: "North-central China", lat: 35.3, lon: 108.4, certainty: "approximate", kind: "ancestor",
+    plants: [["Prunus persica", "peach", "Known only in cultivation, from north-central China", "1212858-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  apricot: { region: "Central Asia", lat: 42.4, lon: 75.4, certainty: "approximate", kind: "same",
+    plants: [["Prunus armeniaca", "apricot", "Central Asia to northern and central China", "729463-1"]],
+    citeKeys: ["govaerts2021wcvp", "groppi2021apricot"] },
+  prune: { region: "Azerbaijan", lat: 40.6, lon: 47.4, certainty: "approximate", kind: "same",
+    plants: [["Prunus domestica", "European plum", "Transcaucasus to northern Iran", "30221374-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  grape: { region: "Northern Türkiye", lat: 40.6, lon: 36, certainty: "approximate", kind: "same",
+    plants: [["Vitis vinifera", "grapevine", "South-central and southeastern Europe to central Asia and northern Iran", "30478388-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  concord: { region: "Northeastern United States", lat: 42.5, lon: -74, certainty: "approximate", kind: "same",
+    plants: [["Vitis labrusca", "fox grape", "Southeastern Canada to eastern USA", "307691-2"]],
+    note: "Concord is mostly fox grape, with some European wine grape in its family.",
+    citeKeys: ["govaerts2021wcvp", "wen2020concord"] },
+  blackraisin: { region: "Armenia", lat: 40.2, lon: 44.8, certainty: "approximate", kind: "same",
+    plants: [["Vitis vinifera", "grapevine", "South-central and southeastern Europe to central Asia and northern Iran", "30478388-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  goldenraisin: { region: "Northern Iran", lat: 36.9, lon: 55, certainty: "approximate", kind: "same",
+    plants: [["Vitis vinifera", "grapevine", "South-central and southeastern Europe to central Asia and northern Iran", "30478388-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  balsamic: { region: "Bulgaria", lat: 42.8, lon: 24.6, certainty: "approximate", kind: "same",
+    plants: [["Vitis vinifera", "grapevine", "South-central and southeastern Europe to central Asia and northern Iran", "30478388-2"]],
+    note: "The pin marks the wild grapevine. Balsamic vinegar is made from its fruit.",
+    citeKeys: ["govaerts2021wcvp"] },
+  pricklypear: { region: "Oaxaca, Mexico", lat: 17.6, lon: -97.2, certainty: "approximate", kind: "same",
+    plants: [["Opuntia ficus-indica", "prickly pear", "Mexico (Oaxaca)", "1151735-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  dragonfruit: { region: "Guatemala", lat: 15.6, lon: -90.2, certainty: "approximate", kind: "same",
+    plants: [["Selenicereus undatus", "dragon fruit", "Mexico to Honduras", "77163184-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  huckleberry: { region: "Northern Rocky Mountains", lat: 46.6, lon: -114.8, certainty: "approximate", kind: "same",
+    plants: [["Vaccinium membranaceum", "western huckleberry", "Western and eastern Canada to northern and western USA", "859019-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  kiwi: { region: "Hubei, China", lat: 30.9, lon: 110.6, certainty: "approximate", kind: "same",
+    plants: [["Actinidia chinensis", "kiwifruit", "Central and southern China", "828396-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  elderflower: { region: "Central Europe", lat: 49.4, lon: 15.4, certainty: "approximate", kind: "same",
+    plants: [["Sambucus nigra", "elder", "Azores, Europe to western Iran", "30122169-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  thaichili: { region: "Southern Mexico", lat: 16.9, lon: -93.4, certainty: "approximate", kind: "same",
+    plants: [["Capsicum annuum", "chili, with the wild chiltepin", "Southern USA to Brazil, Caribbean", "316944-2"]],
+    note: "Wild chilies are native to the Americas. They reached Asia by ship after 1492.",
+    citeKeys: ["govaerts2021wcvp"] },
+  jalapeno: { region: "Eastern Mexico", lat: 19.9, lon: -97.7, certainty: "approximate", kind: "same",
+    plants: [["Capsicum annuum", "chili, with the wild chiltepin", "Southern USA to Brazil, Caribbean", "316944-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  chipotle: { region: "Northeastern Mexico", lat: 22, lon: -100, certainty: "approximate", kind: "same",
+    plants: [["Capsicum annuum", "chili, with the wild chiltepin", "Southern USA to Brazil, Caribbean", "316944-2"]],
+    note: "Chipotle is a ripe jalapeño, smoked and dried.",
+    citeKeys: ["govaerts2021wcvp"] },
+  redbell: { region: "Northeastern Mexico", lat: 24.7, lon: -100.2, certainty: "approximate", kind: "same",
+    plants: [["Capsicum annuum", "chili and bell pepper, with the wild chiltepin", "Southern USA to Brazil, Caribbean", "316944-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  yellowbell: { region: "Northeastern Mexico", lat: 26, lon: -100.8, certainty: "approximate", kind: "same",
+    plants: [["Capsicum annuum", "chili and bell pepper, with the wild chiltepin", "Southern USA to Brazil, Caribbean", "316944-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  roastedbell: { region: "Northwestern Mexico", lat: 27.6, lon: -106, certainty: "approximate", kind: "same",
+    plants: [["Capsicum annuum", "chili and bell pepper, with the wild chiltepin", "Southern USA to Brazil, Caribbean", "316944-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  habanero: { region: "Guyana and northern Brazil", lat: 3, lon: -59.6, certainty: "approximate", kind: "same",
+    plants: [["Capsicum chinense", "habanero", "Southern Guyana to southwestern Suriname, northern Brazil", "814752-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  turmeric: { region: "Southwestern India", lat: 13, lon: 75.6, certainty: "approximate", kind: "ancestor",
+    plants: [["Curcuma longa", "turmeric", "Known only in cultivation, from southwestern India", "796451-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  juniper: { region: "Norway", lat: 61.2, lon: 9.2, certainty: "approximate", kind: "same",
+    plants: [["Juniperus communis", "common juniper", "Subarctic and temperate Northern Hemisphere", "30088655-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  lemongrass: { region: "Southern India", lat: 10.4, lon: 77.4, certainty: "approximate", kind: "same",
+    plants: [["Cymbopogon citratus", "lemongrass", "Southern India, Sri Lanka", "396896-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  basil: { region: "Central India", lat: 20, lon: 80, certainty: "approximate", kind: "same",
+    plants: [["Ocimum basilicum", "basil", "Tropical and subtropical Asia to northern Australia", "452874-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  dill: { region: "Western Iran", lat: 33, lon: 48.6, certainty: "approximate", kind: "same",
+    plants: [["Anethum graveolens", "dill", "Northern Africa to Chad, Iran to Arabian Peninsula", "837530-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  fennel: { region: "Greece", lat: 38.9, lon: 22.3, certainty: "approximate", kind: "same",
+    plants: [["Foeniculum vulgare", "fennel", "Mediterranean to Ethiopia and western Nepal", "842680-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  hay: { region: "Alps", lat: 47, lon: 8.6, certainty: "approximate", kind: "same",
+    plants: [["Anthoxanthum odoratum", "sweet vernal grass", "Macaronesia, Europe to Mongolia, northwestern Africa", "389034-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  marshmallowroot: { region: "Hungary", lat: 47, lon: 19.6, certainty: "approximate", kind: "same",
+    plants: [["Althaea officinalis", "marsh mallow", "Europe to central Siberia and western Pakistan, northwestern Africa", "558872-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  cutgrass: { region: "Western Russia", lat: 54, lon: 35, certainty: "approximate", kind: "same",
+    plants: [["Poa pratensis", "meadow grass", "Subarctic to temperate Northern Hemisphere", "417792-1"]],
+    note: "Lawns mix many grasses. Meadow grass is shown as one common kind.",
+    citeKeys: ["govaerts2021wcvp"] },
+  cedar: { region: "Middle Atlas, Morocco", lat: 33.2, lon: -5.1, certainty: "approximate", kind: "same",
+    note: "The pin marks Atlas cedar. Other true cedars grow in the eastern Mediterranean and the western Himalaya.",
+    citeKeys: ["fidah2016cedar"] },
+  sandalwood: { region: "Timor", lat: -9.4, lon: 124.6, certainty: "approximate", kind: "same",
+    plants: [["Santalum album", "Indian sandalwood", "Java to northern Australia", "780592-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  oakbarrel: { region: "Eastern United States", lat: 38.2, lon: -83.4, certainty: "approximate", kind: "same",
+    plants: [["Quercus alba", "American white oak", "Southeastern Canada to central and eastern USA", "295763-1"], ["Quercus robur", "European oak", "Europe to Iran", "304293-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  hickory: { region: "Central United States", lat: 37.8, lon: -91.6, certainty: "approximate", kind: "same",
+    plants: [["Carya ovata", "shagbark hickory", "Eastern Canada to central and eastern USA, northeastern Mexico", "30122806-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  smokedhickory: { region: "Eastern United States", lat: 35.8, lon: -86.6, certainty: "approximate", kind: "same",
+    plants: [["Carya ovata", "shagbark hickory", "Eastern Canada to central and eastern USA, northeastern Mexico", "30122806-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  rubber: { region: "Southwestern Amazon", lat: -9.6, lon: -68.4, certainty: "approximate", kind: "same",
+    plants: [["Hevea brasiliensis", "rubber tree", "Southern tropical America", "349913-1"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  pumpkin: { region: "Southern Mexico", lat: 18.2, lon: -95.6, certainty: "approximate", kind: "ancestor",
+    plants: [["Cucurbita pepo", "pumpkin and squash", "Known only in cultivation, from Mexico", "292416-1"], ["Cucurbita moschata", "winter squash", "Known only in cultivation, from Mexico to Guatemala", "320034-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  sweetcorn: { region: "Southwestern Mexico", lat: 17.3, lon: -99.4, certainty: "approximate", kind: "same",
+    plants: [["Zea mays", "maize, with its wild form teosinte", "Central and southwestern Mexico to western Guatemala", "426810-1"]],
+    citeKeys: ["govaerts2021wcvp", "piperno2009maize"] },
+  darkchocolate: { region: "Upper Amazon", lat: -4.4, lon: -75, certainty: "approximate", kind: "same",
+    plants: [["Theobroma cacao", "cacao", "Costa Rica to southern tropical America", "320783-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  milkchocolate: { region: "Upper Amazon", lat: -1.6, lon: -75.2, certainty: "approximate", kind: "same",
+    plants: [["Theobroma cacao", "cacao", "Costa Rica to southern tropical America", "320783-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  whitechocolate: { region: "Upper Amazon", lat: -5.4, lon: -77.2, certainty: "approximate", kind: "same",
+    plants: [["Theobroma cacao", "cacao", "Costa Rica to southern tropical America", "320783-2"]],
+    citeKeys: ["govaerts2021wcvp"] },
+  bacon: { region: "Southeastern Türkiye", lat: 38, lon: 39.2, certainty: "approximate", kind: "animal",
+    note: "Pigs descend from wild boar. Archaeology points to taming in Southwest Asia. Wild boar lived across much of Europe and Asia.",
+    citeKeys: ["ottoni2012pig"] },
+  leather: { region: "Northern Syria", lat: 36.2, lon: 38.6, certainty: "approximate", kind: "animal",
+    note: "Cattle descend from the aurochs, now extinct. DNA points to a small founding herd in the Near East.",
+    citeKeys: ["bollongino2012cattle"] },
+  macadamia: { region: "Southeastern Queensland", lat: -25.9, lon: 152.3, certainty: "approximate", kind: "same",
+    plants: [["Macadamia integrifolia", "macadamia", "Southeastern Queensland to northeastern New South Wales", "705192-1"]],
+    note: "The pin sits near Mount Bauple, where DNA places the parents of the Hawaiian cultivars.",
+    citeKeys: ["govaerts2021wcvp", "lin2022macadamia"] },
+  hibiscus: { region: "West Africa", lat: 11, lon: -1.5, certainty: "approximate", kind: "same",
+    note: "Truly wild plants have been collected in Ghana, Niger, Nigeria and Angola.",
+    citeKeys: ["prosearoselle"] },
 };
 
 // Where each crop is mainly grown now: the three biggest producing countries
@@ -7015,6 +7617,25 @@ const MODERN_PRODUCTION = {
   coffee: { item: "Coffee, green", year: 2024, countries: pilotTopThree("coffee") },
   chocolate: { item: "Cocoa beans", year: 2024, countries: pilotTopThree("chocolate") },
   vanilla: { item: "Vanilla, raw", year: 2024, countries: pilotTopThree("vanilla") },
+  grannysmith: { item: "Apples", year: 2024, countries: [["China", 51285100], ["United States", 4922840], ["Turkey", 4420185]], caveat: "FAO counts all apples together." },
+  apricot: { item: "Apricots", year: 2024, countries: [["Turkey", 1269000], ["Uzbekistan", 526693], ["Tajikistan", 313052]] },
+  blackcherry: { item: "Cherries", year: 2024, countries: [["Turkey", 726500], ["Chile", 596968], ["United States", 333120]] },
+  thaichili: { item: "Chilies and peppers, dry", year: 2024, countries: [["India", 2909844], ["China", 326172], ["Thailand", 324005]], caveat: "FAO counts all dried chilies together." },
+  chipotle: { item: "Chilies and peppers, dry", year: 2024, countries: [["India", 2909844], ["China", 326172], ["Thailand", 324005]], caveat: "FAO counts all dried chilies together." },
+  habanero: { item: "Chilies and peppers, dry", year: 2024, countries: [["India", 2909844], ["China", 326172], ["Thailand", 324005]], caveat: "FAO counts all dried chilies together." },
+  darkchocolate: { item: "Cocoa beans", year: 2024, countries: pilotTopThree("chocolate") },
+  milkchocolate: { item: "Cocoa beans", year: 2024, countries: pilotTopThree("chocolate") },
+  whitechocolate: { item: "Cocoa beans", year: 2024, countries: pilotTopThree("chocolate") },
+  roastedcoconut: { item: "Coconuts", year: 2024, countries: [["Indonesia", 17985386], ["India", 14707567], ["Philippines", 14500416]] },
+  grape: { item: "Grapes", year: 2024, countries: [["China", 16821674], ["Italy", 7637640], ["Spain", 5387270]], caveat: "FAO counts all grapes together, including grapes for wine and raisins." },
+  blackraisin: { item: "Grapes", year: 2024, countries: [["China", 16821674], ["Italy", 7637640], ["Spain", 5387270]], caveat: "These are figures for grapes, not raisins." },
+  goldenraisin: { item: "Grapes", year: 2024, countries: [["China", 16821674], ["Italy", 7637640], ["Spain", 5387270]], caveat: "These are figures for grapes, not raisins." },
+  balsamic: { item: "Grapes", year: 2024, countries: [["China", 16821674], ["Italy", 7637640], ["Spain", 5387270]], caveat: "These are figures for grapes, not vinegar." },
+  kiwi: { item: "Kiwifruit", year: 2024, countries: [["China", 2153480], ["New Zealand", 667792], ["Italy", 463910]] },
+  keylime: { item: "Lemons and limes", year: 2024, countries: [["India", 3835727], ["Mexico", 3291622], ["China", 2319972]], caveat: "FAO counts lemons and limes together." },
+  sweetcorn: { item: "Maize", year: 2024, countries: [["United States", 377632700], ["China", 294920000], ["Brazil", 114953304]], caveat: "These are figures for grain maize. Sweet corn is a small part of it." },
+  whitepeach: { item: "Peaches", year: 2024, countries: [["China", 17600000], ["Spain", 1376900], ["Turkey", 1179041]], caveat: "FAO counts all peaches and nectarines together." },
+  prune: { item: "Plums", year: 2024, countries: [["China", 6900813], ["Romania", 602570], ["Chile", 509843]], caveat: "These are figures for plums and sloes, not prunes." },
 };
 function pilotTopThree(id) {
   const same = { "Viet Nam": "Vietnam", "China, mainland": "China" };
@@ -7031,6 +7652,7 @@ const COUNTRY_CENTERS = {
   Mexico: [23.5, -102.3, 1.8], Niger: [17, 9, 2], Nigeria: [9.5, 8, 1.8], Pakistan: [29.8, 69, 1.5], Peru: [-9.5, -75.5, 1.5],
   Philippines: [16.3, 121, 0.4], Poland: [52, 19.2, 1.2], Romania: [45.9, 25, 0.8], Russia: [56, 45, 4], Spain: [40, -3.8, 1.4],
   Turkey: [39, 33.5, 1.4], Ukraine: [49, 31.5, 1.2], "United States": [39.5, -98.5, 4.5], Uzbekistan: [41.5, 64, 1], Vietnam: [13.6, 108.2, 0.5],
+  Thailand: [15.5, 101.5, 1], "New Zealand": [-39, 176, 0.5], Tajikistan: [38.6, 70.6, 0.6],
 };
 const MODERN_HOMES = {};
 Object.entries(
@@ -7057,6 +7679,32 @@ const ORIGIN_LAYERS = {
   modern: { name: "Grown today", line: "Which country grows the most now", pin: "pin-modern", era: "Biggest grower today",
     record: id => MODERN_HOMES[id],
     framing: "A pin stands for a whole country, and its spot inside the country has no meaning. The dashed line joins it to the wild home." },
+};
+// The Misc drawer: aromas with a loose idea of place and no spot worth a pin.
+// areas are rough ellipses, [lat, lon, height, width] in degrees. They are
+// sketches for discussion, so they stay out of the pins and the downloads.
+const MISC_ORIGINS = {
+  moss: { known: "Mosses grow on every continent. A survey of 123 places estimated that soil mosses cover at least 9.4 million square kilometers, and it left out the boreal forests.",
+    sketch: "some cool, wet regions where moss is easy to find.", ask: "Where does moss take you? A forest floor, a stone wall, a riverbank?",
+    areas: [[57, -100, 7, 26], [48, -123, 6, 4], [56, -4, 5, 5], [61, 45, 6, 38], [60, 110, 6, 28], [35, 137, 4, 3], [-43, 171, 4, 4], [-47, -73, 6, 3], [2, 113, 5, 6]], citeKeys: ["eldridge2023moss"] },
+  truffle: { known: "The white truffle grows in patches in Italy and parts of the Balkans. The black truffle is native to Europe and is now farmed in Australia too.",
+    sketch: "Italy and the Balkans, southern France and Spain, and southern Australia.", ask: "Was yours fresh, or an oil or a salt? Where did you have it?",
+    areas: [[43.5, 12, 3, 2.5], [44.5, 18.5, 2.5, 3.5], [43.5, 3, 2, 4], [41, -1.5, 2, 3], [-35.5, 146, 3, 5]], citeKeys: ["rubini2005truffle", "linde2012truffle"] },
+  brownbutter: { known: "French cooking named it beurre noisette, or hazelnut butter. Nobody knows who browned butter first.",
+    sketch: "France, for the name. Also South Asia and Ethiopia, where butter is cooked to make ghee and niter kibbeh.", ask: "Which kitchen does it remind you of?",
+    areas: [[46.8, 2.5, 4, 4], [24, 78, 9, 8], [9, 39.5, 4.5, 4.5]], citeKeys: ["wikibrownbutter"] },
+  toffee: { known: "Toffee is usually traced to England. Everton, in Liverpool, has an old toffee story, and Mackintosh sold toffee in Halifax from 1890. No first maker is known.",
+    sketch: "northern England.", ask: "What toffee did you grow up with?", areas: [[53.7, -2.2, 2, 2.6]], citeKeys: ["wikitoffee", "calderdaletoffee"] },
+  whitecake: { known: "White cake became common late in the 1800s, once white sugar, white flour and baking powder were easy to buy.",
+    sketch: "the eastern United States, where it became a tradition. We found no first bakery.", ask: "Is this a wedding, a birthday, or something else?",
+    areas: [[38.5, -84, 6, 10]], citeKeys: ["wikiwhitecake", "smithsonianbaking"] },
+  yellowcake: { known: "Yellow cake keeps the egg yolks, which give it its color. Baking powder made light layer cakes possible. We found no clear date for the name.",
+    sketch: "the eastern United States, where it became a tradition.", ask: "Box mix or from scratch? Whose kitchen?",
+    areas: [[38.5, -84, 6, 10]], citeKeys: ["smithsonianbaking"] },
+  whitevinegar: { known: "White vinegar is made from pure alcohol. A quick method from Baden, Germany, in 1823 helped make it practical. That does not prove where it was first made.",
+    sketch: "Baden, in southwestern Germany.", ask: "Pickles, chips, or cleaning day?", areas: [[48.5, 8.5, 1.8, 1.8]], citeKeys: ["wikivinegar"] },
+  acetone: { known: "Acetone is a simple molecule with no one birthplace. Fermentation made it at factory scale after a patent in the United Kingdom in 1915.",
+    sketch: "the United Kingdom, for the patent only.", ask: "Nail polish remover, a paint shop, a lab?", areas: [[53, -1.8, 4, 3]], citeKeys: ["birgen2019acetone"] },
 };
 const originRecord = id => ORIGIN_LAYERS[state.originLayer].record(id);
 // One origin per note for everything outside the map: the wild home, or where
@@ -7616,12 +8264,128 @@ const REFERENCES = {
     journal: "Journal of Agricultural and Food Chemistry",
     volume: "62", issue: "9", pages: "2031–2036",
     doi: "10.1021/jf4047336"
-  }
+  },
+  "best2026brownbutter": { authors: "Best, A.R., Liu, Y., Barbano, D.M., & Drake, M.", year: 2026, title: "Aroma-active compounds in brown butter", journal: "Journal of Dairy Science", doi: "10.3168/jds.2026-29277" },
+  "martin2017paprika": { authors: "Martín, A., Hernández, A., Aranda, E., Casquete, R., Velázquez, R., Bartolomé, T., & Córdoba, M.G.", year: 2017, title: "Impact of volatile composition on the sensorial attributes of dried paprikas", journal: "Food Research International", volume: "100", pages: "691–697", doi: "10.1016/j.foodres.2017.07.068" },
+  "azcarate2010jalapeno": { authors: "Azcarate, C., & Barringer, S.A.", year: 2010, title: "Effect of Enzyme Activity and Frozen Storage on Jalapeño Pepper Volatiles by Selected Ion Flow Tube—Mass Spectrometry", journal: "Journal of Food Science", volume: "75", issue: "9", pages: "C710–C721", doi: "10.1111/j.1750-3841.2010.01825.x" },
+  "luning1994bell": { authors: "Luning, P.A., de Rijk, T., Wichers, H.J., & Roozen, J.P.", year: 1994, title: "Gas Chromatography, Mass Spectrometry, and Sniffing Port Analyses of Volatile Compounds of Fresh Bell Peppers (Capsicum annuum) at Different Ripening Stages", journal: "Journal of Agricultural and Food Chemistry", volume: "42", issue: "4", pages: "977–983", doi: "10.1021/jf00040a027" },
+  "kim2022pepperseed": { authors: "Kim, D., Park, H., & Cho, I.H.", year: 2022, title: "The effect of roasting on capsaicinoids, volatile compounds, and fatty acids in Capsicum annuum L. (red pepper) seeds", journal: "Food Science and Biotechnology", volume: "31", issue: "2", pages: "211–220", doi: "10.1007/s10068-021-01023-6" },
+  "murakami2019habanero": { authors: "Murakami, Y., Iwabuchi, H., Ohba, Y., & Fukami, H.", year: 2019, title: "Analysis of Volatile Compounds from Chili Peppers and Characterization of Habanero (Capsicum chinense) Volatiles", journal: "Journal of Oleo Science", volume: "68", issue: "12", pages: "1251–1260", doi: "10.5650/jos.ess19155" },
+  "jorgensen2000elderflower": { authors: "Jørgensen, U., Hansen, M., Christensen, L.P., Jensen, K., & Kaack, K.", year: 2000, title: "Olfactory and Quantitative Analysis of Aroma Compounds in Elder Flower (Sambucus nigra L.) Drink Processed from Five Cultivars", journal: "Journal of Agricultural and Food Chemistry", volume: "48", issue: "6", pages: "2376–2383", doi: "10.1021/jf000005f" },
+  "steinhaus2009guava": { authors: "Steinhaus, M., Sinuco, D., Polster, J., Osorio, C., & Schieberle, P.", year: 2009, title: "Characterization of the Key Aroma Compounds in Pink Guava (Psidium guajava L.) by Means of Aroma Re-engineering Experiments and Omission Tests", journal: "Journal of Agricultural and Food Chemistry", volume: "57", issue: "7", pages: "2882–2888", doi: "10.1021/jf803728n" },
+  "hoferl2014juniper": { authors: "Höferl, M., Stoilova, I., Schmidt, E., Wanner, J., Jirovetz, L., Trifonova, D., et al.", year: 2014, title: "Chemical Composition and Antioxidant Properties of Juniper Berry (Juniperus communis L.) Essential Oil. Action of the Essential Oil on the Antioxidant Protection of Saccharomyces cerevisiae Model Organism", journal: "Antioxidants", volume: "3", issue: "1", pages: "81–98", doi: "10.3390/antiox3010081" },
+  "spillman2004oak": { authors: "Spillman, P.J., Sefton, M.A., & Gawel, R.", year: 2004, title: "The effect of oak wood source, location of seasoning and coopering on the composition of volatile compounds in oak-matured wines", journal: "Australian Journal of Grape and Wine Research", volume: "10", issue: "3", pages: "216–226", doi: "10.1111/j.1755-0238.2004.tb00025.x" },
+  "rizzo2022smoke": { authors: "Rizzo, P.V., Del Toro-Gipson, R.S., Cadwallader, D.C., & Drake, M.A.", year: 2022, title: "Identification of aroma-active compounds in Cheddar cheese imparted by wood smoke", journal: "Journal of Dairy Science", volume: "105", issue: "7", pages: "5622–5640", doi: "10.3168/jds.2021-21697" },
+  "lewinsohn1998lemongrass": { authors: "Lewinsohn, E., et al.", year: 1998, title: "Histochemical Localization of Citral Accumulation in Lemongrass Leaves (Cymbopogon citratus(DC.) Stapf., Poaceae)", journal: "Annals of Botany", volume: "81", issue: "1", pages: "35–39", doi: "10.1006/anbo.1997.0525" },
+  "warsito2017kaffir": { authors: "Warsito, W., Palungan, M.H., & Utomo, E.P.", year: 2017, title: "Profiling study of the major and minor components of kaffir lime oil (Citrus hystrix DC.) in the fractional distillation process", journal: "Pan African Medical Journal", volume: "27", pages: "282", doi: "10.11604/pamj.2017.27.282.9679" },
+  "zhang2025basil": { authors: "Zhang, J., Abu-Abied, M., Milavski, R., Adler, C., Shachter, A., Kahane-Achinoam, T., et al.", year: 2025, title: "Chromosome-level assembly of basil genome unveils the genetic variation driving Genovese and Thai aroma types", journal: "The Plant Journal", volume: "121", issue: "2", pages: "e17224", doi: "10.1111/tpj.17224" },
+  "jesenko2025apple": { authors: "Jesenko, E., Vidrih, R., & Zlatić, E.", year: 2025, title: "Effect of long-term controlled atmosphere storage enriched with ethanol or hexanal vapour on primary and secondary aroma compounds of ‘Braeburn’ and ‘Granny Smith’ apples", journal: "Postharvest Biology and Technology", volume: "226", pages: "113563", doi: "10.1016/j.postharvbio.2025.113563" },
+  "chai2026pumpkin": { authors: "Chai, J., Zhang, X., Cao, J., Liao, J., Yang, X., Zhang, L., et al.", year: 2026, title: "Machine-learning-assisted screening of key flavor compounds in pumpkins", journal: "Journal of the Science of Food and Agriculture", volume: "106", issue: "12", pages: "7474–7486", doi: "10.1002/jsfa.70778" },
+  "li2022pumpkin": { authors: "Li, J., et al.", year: 2022, title: "Assessment of the ‘taro-like’ aroma of pumpkin fruit (Cucurbita moschata D.) via E-nose, GC–MS and GC-O analysis", journal: "Food Chemistry: X", volume: "15", pages: "100435", doi: "10.1016/j.fochx.2022.100435" },
+  "sun2010cherry": { authors: "Sun, S.Y., Jiang, W.G., & Zhao, Y.P.", year: 2010, title: "Characterization of the aroma-active compounds in five sweet cherry cultivars grown in Yantai (China)", journal: "Flavour and Fragrance Journal", volume: "25", issue: "4", pages: "206–213", doi: "10.1002/ffj.1994" },
+  "zlatic2017sourcherry": { authors: "Zlatić, E., Pichler, A., Lončarić, A., Vidrih, R., Požrl, T., Hribar, J., et al.", year: 2017, title: "Volatile compounds of freeze-dried sour cherry puree affected by the addition of sugars", journal: "International Journal of Food Properties", volume: "20", issue: "sup1", pages: "S449–S456", doi: "10.1080/10942912.2017.1299175" },
+  "andreucoll2020opuntia": { authors: "Andreu-Coll, L., Noguera-Artiaga, L., Carbonell-Barrachina, Á.A., Legua, P., & Hernández, F.", year: 2020, title: "Volatile composition of prickly pear fruit pulp from six Spanish cultivars", journal: "Journal of Food Science", volume: "85", issue: "2", pages: "358–363", doi: "10.1111/1750-3841.15001" },
+  "wu2022pitaya": { authors: "Wu, Z., Liang, G., Li, Y., Lu, G., Huang, F., Ye, X., et al.", year: 2022, title: "Transcriptome and Metabolome Analyses Provide Insights Into the Composition and Biosynthesis of Grassy Aroma Volatiles in White-Fleshed Pitaya", journal: "ACS Omega", volume: "7", issue: "8", pages: "6518–6530", doi: "10.1021/acsomega.1c05340" },
+  "jenie2024turmeric": { authors: "Jenie, R., Artanti, A., Rumiyati, R., Novitasari, D., Kusumastuti, Y., & Toriyama, M.", year: 2024, title: "Cytoprotective Properties of Turmeric Oil (Curcuma longa L.) on Fibroblast Cells", journal: "Asian Pacific Journal of Cancer Prevention", volume: "25", issue: "11", pages: "4005–4011", doi: "10.31557/APJCP.2024.25.11.4005" },
+  "ramirez2011hibiscus": { authors: "Ramírez-Rodrigues, M.M., Balaban, M.O., Marshall, M.R., & Rouseff, R.L.", year: 2011, title: "Hot and Cold Water Infusion Aroma Profiles of Hibiscus sabdariffa : Fresh Compared with Dried", journal: "Journal of Food Science", volume: "76", issue: "2", pages: "C212–C217", doi: "10.1111/j.1750-3841.2010.01989.x" },
+  "huang2025kiwi": { authors: "Huang, C., Zhang, L., Chen, X., McCourt, T.E., Wang, T., Wang, M.Y., et al.", year: 2025, title: "The aldehyde (ALD) locus controls C6-aldehyde production in kiwifruit and affects consumer perception of fruit aroma", journal: "Plant Physiology", volume: "198", issue: "3", pages: "kiaf285", doi: "10.1093/plphys/kiaf285" },
+  "fricke2020milkchocolate": { authors: "Fricke, K., & Schieberle, P.", year: 2020, title: "Characterization of the Key Aroma Compounds in a Commercial Milk Chocolate by Application of the Sensomics Approach", journal: "Journal of Agricultural and Food Chemistry", volume: "68", issue: "43", pages: "12086–12095", doi: "10.1021/acs.jafc.0c05787" },
+  "seyfried2019darkchocolate": { authors: "Seyfried, C., & Granvogl, M.", year: 2019, title: "Characterization of the Key Aroma Compounds in Two Commercial Dark Chocolates with High Cocoa Contents by Means of the Sensomics Approach", journal: "Journal of Agricultural and Food Chemistry", volume: "67", issue: "20", pages: "5827–5837", doi: "10.1021/acs.jafc.8b06183" },
+  "liu2015chocolate": { authors: "Liu, J., Liu, M., He, C., Song, H., Guo, J., Wang, Y., et al.", year: 2015, title: "A comparative study of aroma-active compounds between dark and milk chocolate: relationship to sensory perception", journal: "Journal of the Science of Food and Agriculture", volume: "95", issue: "6", pages: "1362–1372", doi: "10.1002/jsfa.6831" },
+  "liu2022peach": { authors: "Liu, W., Zhang, Y., Ma, R., & Yu, M.", year: 2022, title: "Comparison of Aroma Trait of the White-Fleshed Peach ‘Hu Jing Mi Lu’ and the Yellow-Fleshed Peach ‘Jin Yuan’ Based on Odor Activity Value and Odor Characteristics", journal: "Horticulturae", volume: "8", issue: "3", pages: "245", doi: "10.3390/horticulturae8030245" },
+  "schmidberger2017truffle": { authors: "Schmidberger, P.C., & Schieberle, P.", year: 2017, title: "Characterization of the Key Aroma Compounds in White Alba Truffle (Tuber magnatum pico) and Burgundy Truffle (Tuber uncinatum) by Means of the Sensomics Approach", journal: "Journal of Agricultural and Food Chemistry", volume: "65", issue: "42", pages: "9287–9296", doi: "10.1021/acs.jafc.7b04073" },
+  "marco2024truffle": { authors: "Marco, P., Ángeles Sanz, M., Tejedor-Calvo, E., Garcia-Barreda, S., Caboni, P., Reyna, S., & Sánchez, S.", year: 2024, title: "Volatilome changes during black truffle (Tuber melanosporum) ontogeny", journal: "Food Research International", volume: "194", pages: "114938", doi: "10.1016/j.foodres.2024.114938" },
+  "ho2017vinegar": { authors: "Ho, C.W., Lazim, A.M., Fazry, S., Zaki, U.K.H.H., & Lim, S.J.", year: 2017, title: "Varieties, production, composition and health benefits of vinegars: A review", journal: "Food Chemistry", volume: "221", pages: "1621–1630", doi: "10.1016/j.foodchem.2016.10.128" },
+  "mu2025leather": { authors: "Mu, C., Tang, Y., Yang, Z., Zhou, J., & Shi, B.", year: 2025, title: "Emission characteristics and probabilistic health risk of volatile organic compounds from leather sofa", journal: "Journal of Environmental Sciences", volume: "148", pages: "79–87", doi: "10.1016/j.jes.2023.08.035" },
+  "hoven2003rubber": { authors: "Hoven, V.P., Rattanakaran, K., & Tanaka, Y.", year: 2003, title: "Determination of Chemical Components that Cause Mal-Odor from Natural Rubber", journal: "Rubber Chemistry and Technology", volume: "76", issue: "5", pages: "1128–1144", doi: "10.5254/1.3547792" },
+  "satrani2006cedar": { authors: "Satrani, B., Aberchane, M., Farah, A., Chaouch, A., & Talbi, M.", year: 2006, title: "Composition chimique et activité antimicrobienne des huiles essentielles extraites par hydrodistillation fractionnée du bois de Cedrus atlantica Manetti", journal: "Acta Botanica Gallica", volume: "153", issue: "1", pages: "97–104", doi: "10.1080/12538078.2006.10515524" },
+  "heuberger2006sandalwood": { authors: "Heuberger, E., Hongratanaworakit, T., & Buchbauer, G.", year: 2006, title: "East Indian Sandalwood and α-Santalol Odor Increase Physiological and Self-Rated Arousal in Humans", journal: "Planta Medica", volume: "72", issue: "9", pages: "792–800", doi: "10.1055/s-2006-941544" },
+  "song2014tar": { authors: "Song, Y., Tahmasebi, A., & Yu, J.", year: 2014, title: "Co-pyrolysis of pine sawdust and lignite in a thermogravimetric analyzer and a fixed-bed reactor", journal: "Bioresource Technology", volume: "174", pages: "204–211", doi: "10.1016/j.biortech.2014.10.027" },
+  "timon2004bacon": { authors: "Timón, M.L., Carrapiso, A.I., Jurado, Á., & van de Lagemaat, J.", year: 2004, title: "A study of the aroma of fried bacon and fried pork loin", journal: "Journal of the Science of Food and Agriculture", volume: "84", issue: "8", pages: "825–831", doi: "10.1002/jsfa.1740" },
+  "zhou2020bacon": { authors: "Zhou, Y., Wang, Y., Pan, Q., Wang, X., Li, P., Cai, K., & Chen, C.", year: 2020, title: "Effect of salt mixture on flavor of reduced-sodium restructured bacon with ultrasound treatment", journal: "Food Science & Nutrition", volume: "8", issue: "7", pages: "3857–3871", doi: "10.1002/fsn3.1679" },
+  "blank1991dill": { authors: "Blank, I., & Grosch, W.", year: 1991, title: "Evaluation of Potent Odorants in Dill Seed and Dill Herb (Anethum graveolens L.) by Aroma Extract Dilution Analysis", journal: "Journal of Food Science", volume: "56", issue: "1", pages: "63–67", doi: "10.1111/j.1365-2621.1991.tb07976.x" },
+  "zeller2006fennel": { authors: "Zeller, A., & Rychlik, M.", year: 2006, title: "Character Impact Odorants of Fennel Fruits and Fennel Tea", journal: "Journal of Agricultural and Food Chemistry", volume: "54", issue: "10", pages: "3686–3692", doi: "10.1021/jf052944j" },
+  "tava2001hay": { authors: "Tava, A.", year: 2001, title: "Coumarin-containing grass: volatiles from sweet vernalgrass (Anthoxanthum odoratum L.)", journal: "Journal of Essential Oil Research", volume: "13", issue: "5", pages: "367–370", doi: "10.1080/10412905.2001.9712236" },
+  "harvey2014grass": { authors: "Harvey, R.M., Zahardis, J., & Petrucci, G.A.", year: 2014, title: "Establishing the contribution of lawn mowing to atmospheric aerosol levels in American suburbs", journal: "Atmospheric Chemistry and Physics", volume: "14", issue: "2", pages: "797–812", doi: "10.5194/acp-14-797-2014" },
+  "saittagaroon1984coconut": { authors: "Saittagaroon, S., Kawakishi, S., & Namiki, M.", year: 1984, title: "Aroma Constituents of Roasted Coconut", journal: "Agricultural and Biological Chemistry", volume: "48", issue: "9", pages: "2301–2307", doi: "10.1080/00021369.1984.10866491" },
+  "xi2016apricot": { authors: "Xi, W., Zheng, H., Zhang, Q., & Li, W.", year: 2016, title: "Profiling Taste and Aroma Compound Metabolism during Apricot Fruit Development and Ripening", journal: "International Journal of Molecular Sciences", volume: "17", issue: "7", pages: "998", doi: "10.3390/ijms17070998" },
+  "azanza1994corn": { authors: "Azanza, F., Juvik, J.A., & Klein, B.P.", year: 1994, title: "Relationships between sensory quality attributes and kernel chemical composition of fresh-frozen sweet corn", journal: "Journal of Food Quality", volume: "17", issue: "2", pages: "159–172", doi: "10.1111/j.1745-4557.1994.tb00140.x" },
+  "wang2020raisin": { authors: "Wang, D., Javed, H.U., Shi, Y., Naz, S., Ali, S., & Duan, C.-Q.", year: 2020, title: "Impact of Drying Method on the Evaluation of Fatty Acids and Their Derived Volatile Compounds in ‘Thompson Seedless’ Raisins", journal: "Molecules", volume: "25", issue: "3", pages: "608", doi: "10.3390/molecules25030608" },
+  "wysocki1997acetone": { authors: "Wysocki, C.J., Dalton, P., Brody, M.J., & Lawley, H.J.", year: 1997, title: "Acetone Odor and Irritation Thresholds Obtained From Acetone-Exposed Factory Workers and From Control (Occupationally Unexposed) Subjects", journal: "American Industrial Hygiene Association Journal", volume: "58", issue: "10", pages: "704–712", doi: "10.1080/15428119791012342" },
+  "dosoky2022birch": { authors: "Dosoky, N.S., Poudel, A., & Satyal, P.", year: 2022, title: "Authentication and Market Survey of Sweet Birch (Betula lenta L.) Essential Oil", journal: "Plants", volume: "11", issue: "16", pages: "2132", doi: "10.3390/plants11162132" },
+  "takahashi2013vanilla": { authors: "Takahashi, M., Inai, Y., Miyazawa, N., Kurobayashi, Y., & Fujita, A.", year: 2013, title: "Key Odorants in Cured Madagascar Vanilla Beans (Vanilla planiforia) of Differing Bean Quality", journal: "Bioscience, Biotechnology, and Biochemistry", volume: "77", issue: "3", pages: "606–611", doi: "10.1271/bbb.120842" },
+  "schlutt2007cream": { authors: "Schlutt, B., Moran, N., Schieberle, P., & Hofmann, T.", year: 2007, title: "Sensory-Directed Identification of Creaminess-Enhancing Volatiles and Semivolatiles in Full-Fat Cream", journal: "Journal of Agricultural and Food Chemistry", volume: "55", issue: "23", pages: "9634–9645", doi: "10.1021/jf0721545" },
+  "poisson2008bourbon": { authors: "Poisson, L., & Schieberle, P.", year: 2008, title: "Characterization of the Most Odor-Active Compounds in an American Bourbon Whisky by Application of the Aroma Extract Dilution Analysis", journal: "Journal of Agricultural and Food Chemistry", volume: "56", issue: "14", pages: "5813–5819", doi: "10.1021/jf800382m" },
+  "jin2018apricot": { authors: "Jin, F., Wang, J., Regenstein, J.M., & Wang, F.", year: 2018, title: "Effect of Roasting Temperatures on the Properties of Bitter Apricot (Armeniaca sibirica L.) Kernel Oil", journal: "Journal of Oleo Science", volume: "67", issue: "7", pages: "813–822", doi: "10.5650/jos.ess17212" },
+  "acquaticci2024biscuit": { authors: "Acquaticci, L., Schouten, M.A., Angeloni, S., Caprioli, G., Vittori, S., & Romani, S.", year: 2024, title: "Influence of baking conditions and formulation on furanic derivatives, 3-methylbutanal and hexanal and other quality characteristics of lab-made and commercial biscuits", journal: "Food Chemistry", volume: "437", pages: "137791", doi: "10.1016/j.foodchem.2023.137791" },
+  "garvey2021cake": { authors: "Garvey, E.C., O'Sullivan, M.G., Kerry, J.P., Milner, L., Gallagher, E., & Kilcawley, K.N.", year: 2021, title: "Characterising the sensory quality and volatile aroma profile of clean-label sucrose reduced sponge cakes", journal: "Food Chemistry", volume: "342", pages: "128124", doi: "10.1016/j.foodchem.2020.128124" },
+  "yao2021grape": { authors: "Yao, H., Jin, X., Feng, M., Xu, G., Zhang, P., Fang, Y., Xu, T., & Meng, J.", year: 2021, title: "Evolution of volatile profile and aroma potential of table grape Hutai-8 during berry ripening", journal: "Food Research International", volume: "143", pages: "110330", doi: "10.1016/j.foodres.2021.110330" },
+  "miranda2021moss": { authors: "Miranda, T.G., Alves, R.J.M., de Souza, R.F., Maia, J.G.S., Figueiredo, P.L.B., & Tavares-Martins, A.C.C.", year: 2021, title: "Volatile concentrate from the neotropical moss Neckeropsis undulata (Hedw.) Reichardt, existing in the brazilian Amazon", journal: "BMC Chemistry", volume: "15", issue: "1", pages: "7", doi: "10.1186/s13065-021-00736-3" },
+  "cepeda2018cake": { authors: "Cepeda-Vázquez, M., Rega, B., Descharles, N., & Camel, V.", year: 2018, title: "How ingredients influence furan and aroma generation in sponge cake", journal: "Food Chemistry", volume: "245", pages: "1025–1033", doi: "10.1016/j.foodchem.2017.11.069" },
+  "cameleyre2020whisky": { authors: "Cameleyre, M., Madrelle, V., Lytra, G., & Barbe, J.-C.", year: 2020, title: "Impact of Whisky Lactone Diastereoisomers on Red Wine Fruity Aromatic Expression in Model Solution", journal: "Journal of Agricultural and Food Chemistry", volume: "68", issue: "39", pages: "10808–10814", doi: "10.1021/acs.jafc.0c04200" },
 };
 
 // Map cite-string prefixes (or distinctive substrings) to REFERENCES keys.
 // Order matters when multiple prefixes could match — most specific first.
 const CITE_TO_REF = [
+  ["Dosoky et al. 2022", "dosoky2022birch"],
+  ["Takahashi et al. 2013", "takahashi2013vanilla"],
+  ["Schlutt et al. 2007", "schlutt2007cream"],
+  ["Poisson & Schieberle 2008", "poisson2008bourbon"],
+  ["Jin et al. 2018", "jin2018apricot"],
+  ["Acquaticci et al. 2024", "acquaticci2024biscuit"],
+  ["Garvey et al. 2021", "garvey2021cake"],
+  ["Yao et al. 2021", "yao2021grape"],
+  ["Miranda et al. 2021", "miranda2021moss"],
+  ["Best et al. 2026", "best2026brownbutter"],
+  ["Martín et al. 2017", "martin2017paprika"],
+  ["Azcarate & Barringer 2010", "azcarate2010jalapeno"],
+  ["Luning et al. 1994", "luning1994bell"],
+  ["Kim, Park & Cho 2022", "kim2022pepperseed"],
+  ["Murakami et al. 2019", "murakami2019habanero"],
+  ["Jørgensen et al. 2000", "jorgensen2000elderflower"],
+  ["Steinhaus et al. 2009", "steinhaus2009guava"],
+  ["Höferl et al. 2014", "hoferl2014juniper"],
+  ["Spillman, Sefton & Gawel 2004", "spillman2004oak"],
+  ["Rizzo et al. 2022", "rizzo2022smoke"],
+  ["Lewinsohn et al. 1998", "lewinsohn1998lemongrass"],
+  ["Warsito, Palungan & Utomo 2017", "warsito2017kaffir"],
+  ["Zhang, Abu-Abied et al. 2025", "zhang2025basil"],
+  ["Jesenko, Vidrih & Zlatić 2025", "jesenko2025apple"],
+  ["Chai et al. 2026", "chai2026pumpkin"],
+  ["Li et al. 2022", "li2022pumpkin"],
+  ["Sun et al. 2010", "sun2010cherry"],
+  ["Zlatić et al. 2017", "zlatic2017sourcherry"],
+  ["Andreu-Coll et al. 2020", "andreucoll2020opuntia"],
+  ["Wu et al. 2022", "wu2022pitaya"],
+  ["Jenie et al. 2024", "jenie2024turmeric"],
+  ["Ramírez-Rodrigues et al. 2011", "ramirez2011hibiscus"],
+  ["Huang et al. 2025", "huang2025kiwi"],
+  ["Fricke & Schieberle 2020", "fricke2020milkchocolate"],
+  ["Seyfried & Granvogl 2019", "seyfried2019darkchocolate"],
+  ["Liu et al. 2015", "liu2015chocolate"],
+  ["Liu et al. 2022", "liu2022peach"],
+  ["Schmidberger & Schieberle 2017", "schmidberger2017truffle"],
+  ["Marco et al. 2024", "marco2024truffle"],
+  ["Ho et al. 2017", "ho2017vinegar"],
+  ["Mu et al. 2025", "mu2025leather"],
+  ["Hoven et al. 2003", "hoven2003rubber"],
+  ["Satrani et al. 2006", "satrani2006cedar"],
+  ["Heuberger, Hongratanaworakit & Buchbauer 2006", "heuberger2006sandalwood"],
+  ["Song, Tahmasebi & Yu 2014", "song2014tar"],
+  ["Timón et al. 2004", "timon2004bacon"],
+  ["Zhou et al. 2020", "zhou2020bacon"],
+  ["Blank & Grosch 1991", "blank1991dill"],
+  ["Zeller & Rychlik 2006", "zeller2006fennel"],
+  ["Tava 2001", "tava2001hay"],
+  ["Harvey, Zahardis & Petrucci 2014", "harvey2014grass"],
+  ["Saittagaroon, Kawakishi & Namiki 1984", "saittagaroon1984coconut"],
+  ["Xi et al. 2016", "xi2016apricot"],
+  ["Azanza, Juvik & Klein 1994", "azanza1994corn"],
+  ["Wang et al. 2020", "wang2020raisin"],
+  ["Wysocki et al. 1997", "wysocki1997acetone"],
+  ["Cepeda-Vázquez et al. 2018", "cepeda2018cake"],
+  ["Cameleyre et al. 2020", "cameleyre2020whisky"],
   ["Buttery, Takeoka & Ling 1995", "buttery1995furaneol"],
   ["USDA patent 5,064,673",        "usda1991cookedtomato"],
   ["Blank, Sen, Grosch 1992",     "blank1992"],
@@ -7708,7 +8472,8 @@ function formatRefFull(ref) {
     return `${ref.authors} (${ref.year}). <em>${ref.title}</em> ${ref.publisher}.`;
   }
   const vi = ref.issue ? `${ref.volume}(${ref.issue})` : ref.volume;
-  return `${ref.authors} (${ref.year}). ${ref.title} <em>${ref.journal}</em>, ${vi}, ${ref.pages}.`;
+  const tail = [vi, ref.pages].filter(Boolean).join(", ") || (ref.doi ? `doi:${ref.doi}` : "");
+  return `${ref.authors} (${ref.year}). ${ref.title} <em>${ref.journal}</em>${tail ? `, ${tail}` : ""}.`;
 }
 
 // ── Trigeminal / irritant layer ──────────────────────────────────────────
@@ -7763,7 +8528,13 @@ const IRRITANT_NOTES = {
   garlic:      { agent: "allicin and related sulfur compounds", channel: "TRPA1 / TRPV1", sens: ["stinging", "warming"], level: "strong", refs: ["bautista2005"] },
   smoky:       { agent: "smoke irritants such as acrolein", channel: "TRPA1", sens: ["stinging"], level: "mild", refs: [] },
   tobacco:     { agent: "nicotine and smoke irritants", channel: "nicotinic / TRPA1", sens: ["stinging"], level: "mild", refs: [] },
-  carbonation: { agent: "carbonic acid, formed from CO₂", channel: "TRPA1", sens: ["stinging", "tingling"], level: "strong", refs: ["shusterman2003co2", "wang2010co2"] }
+  carbonation: { agent: "carbonic acid, formed from CO₂", channel: "TRPA1", sens: ["stinging", "tingling"], level: "strong", refs: ["shusterman2003co2", "wang2010co2"] },
+  thaichili: { agent: "capsaicin", channel: "TRPV1", sens: ["warming"], level: "strong", refs: ["caterina1997"] },
+  jalapeno: { agent: "capsaicin", channel: "TRPV1", sens: ["warming"], level: "moderate", refs: ["caterina1997"] },
+  chipotle: { agent: "capsaicin", channel: "TRPV1", sens: ["warming"], level: "moderate", refs: ["caterina1997"] },
+  habanero: { agent: "capsaicin", channel: "TRPV1", sens: ["warming"], level: "strong", refs: ["caterina1997"] },
+  whitevinegar: { agent: "acetic acid", channel: "acid-sensing channels incl. TRPV1", sens: ["stinging"], level: "moderate", refs: ["caterina1997"] },
+  balsamic: { agent: "acetic acid", channel: "acid-sensing channels incl. TRPV1", sens: ["stinging"], level: "mild", refs: ["caterina1997"] },
 };
 
 // Triggers that are not aroma notes on the wheel but are felt anyway. They can
@@ -7982,6 +8753,45 @@ const ORIGIN_REFERENCES = {
   slonimsky2025pomegranate: { authors: "Slonimsky, A., Lovky, O., Harel-Beja, R., Bar-Ya'akov, I., Eshed, R., Sherman, A., Holland, D., & Ophir, R.", year: 2025, title: "The pomegranate (Punica granatum L. cv. 'Wonderful') genome and P. protopunica shed light on pomegranate domestication. Is Daru a wild stock?", journal: "BMC Genomics", volume: "26", issue: "1", pages: "928" },
   buleandra2016mint: { authors: "Buleandră, M., Oprea, E., Popa, D.E., David, I.G., Moldovan, Z., Mihai, I., & Badea, I.A.", year: 2016, title: "Comparative chemical analysis of Mentha piperita and M. spicata and a fast assessment of commercial peppermint teas.", journal: "Natural Product Communications", volume: "11", issue: "4", pages: "433" },
   michel2024wintergreen: { authors: "Michel, P., & Olszewska, M.A.", year: 2024, title: "Phytochemistry and biological profile of Gaultheria procumbens L. and wintergreen essential oil: from traditional application to molecular mechanisms and therapeutic targets.", journal: "International Journal of Molecular Sciences", volume: "25", issue: "1", pages: "565" },
+  kraft2014chili: { authors: "Kraft, K.H., Brown, C.H., Nabhan, G.P., Luedeling, E., Luna Ruiz, J.d.J., Coppens d’Eeckenbrugge, G., et al.", year: 2014, title: "Multiple lines of evidence for the origin of domesticated chili pepper, Capsicum annuum, in Mexico", journal: "Proceedings of the National Academy of Sciences", volume: "111", issue: "17", pages: "6165–6170", doi: "10.1073/pnas.1308933111" },
+  griffith2004opuntia: { authors: "Griffith, M.P.", year: 2004, title: "The origins of an important cactus crop, Opuntia ficus-indica (Cactaceae): new molecular evidence", journal: "American Journal of Botany", volume: "91", issue: "11", pages: "1915–1921", doi: "10.3732/ajb.91.11.1915" },
+  ferguson1983kiwi: { authors: "Ferguson, A.R.", year: 1983, title: "E. H. Wilson, Yichang, and the Kiwifruit", journal: "Arnoldia", volume: "43", issue: "4", pages: "24–35", doi: "10.5962/p.250698" },
+  lin2022macadamia: { authors: "Lin, J., Zhang, W., Zhang, X., Ma, X., Zhang, S., Chen, S., et al.", year: 2022, title: "Signatures of selection in recently domesticated macadamia", journal: "Nature Communications", volume: "13", issue: "1", pages: "242", doi: "10.1038/s41467-021-27937-7" },
+  groppi2021apricot: { authors: "Groppi, A., Liu, S., Cornille, A., Decroocq, S., Bui, Q.T., Tricon, D., et al.", year: 2021, title: "Population genomics of apricots unravels domestication history and adaptive events", journal: "Nature Communications", volume: "12", issue: "1", pages: "3956", doi: "10.1038/s41467-021-24283-6" },
+  pinosio2020cherry: { authors: "Pinosio, S., Marroni, F., Zuccolo, A., Vitulo, N., Mariette, S., Sonnante, G., et al.", year: 2020, title: "A draft genome of sweet cherry (Prunus avium L.) reveals genome-wide and local effects of domestication", journal: "The Plant Journal", volume: "103", issue: "4", pages: "1420–1432", doi: "10.1111/tpj.14809" },
+  arevalo2024guava: { authors: "Arévalo-Marín, E., Casas, A., Alvarado-Sizzo, H., Ruiz-Sanchez, E., Castellanos-Morales, G., Jardón-Barbolla, L., et al.", year: 2024, title: "Genetic analyses and dispersal patterns unveil the Amazonian origin of guava domestication", journal: "Scientific Reports", volume: "14", issue: "1", pages: "15755", doi: "10.1038/s41598-024-66495-y" },
+  dong2023grape: { authors: "Dong, Y., Duan, S., Xia, Q., Liang, Z., Dong, X., Margaryan, K., et al.", year: 2023, title: "Dual domestications and origin of traits in grapevine evolution", journal: "Science", volume: "379", issue: "6635", pages: "892–901", doi: "10.1126/science.add8655" },
+  wen2020concord: { authors: "Wen, J., Herron, S.A., Yang, X., Liu, B.-B., Zuo, Y.-J., Harris, A., et al.", year: 2020, title: "Nuclear and Chloroplast Sequences Resolve the Enigmatic Origin of the Concord Grape", journal: "Frontiers in Plant Science", volume: "11", pages: "263", doi: "10.3389/fpls.2020.00263" },
+  ottoni2012pig: { authors: "Ottoni, C., Girdland Flink, L., Evin, A., Geörg, C., De Cupere, B., Van Neer, W., et al.", year: 2013, title: "Pig Domestication and Human-Mediated Dispersal in Western Eurasia Revealed through Ancient DNA and Geometric Morphometrics", journal: "Molecular Biology and Evolution", volume: "30", issue: "4", pages: "824–832", doi: "10.1093/molbev/mss261" },
+  bollongino2012cattle: { authors: "Bollongino, R., Burger, J., Powell, A., Mashkour, M., Vigne, J.-D., & Thomas, M.G.", year: 2012, title: "Modern Taurine Cattle Descended from Small Number of Near-Eastern Founders", journal: "Molecular Biology and Evolution", volume: "29", issue: "9", pages: "2101–2104", doi: "10.1093/molbev/mss092" },
+  smith1997pumpkin: { authors: "Smith, B.D.", year: 1997, title: "The Initial Domestication of Cucurbita pepo in the Americas 10,000 Years Ago", journal: "Science", volume: "276", issue: "5314", pages: "932–934", doi: "10.1126/science.276.5314.932" },
+  hennius2018tar: { authors: "Hennius, A.", year: 2018, title: "Viking Age tar production and outland exploitation", journal: "Antiquity", volume: "92", issue: "365", pages: "1349–1361", doi: "10.15184/aqy.2018.22" },
+  bird2022cherry: { authors: "Bird, K.A., Jacobs, M., Sebolt, A., Rhoades, K., Alger, E.I., Colle, M., et al.", year: 2022, title: "Parental origins of the cultivated tetraploid sour cherry (Prunus cerasus L.)", journal: "Plants, People, Planet", volume: "4", issue: "5", pages: "444–450", doi: "10.1002/ppp3.10267" },
+  fidah2016cedar: { authors: "Fidah, A., Salhi, N., Rahouti, M., Kabouchi, B., Ziani, M., Aberchane, M., & Famiri, A.", year: 2016, title: "Natural durability of Cedrus atlantica wood related to the bioactivity of its essential oil against wood decaying fungi", journal: "Maderas. Ciencia y tecnología", doi: "10.4067/S0718-221X2016005000049" },
+  rydegrannysmith: { type: "web", authors: "City of Ryde", year: "accessed 2026", title: "Granny Smith", publisher: "City of Ryde Library", url: "https://www.ryde.nsw.gov.au/Library/Local-and-Family-History/Historic-Ryde/Historic-Figures/Granny-Smith" },
+  swissinfochocolate: { type: "web", authors: "Swissinfo", year: "accessed 2026", title: "The pioneers of Switzerland’s ‘Chocolate Revolution’", publisher: "SWI swissinfo.ch", url: "https://www.swissinfo.ch/eng/business/cocoa-kings_the-pioneers-of-switzerland-s%E2%80%93chocolate-revolution-/43592024" },
+  wikiwhitechocolate: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "White chocolate", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/White_chocolate" },
+  whyyrootbeer: { type: "web", authors: "WHYY", year: "accessed 2026", title: "Root beer’s Philadelphia roots", publisher: "WHYY", url: "https://whyy.org/articles/root-beers-philadelphia-roots/" },
+  natgeocandycorn: { type: "web", authors: "National Geographic", year: "accessed 2026", title: "The saccharine history of candy corn", publisher: "National Geographic", url: "https://www.nationalgeographic.com/culture/article/the-saccharine-history-of-candy-corn" },
+  wikiblueraspberry: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Blue raspberry flavor", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Blue_raspberry_flavor" },
+  irishtimesbaileys: { type: "web", authors: "The Irish Times", year: "accessed 2026", title: "In 1973, I invented a ‘girly drink’ called Baileys", publisher: "The Irish Times", url: "https://www.irishtimes.com/culture/books/in-1973-i-invented-a-girly-drink-called-baileys-1.3240945" },
+  angosturastory: { type: "web", authors: "Angostura", year: "accessed 2026", title: "Our story", publisher: "Angostura Bitters", url: "https://angosturabitters.com/our-story/" },
+  lowcountriesspeculoos: { type: "web", authors: "The Low Countries", year: "accessed 2026", title: "Lotus Biscoff: The Flemish biscuit that keeps on flying", publisher: "The Low Countries", url: "https://www.the-low-countries.com/article/biscoff/" },
+  tearakiwifruit: { type: "web", authors: "Te Ara, the Encyclopedia of New Zealand", year: "accessed 2026", title: "Kiwifruit", publisher: "New Zealand Government", url: "https://teara.govt.nz/en/kiwifruit/page-2" },
+  wikibalsamic: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Balsamic vinegar", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Balsamic_vinegar" },
+  prosearoselle: { type: "web", authors: "PROSEA", year: "accessed 2026", title: "Hibiscus sabdariffa", publisher: "Pl@ntUse", url: "https://uses.plantnet-project.org/en/Hibiscus_sabdariffa_(PROSEA)" },
+  worldwidewordsbutterscotch: { type: "web", authors: "World Wide Words", year: "accessed 2026", title: "Butterscotch", publisher: "World Wide Words", url: "https://www.worldwidewords.org/qa-but4.html" },
+  eldridge2023moss: { authors: "Eldridge, D.J., Guirado, E., Reich, P.B., Ochoa-Hueso, R., Berdugo, M., Sáez-Sandino, T., et al.", year: 2023, title: "The global contribution of soil mosses to ecosystem services.", journal: "Nature Geoscience", volume: "16", issue: "5", pages: "430–438" },
+  rubini2005truffle: { authors: "Rubini, A., Paolocci, F., Riccioni, C., Vendramin, G.G., & Arcioni, S.", year: 2005, title: "Genetic and Phylogeographic Structures of the Symbiotic Fungus Tuber magnatum.", journal: "Applied and Environmental Microbiology", volume: "71", issue: "11", pages: "6584–6589" },
+  linde2012truffle: { authors: "Linde, C.C., & Selmes, H.", year: 2012, title: "Genetic Diversity and Mating Type Distribution of Tuber melanosporum and Their Significance to Truffle Cultivation in Artificially Planted Truffiéres in Australia.", journal: "Applied and Environmental Microbiology", volume: "78", issue: "18", pages: "6534–6539" },
+  birgen2019acetone: { authors: "Birgen, C., et al.", year: 2019, title: "Butanol production from lignocellulosic biomass: revisiting fermentation performance indicators with exploratory data analysis.", journal: "Biotechnology for Biofuels", volume: "12", pages: "167" },
+  wikibrownbutter: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Beurre noisette", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Beurre_noisette" },
+  wikitoffee: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Toffee", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Toffee" },
+  calderdaletoffee: { type: "web", authors: "Calderdale Council", year: "accessed 2026", title: "John and Violet Mackintosh", publisher: "From Weaver to Web", url: "https://www.calderdale.gov.uk/wtw/sources/themes/mackintosh.html" },
+  wikiwhitecake: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "White cake", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/White_cake" },
+  smithsonianbaking: { type: "web", authors: "Smithsonian Magazine", year: "accessed 2026", title: "How baking powder changed baking", publisher: "Smithsonian Magazine", url: "https://www.smithsonianmag.com/science-nature/great-uprising-how-powder-revolutionized-baking-180963772/" },
+  wikivinegar: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Vinegar", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Vinegar" },
+  wikiamaretto: { type: "web", authors: "Wikipedia contributors", year: "accessed 2026", title: "Amaretto", publisher: "Wikipedia", url: "https://en.wikipedia.org/wiki/Amaretto" },
 };
 
 function formatOriginRef(ref) {
@@ -7994,17 +8804,18 @@ function formatOriginRef(ref) {
     return `${ref.authors} (${ref.year}). ${title}. <em>${ref.publisher}</em>. ${ref.note || ""}`;
   }
   const vi = ref.issue ? `${ref.volume}(${ref.issue})` : ref.volume;
-  return `${ref.authors} (${ref.year}). ${ref.title} <em>${ref.journal}</em>, ${vi}, ${ref.pages}.`;
+  const tail = [vi, ref.pages].filter(Boolean).join(", ") || (ref.doi ? `doi:${ref.doi}` : "");
+  return `${ref.authors} (${ref.year}). ${ref.title} <em>${ref.journal}</em>${tail ? `, ${tail}` : ""}.`;
 }
 
 // Step 2: mouth and touch sensations. Not aromas — tartness is taste,
 // tingle and cooling are trigeminal — but each is a genuinely diagnostic
 // clue about which aroma families are in play.
 const GUIDE_MOUTH = [
-  { key: "tart",    label: "Tart / mouth-watering",      notes: ["lemon", "orange", "grapefruit", "berry", "cherry", "passionfruit", "pineapple", "winey"] },
-  { key: "pucker",  label: "Puckering / drying",         notes: ["grape", "winey", "woody", "tobacco", "berry"] },
+  { key: "tart",    label: "Tart / mouth-watering",      notes: ["lemon", "orange", "grapefruit", "berry", "cherry", "passionfruit", "pineapple", "winey", "keylime", "tartcherry", "hibiscus", "whitevinegar", "balsamic"] },
+  { key: "pucker",  label: "Puckering / drying",         notes: ["grape", "winey", "oakbarrel", "tobacco", "berry"] },
   { key: "cooling", label: "Cooling",                    notes: ["mint", "eucalyptus"] },
-  { key: "warming", label: "Warming / tingly heat",      notes: ["pepper", "ginger", "cinnamon", "clove", "wasabi", "horseradish"] },
+  { key: "warming", label: "Warming / tingly heat",      notes: ["pepper", "ginger", "cinnamon", "clove", "wasabi", "horseradish", "thaichili", "jalapeno", "chipotle", "habanero"] },
   { key: "fizzy",   label: "Fizzy / prickly",            notes: ["carbonation"] },
   { key: "creamy",  label: "Rich / creamy",              notes: ["buttery", "vanilla", "coconut"] }
 ];
@@ -8107,7 +8918,20 @@ const NOTE_ICONS = {
   lettuce:"🥬", romaine:"🥬", iceberg:"🥬", cabbage:"🥬", potato:"🥔",
   brusselssprouts:"🥬", sweetpotato:"🍠", ube:"🍠", taro:"🥔", wasabi:"🌿", horseradish:"🌿", kelp:"🌊",
   // Other
-  carbonation:"🫧"
+  carbonation:"🫧",
+  // Second tasting list
+  roastedcoconut:"🥥", makrutlime:"🍃", keylime:"🍋", guava:"🍈", grannysmith:"🍏", blackcherry:"🍒",
+  tartcherry:"🍒", whitepeach:"🍑", apricot:"🍑", prune:"🟣", concord:"🍇", blackraisin:"🍇",
+  goldenraisin:"🍇", pricklypear:"🌵", dragonfruit:"🐉", huckleberry:"🫐", kiwi:"🥝", blueraspberry:"🍧",
+  elderflower:"🌼", hibiscus:"🌺", thaichili:"🌶️", jalapeno:"🌶️", chipotle:"🌶️", habanero:"🌶️",
+  turmeric:"🫚", juniper:"🌲", lemongrass:"🌾", basil:"🌿", dill:"🌿", fennel:"🌿",
+  hay:"🌾", marshmallowroot:"🌱", bitters:"💧", cutgrass:"🌱", cedar:"🌲", sandalwood:"🪵",
+  oakbarrel:"🛢️", hickory:"🪵", moss:"🌿", truffle:"🟤", leather:"👞", rubber:"🛞",
+  redbell:"🫑", yellowbell:"🫑", roastedbell:"🫑", pumpkin:"🎃", sweetcorn:"🌽", smokedhickory:"💨",
+  bacon:"🥓", tar:"⚫", macadamia:"🌰", amaretto:"🍸", darkchocolate:"🍫", milkchocolate:"🍫",
+  whitechocolate:"🤍", brownbutter:"🧈", toffee:"🍬", butterscotch:"🍮", candycorn:"🍬", cookiebutter:"🍪",
+  whitecake:"🍰", yellowcake:"🎂", irishcream:"🥛", rootbeer:"🥤", balsamic:"🍶", whitevinegar:"🫙",
+  acetone:"🧪",
 };
 const GROUP_ICON = { fruity:"🍑", floral:"🌸", roasted:"☕", spice:"🧂", herbal:"🌿", earthy:"🌾", nutty:"🥜",
   sweet:"🍬", fermented:"🫧", vegetal:"🥬", other:"✨" };
@@ -8490,7 +9314,11 @@ const TAXON_COMMON = {
   Apiaceae: "Carrot / parsley family", Brassicaceae: "Cabbage / mustard family",
   Dioscoreaceae: "Yam family", Araceae: "Arum family",
   Laminariaceae: "Kelp family", Agaricaceae: "Field-mushroom family",
-  Theaceae: "Tea family", Camellia: "Tea plant (Camellia sinensis)"
+  Theaceae: "Tea family", Camellia: "Tea plant (Camellia sinensis)",
+  Viburnaceae: "Elder family", Cupressaceae: "Cypress family", Fagaceae: "Oak and beech family",
+  Cactaceae: "Cactus family", Actinidiaceae: "Kiwifruit family", Proteaceae: "Protea family",
+  Euphorbiaceae: "Spurge family", Santalaceae: "Sandalwood family",
+  Tuberaceae: "Truffle family", Suidae: "Pig family", Bovidae: "Cattle family",
 };
 
 // One-sentence diagnostic ("what identifies this family") shown on a family's
@@ -8538,9 +9366,21 @@ const FAMILY_INFO = {
   Brassicaceae: "Pungent herbs defended by mustard-oil glucosinolates, with 4 petals in a cross and 6 stamens (4 long, 2 short); includes cabbage, arugula, wasabi, and horseradish.",
   Dioscoreaceae: "Twining monocot vines growing from starchy underground tubers, with net-veined heart-shaped leaves; the true yam (ube).",
   Araceae: "Plants whose tiny flowers pack a fleshy spike (spadix) wrapped in a leaf-like hood (spathe); many, including taro, carry needle-like calcium-oxalate crystals.",
+  Agaricaceae: "Not a plant. Gilled fungi that live on decaying plant matter. Includes the common white and brown mushroom.",
   Laminariaceae: "Not a plant. Kelps are brown algae: large seaweeds with a root-like holdfast, a stalk and a long blade. \"Protist\" is a grouping of convenience for life that is not plant, animal or fungus, so it does not describe one shared lineage.",
   Saccharomycetaceae: "Not a plant — single-celled ascomycete fungi (Saccharomyces) that ferment sugars into alcohol and CO₂, reproducing by budding.",
-  Apidae: "Not a plant — the bees. Honey is floral nectar the bee concentrates and stores, so its aroma is really many flowers' aromas gathered through the hive."
+  Apidae: "Not a plant — the bees. Honey is floral nectar the bee concentrates and stores, so its aroma is really many flowers' aromas gathered through the hive.",
+  Viburnaceae: "Shrubs and small trees with opposite leaves and flat or domed heads of many tiny flowers. Includes elder, the source of elderflower.",
+  Cupressaceae: "Conifers with small scale-like or needle leaves. A juniper berry is really a seed cone whose scales turn fleshy and fuse.",
+  Fagaceae: "Wind-pollinated trees whose nuts sit in a cup or husk, such as the acorn. Includes oak, beech and chestnut.",
+  Cactaceae: "Succulents of the Americas that store water in their stems. Most carry spines that grow from small pads called areoles.",
+  Actinidiaceae: "Mostly Asian climbers and small trees. Kiwifruit vines bear male and female flowers on separate plants.",
+  Proteaceae: "An old southern-hemisphere family with clustered flowers and tough leaves. Includes macadamia, protea and grevillea.",
+  Euphorbiaceae: "A large family in which many members bleed a milky sap called latex. The latex of Hevea brasiliensis is natural rubber.",
+  Santalaceae: "Plants that take part of their food from other plants. Sandalwood trees tap the roots of their neighbors.",
+  Tuberaceae: "Not a plant. Fungi that fruit underground on tree roots. Their strong smell draws the animals that dig them up and spread the spores.",
+  Suidae: "Not a plant. Pigs and wild boar. Bacon smells the way it does mostly because of curing, smoke and frying.",
+  Bovidae: "Not a plant. Cattle, sheep, goats and antelopes. The smell of leather owes much to tanning and finishing as well as to the hide.",
 };
 
 // Optional ecological annotations for family florets. These are deliberately
@@ -8610,18 +9450,20 @@ function taxonClusterLabel(members) {
 // spacing decisions.
 const PLANT_ORDER_LINEAGE_GROUPS = [
   { id: "gymnosperms", label: "Gymnosperms · conifers", shortLabel: "Gymnosperms",
-    orders: ["Pinales"] },
+    orders: ["Pinales", "Cupressales"] },
   { id: "magnoliids", label: "Magnoliids",
     orders: ["Laurales", "Piperales"] },
   { id: "monocots", label: "Monocots",
     orders: ["Alismatales", "Asparagales", "Dioscoreales", "Arecales", "Poales", "Zingiberales"] },
+  { id: "eudicots-early", label: "Eudicots · early branch", shortLabel: "Early eudicots",
+    orders: ["Proteales"] },
   { id: "superrosids-early", label: "Superrosids · early branch", shortLabel: "Early superrosids",
     orders: ["Saxifragales"] },
   { id: "rosids", label: "Rosids · Vitales, fabids, malvids", shortLabel: "Rosids · Vitales + fabids + malvids",
     orders: ["Vitales", "Fabales", "Fagales", "Rosales", "Cucurbitales",
       "Malpighiales", "Brassicales", "Malvales", "Myrtales", "Sapindales"] },
   { id: "superasterids-early", label: "Superasterids · early branch", shortLabel: "Early superasterids",
-    orders: ["Caryophyllales"] },
+    orders: ["Santalales", "Caryophyllales"] },
   { id: "asterids", label: "Asterids · Ericales, lamiids, campanulids", shortLabel: "Asterids · lamiids + campanulids",
     orders: ["Ericales", "Gentianales", "Lamiales", "Solanales", "Apiales", "Asterales", "Dipsacales"] },
 ];
@@ -8658,7 +9500,7 @@ function taxonomyTastingCoverageText() {
   const omitted = active.filter(note => !isTaxonomyTreeNote(note));
   const omittedText = omitted.map(note => {
     if (note.group === "other") return `${note.label} is a sensation and not an organism`;
-    if (note.taxonBucket === "process") return `${note.label} is a process or fault descriptor`;
+    if (note.taxonBucket === "process") return `${note.label} is not a single organism`;
     if (note.taxonBucket === "umbrella") return `${note.label} spans multiple plant families`;
     return `${note.label} has no organism branch here`;
   });
@@ -9188,7 +10030,8 @@ function drawNotes() {
       .attr("text-anchor", ox > 0.2 ? "start" : ox < -0.2 ? "end" : "middle")
       .attr("dominant-baseline", oy > 0.2 ? "hanging" : oy < -0.2 ? "baseline" : "middle")
       .attr("fill", groupColor(d.group))
-      .text(wheelNoteLabel(d));
+      .text(wheelNoteLabel(d))
+      .each(function() { keepLabelOnWheel(this, d, ox, oy, half); });
   });
   applySpotlight();
 }
@@ -9199,6 +10042,16 @@ function drawNotes() {
 function wheelNoteLabel(d) {
   if (window.matchMedia("(max-width: 760px)").matches) return d.label.split(" / ")[0];
   return d.label;
+}
+
+// A name that would still run off the side sits above or below its icon instead.
+function keepLabelOnWheel(text, d, ox, oy, half) {
+  const len = text.getComputedTextLength(), edge = d._x + ox * (half + 7);
+  if (Math.abs(ox) <= .2 || !len) return;
+  if (ox > 0 ? edge + len <= W - 4 : edge - len >= 4) return;
+  const x = Math.max(4 + len / 2, Math.min(W - 4 - len / 2, d._x));
+  d3.select(text).attr("text-anchor", "middle").attr("x", x - d._x)
+    .attr("y", (oy < 0 ? -1 : 1) * (half + 5)).attr("dominant-baseline", oy < 0 ? "baseline" : "hanging");
 }
 
 function groupColor(gid) {
@@ -11651,7 +12504,7 @@ function renderTastingTray() {
     chip.style.setProperty("--chip-accent", vividColor(groupColor(n.group)));
     const offMap = onMap() && !originRecord(n.id);
     chip.classList.toggle("off-map", offMap);
-    chip.title = `${n.label} · intensity ${total}. ${offMap ? "Not on this map." : "Click to locate it."} Press × to remove it.`;
+    chip.title = `${n.label} · intensity ${total}. ${!offMap ? "Click to locate it." : MISC_ORIGINS[n.id] ? "Click to see it in the Misc drawer." : "Not on this map."} Press × to remove it.`;
     const ic = document.createElement("span");
     ic.className = "chip-ic"; ic.setAttribute("aria-hidden", "true"); ic.textContent = noteIcon(n);
     const nm = document.createElement("span");
@@ -11672,7 +12525,10 @@ function renderTastingTray() {
 // go to one of the other two maps that does.
 function showNoteOnMap(id) {
   const layer = [state.originLayer, ...Object.keys(ORIGIN_LAYERS)].find(key => ORIGIN_LAYERS[key].record(id));
-  if (!layer) return;
+  if (!layer) {
+    if (MISC_ORIGINS[id]) openMiscDrawer(id);
+    return;
+  }
   if (layer !== state.originLayer) setOriginLayer(layer);
   selectOriginNote(id);
   openOriginDetail(NOTE_BY_ID[id]);
@@ -12028,8 +12884,8 @@ function renderNoteDetail(noteId) {
   } else if (n.umbrellaNote) {
     taxonomyHtml = `
     <div class="section">
-      <div class="section-title">Culinary name vs botany</div>
-      <div class="note-umbrella-explainer"><strong>${n.label}* is a culinary umbrella, not a botanical family.</strong> ${n.umbrellaNote}</div>
+      <div class="section-title">One word, several plants</div>
+      <div class="note-umbrella-explainer"><strong>${n.label}* is an umbrella word, not one plant family.</strong> ${n.umbrellaNote}</div>
     </div>`;
   }
 
@@ -12056,6 +12912,7 @@ function renderNoteDetail(noteId) {
 
     <div class="section">
       <div class="section-title">Compounds this note maps to (literature)</div>
+      ${n.evidenceNote ? `<p class="note-evidence">${n.evidenceNote}</p>` : ""}
       <ul>
         ${edges.length === 0
           ? `<li><span class="cite">${n.noCompoundNote || "No compounds linked to this note in the current data."}</span></li>`
@@ -13792,7 +14649,6 @@ const DEMO_LAVENDER = [
   { note: "rose",       intensity: 5 },
   { note: "chamomile",  intensity: 4 },
   { note: "honey",      intensity: 3 },
-  { note: "woody",      intensity: 2 }
 ];
 
 // Black tea — floral, toasty, lightly sweet.
@@ -16747,6 +17603,7 @@ function updateOriginsFilterEmpty() {
   const missing = active.filter(note => !originRecord(note.id));
   coverage.textContent = `${mapped.length} of ${active.length} notes are on this map.`
     + (missing.length ? ` Not mapped here: ${missing.map(note => note.label).join(", ")}.` : "")
+    + (missing.some(note => MISC_ORIGINS[note.id]) ? " The Misc drawer has some of these." : "")
     + (missing.length ? " Missing means this app has no good record for it yet." : "");
 }
 
@@ -17148,6 +18005,7 @@ function placeOriginLabels() {
 function openOriginDetail(note) {
   const layer = ORIGIN_LAYERS[state.originLayer], origin = originRecord(note.id), wild = WILD_HOMES[note.id];
   if (!origin) return;
+  closeMiscDrawer();
   const panel = document.getElementById("origins-detail-panel");
   const content = document.getElementById("origins-detail-content");
   content.innerHTML = "";
@@ -17448,6 +18306,7 @@ function buildOriginMarkers() {
       svg.appendChild(g);
   });
 
+  drawMiscAreas();
   refreshOriginMarkers();
 }
 
@@ -17478,6 +18337,115 @@ function selectOriginNote(id) {
 function clickOffOriginMap() {
   clearOriginSelection();
   document.getElementById("origins-detail-panel").hidden = true;
+  closeMiscDrawer();
+}
+
+// ---------- MISC DRAWER ----------
+// What a reader writes here is theirs. It stays in this browser.
+const MISC_TAKES_KEY = "aw.miscTakes";
+function readMiscTakes() {
+  try { return JSON.parse(localStorage.getItem(MISC_TAKES_KEY)) || {}; } catch (_) { return {}; }
+}
+function closeMiscDrawer() {
+  state.miscNote = null;
+  document.getElementById("origins-misc-open").setAttribute("aria-expanded", "false");
+  drawMiscAreas();
+  if (miscMovedMap) { miscMovedMap = false; resetMapView(); }
+}
+// Bring the open sketch into view, a little below the map buttons.
+let miscMovedMap = false;
+function showMiscAreas() {
+  const points = MISC_ORIGINS[state.miscNote].areas.flatMap(([lat, lon, tall, wide]) =>
+    [[lat - tall, lon - wide], [lat + tall, lon + wide]].map(([a, b]) => latLonToXY(a, b)));
+  const [x0, x1] = d3.extent(points, p => p[0]), [y0, y1] = d3.extent(points, p => p[1]);
+  const w = Math.max(SVG_W / 5, 3 * (x1 - x0), 3 * (y1 - y0) * SVG_W / SVG_H);
+  miscMovedMap = w < SVG_W;
+  if (!miscMovedMap) { resetMapView(); return; }
+  mapView.w = w; mapView.h = w * SVG_H / SVG_W;
+  mapView.x = (x0 + x1) / 2 - mapView.w / 2;
+  mapView.y = (y0 + y1) / 2 - mapView.h * .6;
+  applyMapView();
+}
+function drawMiscAreas() {
+  const svg = document.getElementById("markers-svg");
+  svg.querySelector(".misc-areas")?.remove();
+  const areas = MISC_ORIGINS[state.miscNote]?.areas;
+  if (!areas) return;
+  const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  g.setAttribute("class", "misc-areas");
+  areas.forEach(([lat, lon, tall, wide]) => {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("class", "misc-area");
+    path.setAttribute("d", `M${d3.range(0, 360, 12).map(deg => {
+      const a = deg * Math.PI / 180;
+      return latLonToXY(lat + tall * Math.sin(a), lon + wide * Math.cos(a)).map(v => v.toFixed(1)).join(",");
+    }).join("L")}Z`);
+    g.append(path);
+  });
+  svg.prepend(g);
+}
+function openMiscDrawer(openId = null) {
+  clearOriginSelection();
+  const panel = document.getElementById("origins-detail-panel"), content = document.getElementById("origins-detail-content");
+  const add = (parent, tag, text, className) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (className) el.className = className;
+    parent.append(el);
+    return el;
+  };
+  content.innerHTML = "";
+  add(content, "h3", "Misc drawer");
+  add(content, "p", "These aromas have no exact place we can back up. Open one to see what is known, with a rough area on the map, and add your own take.");
+  const takes = readMiscTakes();
+  Object.entries(MISC_ORIGINS).forEach(([id, misc]) => {
+    const item = add(content, "details", "", "misc-item");
+    item.name = "misc-item";
+    item.dataset.note = id;
+    const head = add(item, "summary");
+    add(head, "span", noteIcon(id)).setAttribute("aria-hidden", "true");
+    add(head, "span", NOTE_BY_ID[id].label);
+    add(item, "p", misc.known);
+    add(item, "p", `The shaded sketch on the map shows ${misc.sketch} It is not a measured range.`);
+    const label = add(item, "label", misc.ask), box = add(item, "textarea");
+    box.id = `misc-take-${id}`;
+    label.htmlFor = box.id;
+    box.placeholder = "Your take";
+    box.maxLength = 600;
+    box.value = takes[id] || "";
+    box.addEventListener("input", () => {
+      const all = readMiscTakes();
+      if (box.value.trim()) all[id] = box.value; else delete all[id];
+      try { localStorage.setItem(MISC_TAKES_KEY, JSON.stringify(all)); } catch (_) {}
+    });
+    add(item, "p", "Saved only in this browser.");
+    add(item, "div", "Sources", "section-label");
+    const sources = add(item, "ul", "", "origin-sources");
+    misc.citeKeys.forEach(key => { add(sources, "li").innerHTML = formatOriginRef(ORIGIN_REFERENCES[key]); });
+    item.addEventListener("toggle", () => {
+      if (item.open) state.miscNote = id;
+      else if (state.miscNote === id) state.miscNote = null;
+      else return;
+      drawMiscAreas();
+      if (item.open) showMiscAreas();
+    });
+    item.open = id === openId;
+  });
+  const others = NOTES.filter(n => !MISC_ORIGINS[n.id] && !Object.values(ORIGIN_LAYERS).some(l => l.record(n.id)));
+  add(content, "div", `${others.length} more with no pin yet`, "section-label");
+  add(content, "p", `${others.map(n => n.label).join(", ")}.`);
+  document.getElementById("origins-detail-framing").textContent = "";
+  document.getElementById("origins-misc-open").setAttribute("aria-expanded", "true");
+  panel.hidden = false;
+  panel.scrollTop = 0;
+  if (openId) content.querySelector(`[data-note="${openId}"]`).scrollIntoView({ block: "nearest" });
+}
+{
+  const opener = document.getElementById("origins-misc-open");
+  opener.textContent = `Misc drawer: no exact place (${Object.keys(MISC_ORIGINS).length})`;
+  opener.setAttribute("aria-expanded", "false");
+  opener.setAttribute("aria-controls", "origins-detail-panel");
+  opener.addEventListener("click", () => opener.getAttribute("aria-expanded") === "true" ? clickOffOriginMap() : openMiscDrawer());
 }
 function clearOriginSelection() {
   if (state.selectedOriginNote === null) return;
@@ -17676,10 +18644,7 @@ window.addEventListener("resize", () => {
 document.querySelectorAll("#workspace-tabs button").forEach(b => {
   b.addEventListener("click", () => setWorkspace(b.dataset.workspace));
 });
-document.getElementById("origins-detail-close").addEventListener("click", () => {
-  document.getElementById("origins-detail-panel").hidden = true;
-  clearOriginSelection();
-});
+document.getElementById("origins-detail-close").addEventListener("click", clickOffOriginMap);
 
 // ---------- TAXONOMY TREE rendering (third workspace) ----------
 // Two views of one hierarchy: the oak (Branches) and the radial discs (Circles).
@@ -19946,7 +20911,8 @@ function oakLimb(a, da, b, db, w0, w1, gnarl = 0, seed = 1) {
 function layoutTaxonomyOak(root) {
   const plantae = taxonomyChildren(root).find(d => d.data.name === "Plantae");
   const bySize = (a, b) => b.size - a.size || a.name.localeCompare(b.name);
-  const orders = taxonomyChildren(plantae).map(orderNode => {
+  // Mosses have no wood, so they grow on the trunk instead of on a bough.
+  const orders = taxonomyChildren(plantae).filter(d => d.data.name !== "Bryophyta").map(orderNode => {
     const families = taxonomyChildren(orderNode).map(familyNode => {
       const genera = new Map();
       taxonomyChildren(familyNode).forEach(node => {
@@ -20017,7 +20983,7 @@ function layoutTaxonomyOak(root) {
     });
   });
 
-  const spots = new Map(), branches = [];
+  const spots = new Map(), branches = [], leafJobs = [];
   orders.forEach((order, oi) => {
     const tips = taxonomyLeafCount(order.node);
     const lean = order.phi / OAK.sweep;
@@ -20053,19 +21019,27 @@ function layoutTaxonomyOak(root) {
           // Leaves step back from the tip, alternating sides of the twig.
           const len = Math.hypot(twig.at.x - genus.at.x, twig.at.y - genus.at.y);
           const step = Math.min(34, (len - 8) / Math.max(1, twig.leaves.length));
-          twig.leaves.forEach((leaf, i) => {
-            const side = i % 2 ? 1 : -1, back = (twig.tip ? 26 : 6) + i * step;
+          twig.leaves.forEach((leaf, i) => leafJobs.push(() => {
+            const base = (twig.tip ? 26 : 6) + i * step, first = i % 2 ? 1 : -1;
+            let side = first, back = base, best = -1;
+            for (let m = 0; m < 16 && best < 23; m++) {
+              const s = m % 2 ? -first : first, b = base + Math.floor(m / 2) * 9;
+              const x = twig.at.x - dir.x * b - dir.y * s * 23, y = twig.at.y - dir.y * b + dir.x * s * 23;
+              const gap = d3.min([...spots.values()].filter(p => p.rank === "note"), p => Math.hypot(p.x - x, p.y - y)) ?? 99;
+              if (gap > best + .5) { best = gap; side = s; back = b; }
+            }
             const on = { x: twig.at.x - dir.x * back, y: twig.at.y - dir.y * back };
             const at = { x: on.x - dir.y * side * 23, y: on.y + dir.x * side * 23 };
             branches.push({ rank: "leaf", order, keys: [leaf], w: [1.1, .7],
               d: oakLimb({ x: on.x - dir.x * 10, y: on.y - dir.y * 10 }, dir, at, dir, 1.1, .7) });
             spots.set(leaf, { ...at, rank: "note", order, chain, twigPhi: twig.phi, leafIndex: i, leaf: true, r: 10,
               turn: Math.atan2(dir.x, -dir.y) * 180 / Math.PI + side * 42 });
-          });
+          }));
         });
       });
     });
   });
+  leafJobs.forEach(place => place());
   return { plantae, orders, spots, branches };
 }
 
@@ -20073,12 +21047,17 @@ function layoutTaxonomyOak(root) {
 // added to NOTES gets a spot without any drawing code changing. Protists all
 // share the one lens.
 const OAK_PLACES = {
-  Animalia: [{ x: 340, y: -150 }, { x: 560, y: -70 }, { x: 470, y: -215 }, { x: 240, y: -60 }],
-  Fungi: [{ x: -545, y: 0 }, { x: 480, y: 92 }, { x: 610, y: 0 }, { x: -230, y: 190 }],
+  Animalia: [{ x: 200, y: -285 }, { x: 305, y: -38 }, { x: 640, y: -22 }, { x: 490, y: -230 }],
+  Fungi: [{ x: -545, y: 0 }, { x: 150, y: 207 }, { x: -230, y: 190 }],
   Protista: [{ x: -300, y: -118 }],
+  Plantae: [{ x: -94, y: -14 }],
 };
 const OAK_LENS_R = 84;
+// Animals stand as themselves here. The Wheel keeps the food or material.
+const OAK_ANIMALS = { leather: ["🐄", 88], bacon: ["🐖", 62] };
 const OAK_ART = {
+  moss: `<path class="tx-oak-moss" d="M-46,22 C-50,8 -38,2 -30,6 C-30,-10 -12,-14 -6,-4 C0,-26 22,-26 24,-8 C28,-34 46,-40 46,-62 C56,-40 56,-10 44,4 C50,18 38,26 26,22 Z"/>
+    <path class="tx-oak-moss-tips" d="M-34,8 l-3,-12 M-22,0 l0,-14 M-8,-4 l-4,-14 M8,-14 l1,-14 M20,-12 l5,-13 M36,-28 l-7,-9 M42,-44 l-8,-6"/>`,
   honey: `<g class="tx-oak-bee"><path class="wing" d="M-6,-14 C-34,-56 -4,-66 4,-16 Z M4,-14 C12,-60 44,-46 14,-10 Z"/>
     <ellipse class="body" rx="31" ry="19"/><path class="stripe" d="M-12,-17 Q-5,0 -12,17 M3,-18 Q10,0 3,18 M17,-15 Q22,0 17,15"/>
     <circle class="head" cx="33" cy="-2" r="11"/><path class="feeler" d="M38,-11 Q44,-22 51,-20 M41,-8 Q50,-15 56,-11"/></g>`,
@@ -20171,9 +21150,9 @@ function buildTaxonomyOak(svg) {
   scene.append("path").attr("class", "tx-grain").attr("d",
     "M-34,-20 C-28,-120 -32,-220 -14,-400 M-8,-8 C2,-110 -10,-230 2,-430 M22,-24 C16,-130 28,-230 14,-390 M42,-40 C34,-90 40,-130 36,-190 M-46,-60 C-40,-110 -42,-150 -38,-200");
 
-  taxonomyChildren(taxTreeRoot).filter(k => k !== oak.plantae).forEach(kingdom => {
+  taxonomyChildren(taxTreeRoot).forEach(kingdom => {
     const name = kingdom.data.name, lens = name === "Protista";
-    const notes = allTaxonomyDescendants(kingdom, []).filter(d => d.data.noteId);
+    const notes = allTaxonomyDescendants(kingdom, []).filter(d => d.data.noteId && !spots.has(d));
     const places = OAK_PLACES[name] || OAK_PLACES.Animalia;
     if (lens && notes.length) {
       const g = scene.append("g").attr("class", "tx-oak-lens").attr("transform", `translate(${places[0].x},${places[0].y})`);
@@ -20211,7 +21190,9 @@ function buildTaxonomyOak(svg) {
     } else if (spot.scene) {
       el.append("circle").attr("class", "tx-oak-hit").attr("r", 62);
       const art = OAK_ART[d.data.noteId];
-      if (art) el.append("g").attr("transform", `scale(${spot.size})`).html(art);
+      const animal = OAK_ANIMALS[d.data.noteId];
+      if (animal) el.append("text").attr("class", "tx-oak-emoji").style("font-size", `${animal[1]}px`).text(animal[0]);
+      else if (art) el.append("g").attr("transform", `scale(${spot.size})`).html(art);
       else el.append("text").attr("class", "tx-oak-emoji").style("font-size", `${54 * spot.size}px`).text(noteIcon(d.data.noteId));
       el.append("circle").attr("class", "tx-node-core").attr("r", 9).attr("cx", 40).attr("cy", 34);
     } else {
@@ -20279,6 +21260,9 @@ function placeTaxonomyOakLabels() {
   // A name touching another note's bubble would read as that note's name.
   const bubbles = focus ? [...taxonomyOak.spots].filter(([node, p]) => node.data.noteId && p.order?.node === focus)
     .map(([, p]) => ({ cx: (p.x - v.x) * s, cy: (p.y - v.y) * s, w: 22 * s + 10, h: 22 * s })) : [];
+  // Names on the ground stay off the animals and the other pictures there.
+  const pictures = [...taxonomyOak.spots.values()].filter(p => p.scene && p.kingdom !== "Protista")
+    .map(p => ({ cx: (p.x - v.x) * s, cy: (p.y - v.y) * s, w: 80 * s, h: 64 * s }));
   taxonomyOak.labelSel.data().map((l, i) => ({ l, i, p: priority(l) })).sort((a, b) => a.p - b.p || a.i - b.i)
     .forEach(({ l }) => {
       if (!forced(l) && (l.kind === "order" && !taxonomyLayerVisibility.orderNames
@@ -20287,7 +21271,7 @@ function placeTaxonomyOakLabels() {
       const x = (l.x - v.x) * s, y = (l.y - v.y) * s, h = l.px + 3, gap = l.gap * s + 2;
       const out = l.x < 0 ? -1 : 1, beside = gap + l.w / 2, over = gap + h / 2, half = l.w / 2;
       const at = l.kind === "trunk" ? [[0, 0]]
-        : l.kind === "scene" ? [[0, l.y > 40 ? -over : over], [0, l.y > 40 ? over : -over], [out * beside, 0], [-out * beside, 0]]
+        : l.kind === "scene" ? [[0, l.y > 40 ? -over : over], [0, l.y > 40 ? over : over + h + 2], [0, -over], [out * beside, 0], [-out * beside, 0]]
         // A note's name sits level with its bubble, or centered over or under it.
         : l.kind === "note" || l.kind === "leaf"
           ? [[out * beside, 0], [-out * beside, 0], [0, -over], [0, over], [0, -over - h - 4], [0, over + h + 4],
@@ -20300,7 +21284,7 @@ function placeTaxonomyOakLabels() {
         : { ...r, cx: Math.max(l.w / 2, Math.min(v.w * s - l.w / 2, r.cx)) })
         .filter(r => r.cx - half > -1 && r.cx + half < v.w * s + 1 && r.cy - h / 2 > 0 && r.cy + h / 2 < v.h * s
           && clear(r, placed));
-      const fit = open.find(r => clear(r, bubbles)) || open[0];
+      const fit = open.find(r => clear(r, l.kind === "scene" ? pictures : bubbles)) || open[0];
       if (!fit) return;
       placed.push(fit);
       spot.set(l, fit);
