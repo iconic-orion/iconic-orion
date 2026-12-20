@@ -111,6 +111,11 @@ contributing-notes citations (Compounds pane and note inverse view).
 | Kim, Park & Cho 2022 | Kim, D., Park, H., & Cho, I.H. (2022). The effect of roasting on capsaicinoids, volatile compounds, and fatty acids in Capsicum annuum L. (red pepper) seeds. *Food Science and Biotechnology, 31*(2), 211–220. https://doi.org/10.1007/s10068-021-01023-6 |
 | Murakami et al. 2019 | Murakami, Y., Iwabuchi, H., Ohba, Y., & Fukami, H. (2019). Analysis of Volatile Compounds from Chili Peppers and Characterization of Habanero (Capsicum chinense) Volatiles. *Journal of Oleo Science, 68*(12), 1251–1260. https://doi.org/10.5650/jos.ess19155 |
 | Jørgensen et al. 2000 | Jørgensen, U., Hansen, M., Christensen, L.P., Jensen, K., & Kaack, K. (2000). Olfactory and Quantitative Analysis of Aroma Compounds in Elder Flower (Sambucus nigra L.) Drink Processed from Five Cultivars. *Journal of Agricultural and Food Chemistry, 48*(6), 2376–2383. https://doi.org/10.1021/jf000005f |
+| Perfumer's Apprentice 2025 | Perfumer's Apprentice (2025). Safety Data Sheet: Blue Raspberry Flavor 15989, version 3. https://shop.perfumersapprentice.com/msds/15989.pdf |
+| Perfumer's Apprentice list 15989 | Perfumer's Apprentice (accessed 2026). Component List: Blue Raspberry Flavor 15989. https://shop.perfumersapprentice.com/componentlist.aspx?sku_search=15989 |
+| Perfumer's Apprentice list 308394R | Perfumer's Apprentice (accessed 2026). Component List: Ripe Banana Flavor 308394R. https://shop.perfumersapprentice.com/componentlist.aspx?sku_search=308394R |
+| Perfumer's Apprentice list 602462 | Perfumer's Apprentice (accessed 2026). Component List: Banana Flavor 602462. https://shop.perfumersapprentice.com/componentlist.aspx?sku_search=602462 |
+| Perfumer's Apprentice sheet 308394R | Perfumer's Apprentice (2025). Safety Data Sheet: Ripe Banana Flavor 308394R, version 5. https://shop.perfumersapprentice.com/msds/308394R.pdf |
 | Steinhaus et al. 2009 | Steinhaus, M., Sinuco, D., Polster, J., Osorio, C., & Schieberle, P. (2009). Characterization of the Key Aroma Compounds in Pink Guava (Psidium guajava L.) by Means of Aroma Re-engineering Experiments and Omission Tests. *Journal of Agricultural and Food Chemistry, 57*(7), 2882–2888. https://doi.org/10.1021/jf803728n |
 | Höferl et al. 2014 | Höferl, M., Stoilova, I., Schmidt, E., Wanner, J., Jirovetz, L., Trifonova, D., et al. (2014). Chemical Composition and Antioxidant Properties of Juniper Berry (Juniperus communis L.) Essential Oil. Action of the Essential Oil on the Antioxidant Protection of Saccharomyces cerevisiae Model Organism. *Antioxidants, 3*(1), 81–98. https://doi.org/10.3390/antiox3010081 |
 | Spillman, Sefton & Gawel 2004 | Spillman, P.J., Sefton, M.A., & Gawel, R. (2004). The effect of oak wood source, location of seasoning and coopering on the composition of volatile compounds in oak-matured wines. *Australian Journal of Grape and Wine Research, 10*(3), 216–226. https://doi.org/10.1111/j.1755-0238.2004.tb00025.x |
@@ -285,6 +290,11 @@ once per source, with the note links it supports.
 | Kim, Park & Cho 2022 | roasted bell pepper → pyrazines (measured in roasted red pepper seeds) |
 | Murakami et al. 2019 | habanero → 6-methyl-(E)-4-heptenyl 3-methylbutanoate |
 | Jørgensen et al. 2000 | elderflower → cis-rose oxide, linalool, β-damascenone |
+| Perfumer's Apprentice 2025 | blue raspberry → raspberry ketone, ethyl butanoate, benzaldehyde, maltol |
+| Perfumer's Apprentice list 15989 | blue raspberry → β-ionone, ethyl hexanoate, isoamyl acetate |
+| Perfumer's Apprentice list 308394R | banana candy → eugenol, limonene, vanillin |
+| Perfumer's Apprentice list 602462 | banana candy → 2-methylbutyl acetate |
+| Perfumer's Apprentice sheet 308394R | banana candy → isoamyl acetate, isoamyl isovalerate |
 | Steinhaus et al. 2009 | guava → 3-mercaptohexyl acetate, (Z)-3-hexenal, 3-MH, furaneol, ethyl butanoate |
 | Höferl et al. 2014 | juniper berry → α-pinene, myrcene, limonene |
 | Spillman, Sefton & Gawel 2004 | oak barrel → cis-oak lactone, vanillin, eugenol, furfural |
@@ -455,9 +465,12 @@ supports was read from its abstract, not the full paper, with these limits:
 - **Not odor studies.** The leather source measured emissions. The juniper, makrut lime,
   turmeric and cedar sources report oil composition.
 - **Built from ingredients.** No study was found of root beer, amaretto, Irish cream, white
-  chocolate, toffee, butterscotch, candy corn, cookie butter or blue raspberry. Their links
+  chocolate, toffee, butterscotch, candy corn or cookie butter. Their links
   come from studies of their ingredients, and each note says so in the app. White and yellow
   cake use sponge cake, vanilla and butter studies.
+- **Blue raspberry and banana candy** rest on commercial flavors from one company. The safety
+  data sheets give ranges. The component lists are the seller's GC/MS approximations, and the
+  seller says they are for education only and are not the maker's formula.
 - **Moss** rests on one Amazonian species. Mosses vary, so treat the link as an example.
 - **Grape** rests on Hutai-8, a table grape with both European and American parents.
 - **The Misc drawer on the Map** holds aromas with no exact place. Its shaded areas are
