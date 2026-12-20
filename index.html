@@ -2988,6 +2988,8 @@
     background: var(--panel); text-align: center; white-space: nowrap;
   }
   #origins-title p { margin: 2px 0 0; font-size: 11px; line-height: 1.3; color: var(--ink-dim); }
+  #origins-title #origins-prompt { margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  #origins-body:has(#origins-detail-panel:not([hidden])) #origins-prompt { display: none; }
   #origins-legend-origin {
     display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
   }
@@ -4804,6 +4806,7 @@
           <button type="button" data-layer="modern" aria-pressed="false">Grown today</button>
         </div>
         <p id="origins-subtitle">Where each plant grew before people</p>
+        <p id="origins-prompt">Tap an aroma to see its story</p>
       </div>
       <div id="origins-search-wrap">
         <div class="origins-search-field">
@@ -4815,7 +4818,7 @@
         </div>
         <span id="origins-search-count" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
-      <button type="button" id="origins-reset-view" title="Reset map view">Reset view</button>
+      <button type="button" id="origins-reset-view" title="Close the open note and show the whole map">Reset view</button>
       <!-- Drops the bearing compass on the geographic center of your experience —
            the point its notes fan out from evenly. Lives out here rather than
            inside the compass because the compass is itself a <button> and
@@ -4896,8 +4899,6 @@
       <span class="ol-sep">·</span>
       <span class="ol-toggle-all" id="origins-toggle-all" role="button" tabindex="0" title="Turn every flavor group off so you can switch on just the ones you want (click again to turn all back on)">toggle groups</span>
       <span id="origins-group-filters"></span>
-      <span class="ol-sep">·</span>
-      <span class="ol-note">Open a note to see what its pin marks.</span>
     </div>
   </div>
 </div>
@@ -16386,7 +16387,12 @@ function wireMapZoom() {
     const zoom = e.deltaY < 0 ? 0.88 : 1 / 0.88;
     zoomMapAt(zoom, fx, fy);
   }, { passive: false });
-  document.getElementById("origins-reset-view").addEventListener("click", resetMapView);
+  document.getElementById("origins-reset-view").addEventListener("click", () => { clickOffOriginMap(); resetMapView(); });
+  // Escape closes the open note. In the search box it belongs to the search.
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && state.selectedOriginNote && document.body.classList.contains("origins-mode")
+      && !e.target.closest("input, [role=dialog]")) clickOffOriginMap();
+  });
   document.getElementById("compass-center-notes").addEventListener("click", centerCompassOnTasting);
   document.getElementById("zoom-in").addEventListener("click", () => zoomMapAt(0.8, 0.5, 0.5));
   document.getElementById("zoom-out").addEventListener("click", () => zoomMapAt(1 / 0.8, 0.5, 0.5));
