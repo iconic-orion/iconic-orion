@@ -6730,10 +6730,10 @@ const FIRST_CULTIVATED = {
   wintergreen:  { region: "Northeastern North America", lat: 44, lon: -71, certainty: "known", country: "United States",
                   modernNote: "Wintergreen isn't a mint at all — Gaultheria procumbens is in the heath family (Ericaceae), unrelated to Mentha. Eastern Woodlands peoples used it medicinally for muscle and joint pain long before it was grouped in with 'minty' flavors by modern flavor convention.",
                   citeKeys: ["michel2024wintergreen"] },
-  tobacco:      { region: "Caribbean / Mesoamerica", lat: 15, lon: -85.8, certainty: "known",
-                  cultivationDate: "Domestication of the genus Nicotiana is estimated to have begun 6000 to 8000 years ago in the Andes of South America, with cultivated species like N. rustica developing separately further north.",
+  tobacco:      { region: "Andes of South America", lat: -17.4, lon: -66.2, certainty: "approximate",
+                  cultivationDate: "Domestication began perhaps 6,000 to 8,000 years ago in the Andes. Farmed tobacco later spread to Mesoamerica and the Caribbean. The source names the Andes but no exact place, so the pin sits in the Bolivian Andes, near tobacco's wild home.",
                   modernNote: "Domesticated tobacco has larger leaves and higher nicotine content than its wild relatives, the product of deliberate selection over thousands of years.",
-                  citeKeys: ["mehmood2020tobacco"] },
+                  citeKeys: ["tushingham2018tobacco"] },
   // sweet
   vanilla:      { region: "Veracruz, Mexico", lat: 20.45, lon: -97.5, certainty: "known", country: "Mexico",
                   cultivationDate: "The Totonac people of Papantla, Veracruz, are presumed to be the earliest cultivators. The oldest reports of vanilla use relate to the pre-Columbian Maya, who used it as a cacao-beverage spice.",
@@ -8752,7 +8752,7 @@ const ORIGIN_REFERENCES = {
   kingwell2018spice: { authors: "Kingwell-Banham, E., Bohingamuwa, W., Perera, N., Adikari, G., Crowther, A., Fuller, D.Q., & Boivin, N.", year: 2018, title: "Spice and rice: pepper, cloves and everyday cereal foods at the ancient port of Mantai, Sri Lanka.", journal: "Antiquity", volume: "92", issue: "366", pages: "1552–1570" },
   bandaranayake2023cinnamon: { authors: "Bandaranayake, P.C.G., Naranpanawa, N., Chandrasekara, C.H.W.M.R.B., et al.", year: 2023, title: "Chloroplast genome, nuclear ITS regions, mitogenome regions, and Skmer analysis resolved the genetic relationship among Cinnamomum species in Sri Lanka.", journal: "PLOS ONE", volume: "18", issue: "9", pages: "e0291763" },
   hughes1750grapefruit: { type: "book", authors: "Hughes, G.", year: 1750, title: "The Natural History of Barbados: In Ten Books.", publisher: "London", note: "First written description of grapefruit, then called the \"forbidden fruit\", growing in Barbados." },
-  mehmood2020tobacco: { authors: "Mehmood, F., Abdullah, Ubaid, Z., Shahzadi, I., Ahmed, I., Waheed, M.T., Poczai, P., & Mirza, B.", year: 2020, title: "Plastid genomics of Nicotiana (Solanaceae): insights into molecular evolution, positive selection and the origin of the maternal genome of Aztec tobacco (Nicotiana rustica).", journal: "PeerJ", volume: "8", pages: "e9552" },
+  tushingham2018tobacco: { authors: "Tushingham, S., Snyder, C.M., Brownstein, K.J., Damitio, W.J., & Gang, D.R.", year: 2018, title: "Biomolecular archaeology reveals ancient origins of indigenous tobacco smoking in North American Plateau.", journal: "Proceedings of the National Academy of Sciences", volume: "115", issue: "46", pages: "11742–11747", doi: "10.1073/pnas.1813796115" },
   thomas2005maple: { authors: "Thomas, M.M.", year: 2005, title: "Historic American Indian maple sugar and syrup production: boiling arches in Michigan and Wisconsin.", journal: "Midcontinental Journal of Archaeology", volume: "30", issue: "2", pages: "299–326" },
   wu2018citrus: { authors: "Wu, G.A., Terol, J., Ibáñez, V., et al.", year: 2018, title: "Genomics of the origin and evolution of Citrus.", journal: "Nature", volume: "554", issue: "7692", pages: "311–316" },
   tanno2006wheat: { authors: "Tanno, K., & Willcox, G.", year: 2006, title: "How fast was wild wheat domesticated?", journal: "Science", volume: "311", issue: "5769", pages: "1886" },
@@ -14456,7 +14456,7 @@ function hydrateExactView(encoded) {
 
     if (workspace === "map") {
       if (ORIGIN_LAYERS[payload.ol]) setOriginLayer(payload.ol);
-      if (originRecord(payload.so)) {
+      if (NOTE_BY_ID[payload.so]) {
         selectOriginNote(payload.so);
         openOriginDetail(NOTE_BY_ID[payload.so]);
       }
@@ -17901,6 +17901,7 @@ document.getElementById("map-download").addEventListener("click", e => {
 // Every note keeps its own dot and its own name. Names look for the nearest
 // free spot around their dot, in screen pixels, and a leader ties the two
 // together. Runs again on zoom and resize, never while panning.
+const ORIGIN_MAP_CONTROLS = "#origins-title, #origins-search, #origins-map-wrap button:not([hidden])";
 const ORIGIN_LABEL_DISTANCES = [10, 18, 28, 40, 55, 72, 92, 116, 144, 176];
 const ORIGIN_LABEL_ANGLES = [0, 8, 4, 12, 1, 15, 7, 9, 2, 14, 6, 10, 3, 13, 5, 11].map(i => i * Math.PI / 8);
 
@@ -17929,7 +17930,7 @@ function placeOriginLabels() {
   const boxH = fontPx + 5;
   const items = [...svg.querySelectorAll(".origin-marker")].map(g => ({
     g, id: g.dataset.note, x: +g.dataset.x * s, y: +g.dataset.y * s,
-    text: g.querySelector(".origin-label"), first: g.classList.contains("search-hit"),
+    text: g.querySelector(".origin-label"), first: 2 * (g.dataset.note === state.selectedOriginNote) + g.classList.contains("search-hit"),
   }));
   if (!items.length) return;
 
@@ -17963,13 +17964,16 @@ function placeOriginLabels() {
 
   const padX = (view.width - mapView.w * s) / 2, padY = (view.height - mapView.h * s) / 2;
   const edge = { l: -padX + 2, t: -padY + 2, r: SVG_W * s + padX - 2, b: SVG_H * s + padY - 2 };
+  // Where the pane's corner sits on the map. revealOriginPin can move it off zero.
+  const left = mapView.x * s - padX, top = mapView.y * s - padY;
   const dots = items.map(it => ({ it, l: it.x - 6, t: it.y - 6, r: it.x + 6, b: it.y + 6 }));
   const taken = [], lines = [];
   // Zoomed out, the map cannot be panned, so names also stay clear of the controls.
   if (mapZoomRatio > 0.999) {
-    document.querySelectorAll("#origins-title, #origins-search, #origins-map-wrap button:not([hidden])").forEach(el => {
+    Object.assign(edge, { l: left + 2, t: top + 2, r: left + view.width - 2, b: top + view.height - 2 });
+    document.querySelectorAll(ORIGIN_MAP_CONTROLS).forEach(el => {
       const r = el.getBoundingClientRect();
-      if (r.width) taken.push({ l: r.left - view.left - padX, t: r.top - view.top - padY, r: r.right - view.left - padX, b: r.bottom - view.top - padY });
+      if (r.width) taken.push({ l: r.left - view.left + left, t: r.top - view.top + top, r: r.right - view.left + left, b: r.bottom - view.top + top });
     });
   }
   const hit = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
@@ -18030,7 +18034,6 @@ function placeOriginLabels() {
 // real answer instead of a fabricated source.
 function openOriginDetail(note) {
   const layer = ORIGIN_LAYERS[state.originLayer], origin = originRecord(note.id), wild = WILD_HOMES[note.id];
-  if (!origin) return;
   closeMiscDrawer();
   const panel = document.getElementById("origins-detail-panel");
   const content = document.getElementById("origins-detail-content");
@@ -18041,7 +18044,7 @@ function openOriginDetail(note) {
 
   const regionLine = document.createElement("p");
   regionLine.className = "origin-region";
-  regionLine.textContent = origin.country ? `${origin.region} · ${origin.country}` : origin.region;
+  regionLine.textContent = !origin ? "Not on this map" : origin.country ? `${origin.region} · ${origin.country}` : origin.region;
 
   const era = document.createElement("p");
   era.className = `origin-era ${layer.pin}`;
@@ -18050,7 +18053,8 @@ function openOriginDetail(note) {
   era.append(eraDot, layer.era);
   document.getElementById("origins-detail-framing").textContent = layer.framing;
 
-  content.append(h3, regionLine, era);
+  content.append(h3, regionLine);
+  if (origin) content.append(era);
 
   // Claims that circulate widely without being measured. Kept visually separate
   // from the sourced facts above so the tier is never ambiguous, and stated as
@@ -18073,7 +18077,11 @@ function openOriginDetail(note) {
     }
   }
 
-  if (origin.fullExplanation) {
+  if (!origin) {
+    const p = document.createElement("p");
+    p.textContent = `This app has no reliable record of ${note.label} for the ${layer.name} map, so it has no pin here.`;
+    content.append(p);
+  } else if (origin.fullExplanation) {
     const p = document.createElement("p");
     p.textContent = origin.fullExplanation;
     content.append(p);
@@ -18117,7 +18125,7 @@ function openOriginDetail(note) {
     });
     content.append(label, list);
   }
-  renderOriginLore(content, origin);
+  if (origin) renderOriginLore(content, origin);
 
   // The same note on the other two maps.
   const others = Object.entries(ORIGIN_LAYERS).filter(([id]) => id !== state.originLayer);
@@ -18199,12 +18207,16 @@ function openOriginDetail(note) {
     }
   }
 
-  const sourcesLabel = document.createElement("div");
-  sourcesLabel.className = "section-label";
-  sourcesLabel.textContent = "Sources";
-  content.append(sourcesLabel);
+  if (origin) {
+    const sourcesLabel = document.createElement("div");
+    sourcesLabel.className = "section-label";
+    sourcesLabel.textContent = "Sources";
+    content.append(sourcesLabel);
+  }
 
-  if (origin.citeKeys && origin.citeKeys.length) {
+  if (!origin) {
+    // No pin, so there is no placement to source.
+  } else if (origin.citeKeys && origin.citeKeys.length) {
     const sourcesList = document.createElement("ul");
     sourcesList.className = "origin-sources";
     origin.citeKeys.forEach(key => {
@@ -18228,6 +18240,50 @@ function openOriginDetail(note) {
   }
 
   panel.hidden = false;
+  revealOriginPin();
+}
+
+// The open note's pin and name must not sit under the map's own buttons. If they
+// do, slide the map the shortest distance that clears them. This may push the
+// map past its usual edge; the next drag, zoom or deselect brings it back.
+function revealOriginPin() {
+  if (!originsLoaded) return;
+  if (mapZoomRatio > 0.999) { mapView.x = 0; mapView.y = 0; }
+  applyMapView();
+  const marker = document.querySelector(`#markers-svg .origin-marker[data-note="${state.selectedOriginNote}"]`);
+  if (!marker) return;
+  const wrap = document.getElementById("origins-map-wrap").getBoundingClientRect();
+  if (!wrap.width || !wrap.height) return;
+  const boxes = () => [".origin-dot", ".origin-label"].map(sel => marker.querySelector(sel).getBoundingClientRect());
+  const inside = (b, dx, dy) => b.left + dx >= wrap.left && b.right + dx <= wrap.right && b.top + dy >= wrap.top && b.bottom + dy <= wrap.bottom;
+  if (mapZoomRatio <= 0.999 && !inside(boxes()[0], 0, 0)) {
+    mapView.x = Math.min(Math.max(marker.dataset.x - mapView.w / 2, 0), SVG_W - mapView.w);
+    mapView.y = Math.min(Math.max(marker.dataset.y - mapView.h / 2, 0), SVG_H - mapView.h);
+    applyMapView();
+  }
+  const covers = [...document.querySelectorAll(ORIGIN_MAP_CONTROLS)].map(el => el.getBoundingClientRect()).filter(c => c.width);
+  const gap = 4;
+  let own;
+  const clear = (dx, dy) => own.every(b => inside(b, dx, dy) && !covers.some(c =>
+    b.left + dx < c.right + gap && b.right + dx > c.left - gap && b.top + dy < c.bottom + gap && b.bottom + dy > c.top - gap));
+  const slide = () => {
+    for (let dist = 6; dist <= 320; dist += 6) {
+      for (let i = 0; i < 16; i++) {
+        const dx = Math.cos(i * Math.PI / 8) * dist, dy = Math.sin(i * Math.PI / 8) * dist;
+        if (!clear(dx, dy)) continue;
+        const s = mapPxPerUnit();
+        mapView.x -= dx / s; mapView.y -= dy / s;
+        applyMapView();
+        return;
+      }
+    }
+  };
+  // Names are placed again after a slide, so look again before settling.
+  for (let pass = 0; pass < 4; pass++) {
+    own = boxes();
+    if (clear(0, 0)) return;
+    slide();
+  }
 }
 
 // Dashed lines from where a plant is grown back to its wild home, which gets a
@@ -18245,7 +18301,8 @@ function originTravel(id, wild, ends, className = "") {
   }), path(`M ${wx} ${wy} h 0.001`, "origin-travel-home")];
 }
 
-// Switches between the three maps. An open note stays open if it is on the new one.
+// Switches between the three maps. An open note stays open, and says so when
+// the new map has no pin for it.
 function setOriginLayer(id) {
   state.originLayer = id;
   document.getElementById("origins-view").dataset.layer = id;
@@ -18254,7 +18311,7 @@ function setOriginLayer(id) {
   renderTastingTray();
   renderMapBearingCompass();
   const note = NOTE_BY_ID[state.selectedOriginNote];
-  if (note && originRecord(note.id)) openOriginDetail(note);
+  if (note) openOriginDetail(note);
   else clickOffOriginMap();
 }
 document.getElementById("origins-layers").addEventListener("click", e => {
@@ -18476,6 +18533,7 @@ function openMiscDrawer(openId = null) {
 function clearOriginSelection() {
   if (state.selectedOriginNote === null) return;
   state.selectedOriginNote = null;
+  if (mapZoomRatio > 0.999 && (mapView.x || mapView.y)) resetMapView();
   applyOriginSelection();
 }
 function applyOriginSelection() {
@@ -21607,7 +21665,9 @@ function allTaxonomyDescendants(d, out) {
 function taxonomySearchMatches(query) {
   const q = query.trim().toLowerCase();
   if (!q) return [];
-  return allTaxonomyDescendants(taxTreeRoot, [])
+  // Notes that are not one organism have no branch, but search still opens them.
+  const offTree = NOTES.filter(n => !isTaxonomyTreeNote(n)).map(n => ({ data: { name: n.label, noteId: n.id }, offTree: true }));
+  return [...allTaxonomyDescendants(taxTreeRoot, []), ...offTree]
     .filter(d => d.data.noteId && d.data.name.toLowerCase().includes(q))
     .sort((a, b) => {
       // Put the note whose id exactly matches the typed term first (for
@@ -21665,7 +21725,8 @@ function openTaxonomySearchMatch(target) {
     setTaxonomyFocus("note", target.data.name, target.data.noteId);
   }
   const countEl = document.getElementById("taxonomy-search-count");
-  countEl.textContent = `Opened ${target.data.name} - lineage and details updated`;
+  countEl.textContent = target.offTree ? `Opened ${target.data.name}. It has no branch on the tree.`
+    : `Opened ${target.data.name} - lineage and details updated`;
   countEl.classList.add("tx-search-opened");
   closeTaxonomySearchResults();
 }
@@ -21699,7 +21760,7 @@ function renderTaxonomySearchResults(matches, query) {
     label.textContent = match.data.name;
     const meta = document.createElement("span");
     meta.className = "flavor-search-result-meta";
-    meta.textContent = [group && group.label, note && note.family].filter(Boolean).join(" · ");
+    meta.textContent = [group && group.label, match.offTree ? "no branch" : note && note.family].filter(Boolean).join(" · ");
     option.append(dot, label, meta);
     option.addEventListener("mousedown", e => e.preventDefault());
     option.addEventListener("click", () => openTaxonomySearchMatch(match));
