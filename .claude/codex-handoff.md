@@ -1,13 +1,5 @@
 # Codex branch check-in
 
-## Claude follow-up: "Explore an aroma" in How to Use (2026-12-20)
-
-Added "Explore an aroma" to the info panel, with a button that closes the panel and opens
-"Do a tasting". Checked in the in-app browser at 360 x 760 portrait and 1024 x 768: the
-on-this-page chip scrolls to the section, text does not overflow sideways, the button opens the
-guide at step 1. No console errors at 360 x 760. Not checked on a physical phone or in a social
-in-app browser.
-
 ## Claude follow-up: merge-checkup items closed + mobile polish pass (2026-08-14)
 
 Worked most of the way through `.claude/merge-checkup-plan.md`'s remaining-work list, plus

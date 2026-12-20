@@ -1711,9 +1711,6 @@
     color: var(--ink); border-radius: 4px; padding: 3px 10px; font-size: 11px;
     cursor: pointer; font-family: inherit; }
   .info-toc button:hover { border-color: var(--accent); color: var(--accent); }
-  .info-start-tasting { min-height: 44px; padding: 0 20px; border-radius: 10px; cursor: pointer;
-    font: 600 14px ui-sans-serif, system-ui; color: var(--bg); background: var(--accent);
-    border: 1px solid var(--accent); }
 
   /* Methodology "Show formulas" toggle.
      Formula-heavy paragraphs are wrapped in <div class="formula">; hidden by
@@ -16894,7 +16891,6 @@ function renderHowToUse() {
     ${tocNav([
       ["use-ladder", "The inference chain"],
       ["use-flow", "The basic flow"],
-      ["use-aroma", "Explore an aroma"],
       ["use-views", "Wheel + Results"],
       ["use-organize", "Organize the wheel"],
       ["use-controls", "Controls"],
@@ -16918,14 +16914,6 @@ function renderHowToUse() {
 
     <h3 id="use-flow">The basic flow</h3>
     <p>Find a descriptor you are noticing (lemon, vanilla, toast, smoky—whatever fits) and drag its slider from 0 to 10. The note registers <em>the moment you slide</em>. Move it again to revise the intensity, or return it to 0 to remove it. Each descriptor has sourced links to specific compounds; several notes pointing to the same compound make that possibility more prominent in the model.</p>
-
-    <h3 id="use-aroma">Explore an aroma</h3>
-    <ol>
-      <li>Sniff.</li>
-      <li>Record what you notice. Rate the intensity on the note's slider.</li>
-      <li>Follow your notes to compounds.</li>
-    </ol>
-    <p><button type="button" class="info-start-tasting" data-start-tasting>Do a tasting</button></p>
 
     <h3 id="use-views">The Wheel and the Compounds panel</h3>
     <p>The <strong>wheel</strong> is spatial: descriptors sit around the rim, compounds float toward the center pulled by whichever descriptors point to them, and edges light up between active pairs. In the default <em>Scent</em> layout each compound is tinted by the scent family it leans toward, so "the fruity compounds" read as a cohort wherever they land. Hover a compound for a bigger label, click for its full detail. Click a note for its inverse, the compounds it maps to. You can also flip how the whole wheel is built (see <em>Organize the wheel</em> below).</p>
@@ -17089,13 +17077,6 @@ infoBodyEl.addEventListener("click", (e) => {
   if (!chip) return;
   const target = document.getElementById(chip.dataset.scroll);
   if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
-// How to Use hands straight over to the guided tasting.
-infoBodyEl.addEventListener("click", (e) => {
-  if (!e.target.closest("[data-start-tasting]")) return;
-  closeInfo();
-  openGuide();
 });
 
 // Wiring: open button, close button, tabs, Escape key
