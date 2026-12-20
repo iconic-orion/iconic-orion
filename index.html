@@ -1687,17 +1687,6 @@
     font-size: 12px; background: var(--bg); color: var(--accent);
     padding: 1px 5px; border-radius: 3px; border: 1px solid var(--line); }
 
-  /* Translation ladder in How to Use */
-  .ladder { margin: 0 0 16px; display: flex; flex-direction: column; gap: 0; }
-  .ladder-step { display: grid; grid-template-columns: 22px 1fr;
-    grid-template-rows: auto auto; column-gap: 10px;
-    padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; }
-  .ladder-n { grid-row: 1 / 3; align-self: center; font-size: 11px; font-weight: 700;
-    color: var(--accent); line-height: 1; }
-  .ladder-label { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3; }
-  .ladder-desc { font-size: 12px; color: var(--ink-dim); line-height: 1.45; margin-top: 3px; }
-  .ladder-arrow { text-align: center; font-size: 13px; color: var(--line); padding: 3px 0;
-    margin: 0 auto; line-height: 1; }
 
   /* In-tab table of contents — a row of chips that jump to the h3 sections of
      the current tab. Wiring is a single delegated listener on the info body
@@ -16886,66 +16875,32 @@ function renderMethodology() {
 function renderHowToUse() {
   return `
     <h2>How to use</h2>
-    <p class="lede">Slide the notes you notice. The app follows literature-linked paths to possible compounds—clues for closer smelling, not a lab result.</p>
 
-    ${tocNav([
-      ["use-ladder", "The inference chain"],
-      ["use-flow", "The basic flow"],
-      ["use-views", "Wheel + Results"],
-      ["use-organize", "Organize the wheel"],
-      ["use-controls", "Controls"],
-      ["use-deeper", "Go Deeper"],
-      ["use-explore", "Try a sensory question"],
-      ["use-repeat", "Repeat experiences"]
-    ])}
+    <h3>The basic flow</h3>
+    <ol>
+      <li>Sniff.</li>
+      <li>Record what you notice. Rate the intensity on the note's slider.</li>
+      <li>Follow your notes to compounds.</li>
+    </ol>
 
-    <h3 id="use-ladder">The inference chain</h3>
-    <p>The tool translates your experience through four levels:</p>
-    <div class="ladder">
-      <div class="ladder-step"><span class="ladder-n">1</span><span class="ladder-label">What you perceive</span><span class="ladder-desc">Your sensory experience — "this smells floral, a little citrusy, with something earthy underneath."</span></div>
-      <div class="ladder-arrow">↓</div>
-      <div class="ladder-step"><span class="ladder-n">2</span><span class="ladder-label">Flavor notes</span><span class="ladder-desc">You translate that into descriptors from the wheel's vocabulary: <em>lavender</em>, <em>lemon</em>, <em>green</em>.</span></div>
-      <div class="ladder-arrow">↓</div>
-      <div class="ladder-step"><span class="ladder-n">3</span><span class="ladder-label">Literature-linked overlap</span><span class="ladder-desc">Multiple notes can point to the same compounds in the app's source graph.</span></div>
-      <div class="ladder-arrow">↓</div>
-      <div class="ladder-step"><span class="ladder-n">4</span><span class="ladder-label">Possible aromatic compounds</span><span class="ladder-desc">Ranked clues based on link strength and odor-threshold tier. Tap one for its sensory description, threshold, contributing notes, and citations.</span></div>
-    </div>
-    <p>The step worth dwelling on is 3→4: the tool is not matching one word to one molecule. It looks for convergence across what you reported. If lemon, grapefruit, and passionfruit all point toward a thiol, that makes the thiol a useful sensory hypothesis inside this model—not confirmation that it is present in your sample.</p>
+    <h3>Reading the results</h3>
+    <p>Tap a compound to see how it smells, which notes lead to it, and the research behind each link. When several of your notes lead to the same compound, it ranks higher. Results are possibilities to smell for. They do not confirm what is in your sample.</p>
 
-    <h3 id="use-flow">The basic flow</h3>
-    <p>Find a descriptor you are noticing (lemon, vanilla, toast, smoky—whatever fits) and drag its slider from 0 to 10. The note registers <em>the moment you slide</em>. Move it again to revise the intensity, or return it to 0 to remove it. Each descriptor has sourced links to specific compounds; several notes pointing to the same compound make that possibility more prominent in the model.</p>
-
-    <h3 id="use-views">The Wheel and the Compounds panel</h3>
-    <p>The <strong>wheel</strong> is spatial: descriptors sit around the rim, compounds float toward the center pulled by whichever descriptors point to them, and edges light up between active pairs. In the default <em>Scent</em> layout each compound is tinted by the scent family it leans toward, so "the fruity compounds" read as a cohort wherever they land. Hover a compound for a bigger label, click for its full detail. Click a note for its inverse, the compounds it maps to. You can also flip how the whole wheel is built (see <em>Organize the wheel</em> below).</p>
-    <p>The <strong>Compounds panel</strong> is the same graph read from the other end: possible compounds with intensity and confidence bars. Click any card for its sensory anchor, odor threshold, contributing notes, and the citations behind each link. Notes and compounds are two ends of one graph rather than input and output, so you can start from either side. What differs is that only notes take a score, because a note is something you can report perceiving and a compound is what the literature says might be behind it.</p>
-
-    <h3 id="use-organize">Organize the wheel: Scent vs Chemistry</h3>
-    <p>The header's <strong>Organize</strong> toggle decides what the ring is built from: two views of the same note-to-compound web. The scoring never changes. Only the layout and coloring do.</p>
+    <h3>Views</h3>
     <ul>
-      <li><strong>Scent</strong> (default). The rim is your <em>note groups</em> (Fruity, Floral, Roasted…). Compounds float inward toward the notes pulling on them, each tinted by the scent family it belongs to. Best for "what compounds sit behind what I am tasting?"</li>
-      <li><strong>Chemistry</strong>. The rim becomes <em>chemical classes</em> (terpene, ester, thiol…), with every compound parked in its class like a periodic table, and now your <em>notes</em> float inward toward the chemistry they evoke. Best for "what kinds of molecules am I noticing?", or for spotting that, say, caramel and chocolate are chemical neighbors even though they live in different scent groups.</li>
+      <li><strong>Scent</strong> arranges the wheel by flavor family.</li>
+      <li><strong>Chemistry</strong> arranges it by compound class, such as terpene or ester.</li>
+      <li><strong>Map</strong> shows where each plant grew wild, where it was first cultivated, and where it grows today.</li>
+      <li><strong>Tree</strong> shows how the plants and fungi behind the notes are related.</li>
+      <li><strong>Constellation</strong> connects notes through chemistry, taxonomy, geography, or perception.</li>
+      <li><strong>Compare notes</strong> shows the compounds two notes share.</li>
     </ul>
 
-    <h3 id="use-controls">Controls</h3>
-    <ul>
-      <li><strong>Wheel.</strong> The default workspace. Sliders log your notes, one per descriptor, and the note registers the moment you slide (sliding to 0 removes it). The Compounds pane shows the same evidence as a sortable grid, and the Organize toggle flips the wheel itself between the Scent and Chemistry layouts described above.</li>
-      <li><strong>Origin Map.</strong> Three world maps. Wild origins shows where each plant grew before people, in green. First cultivated shows where people first grew or made it, in gold. Grown today shows which country grows the most now, in blue. Dashed lines on the last two lead back to the wild home. Selecting a note there commits it at intensity 5, so exploring geography can seed an experience too.</li>
-      <li><strong>Tree.</strong> Biologically placeable plant and fungal notes arranged by represented lineage. Culinary umbrellas and process/fault descriptors stay on the Wheel rather than becoming invented branches. Use relatives as comparison leads, then check their compound links; shared ancestry alone does not prove an aroma relationship.</li>
-      <li><strong>Compare notes.</strong> Put any two notes side by side. Shared compounds give you a sensory crossover to investigate; culinary, botanical, and geographic cards provide context without treating correlation as causation.</li>
-      <li><strong>Constellation.</strong> Starts with crossover inside your current experience, then lets you open the whole note system through chemistry, taxonomy, geography, or embodied perception. Brighter stars are notes you actually entered.</li>
-      <li><strong>Radar.</strong> A small draggable, resizable profile of your experience, pinned to the wheel. Switch its axes between your top notes, your top compounds, or every compound in one chemical class. That last mode uses the same fixed axes for everyone, so different experiences are directly comparable. The Map has its own separate bearing compass.</li>
-      <li><strong>Share.</strong> Opens an experience-card preview with image and PDF downloads and a URL that preserves the current experience.</li>
-      <li><strong>Legend.</strong> Visibility filters and a spotlight: toggle note groups, compound classes, or ortho/retro entries on and off, and hover any row to halo just those items on the wheel and fade the rest.</li>
-    </ul>
+    <h3>Go Deeper</h3>
+    <p>Adds <em>Ortho</em> (sniffing in) and <em>Retro</em> (breathing out through the nose after you swallow) to each note, so you can record them separately.</p>
 
-    <h3 id="use-deeper">Go Deeper</h3>
-    <p><strong>Go Deeper</strong> keeps the Wheel and your experience intact, then reveals Compare notes, Constellation, Map, and Tree. It also adds optional phase controls to the note rows: <em>Add</em>, <em>Ortho</em> (sniff), and <em>Retro</em> (after swallowing, exhale through the nose). Use them when timing matters; you do not need them for a useful tasting.</p>
-
-    <h3 id="use-explore">Turn a crossover into a sensory question</h3>
-    <p>When two notes share a linked compound, treat that as an invitation to test your perception. Open the compound and read its sensory description. Smell or taste the two ingredients separately, then together. Ask whether the shared character becomes easier to name, disappears under a stronger note, or changes with temperature, bubbles, swirling, or retronasal exhalation. Record what <em>you</em> notice; the app supplies a hypothesis and vocabulary, not a correct answer.</p>
-
-    <h3 id="use-repeat">Repeat experiences</h3>
-    <p>Taste the same coffee tomorrow and report something different? Expected. The tool is built to make those moment-to-moment comparisons legible, not flatten them.</p>
+    <h3>Keep it</h3>
+    <p><strong>Share</strong> makes an image or PDF. <strong>Save or share experience</strong> gives you a link back to your tasting. Try the same thing another day and compare. Your perception changes with the moment.</p>
   `;
 }
 
