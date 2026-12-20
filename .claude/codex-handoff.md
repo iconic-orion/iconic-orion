@@ -1,5 +1,11 @@
 # Codex branch check-in
 
+## Claude follow-up: How to Use condensed (2026-12-20)
+
+Cut How to Use to five short sections. Checked in the in-app browser at 360 x 760 portrait
+(scrolled top to bottom, no clipped text, no console errors) and 1241 x 885 (fits without
+scrolling). Not checked on a physical phone or in a social in-app browser.
+
 ## Claude follow-up: merge-checkup items closed + mobile polish pass (2026-08-14)
 
 Worked most of the way through `.claude/merge-checkup-plan.md`'s remaining-work list, plus
