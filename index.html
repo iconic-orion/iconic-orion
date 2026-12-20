@@ -2461,6 +2461,7 @@
   .omc-zoom.tx-zoom button:disabled { background: #26302a; border-color: #45524a; color: #9aa89e; cursor: default; }
   .omc-zoom.tx-zoom button { width: auto; height: auto; font-size: 11px; font-weight: 400; }
   #taxonomy-tree-scroll { flex: 1; overflow: auto; padding: 16px; position: relative; z-index: 1;
+    -webkit-user-select: none; user-select: none;
     touch-action: pan-x pan-y; /* pinch and double tap belong to the tree, not the page */ }
   #taxonomy-legend-note { font-size: 11px; color: var(--ink-dim); padding: 8px 14px;
     border-top: 1px solid var(--line); margin: 0; flex-shrink: 0; position: relative; z-index: 3;
@@ -2864,8 +2865,9 @@
     overflow: hidden;
     cursor: grab;
     touch-action: none;
+    -webkit-user-select: none; user-select: none;
   }
-  #origins-map-wrap.dragging { cursor: grabbing; }
+  #origins-map-wrap.dragging, #origins-map-wrap.dragging * { cursor: grabbing !important; }
   #map-svg-container {
     position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
@@ -2880,7 +2882,8 @@
      outlines. Per-country borders are drawn separately, thin and dashed, to
      read as "modern political borders" rather than the coastline itself. */
   #map-svg-container .land {
-    filter: drop-shadow(0 0 0.7px var(--ink)) drop-shadow(0 0 0.7px var(--ink));
+    /* --land-glow keeps the outline the same width on screen at every zoom. */
+    filter: drop-shadow(0 0 var(--land-glow, 0.7px) var(--ink)) drop-shadow(0 0 var(--land-glow, 0.7px) var(--ink));
   }
   #map-svg-container path {
     fill: var(--panel-2);
@@ -2903,7 +2906,6 @@
     transition: r 0.15s, opacity 0.15s;
   }
   .origin-marker.active .origin-dot { r: 8; opacity: 1; }
-  .origin-marker.dimmed { opacity: 0.25; }
 
   /* Selection indicator (map). Clicking a marker selects it for viewing: the
      dot + label go white and a dashed ring spins closely around the dot. The
@@ -2948,7 +2950,6 @@
     vector-effect: non-scaling-stroke;
   }
   .origin-region-cluster.active .origin-cluster-dot { fill: var(--accent); }
-  .origin-region-cluster.dimmed { opacity: 0.3; }
   .origin-region-cluster.expanded .origin-cluster-dot {
     fill: var(--bg); stroke: #fff; stroke-dasharray: 3 2;
   }
@@ -2974,125 +2975,26 @@
   }
   .origin-spider-label { font-weight: 700; }
 
-  /* Search-hit ring sits on top of the marker's own active/dimmed state
-     (set via inline opacity in JS so it overrides the entry-selection
-     dimming unambiguously rather than fighting it on CSS specificity). */
+  /* Search-hit ring sits on top of the marker's own active state. */
   .origin-marker.search-hit .origin-dot { stroke: #fff; stroke-width: 2; }
   .origin-marker.search-hit .origin-label { font-weight: 700; }
 
-  /* Three mutually-exclusive geography lenses. The point is comparison
-     through a shared frame, not translucent overlays: only one mark system is
-     ever drawn at a time. */
-  #geography-lens-controls {
+  #origins-title {
     position: absolute; top: 10px; left: 50%; z-index: 6;
-    transform: translateX(-50%);
-    display: flex; align-items: center; gap: 3px;
-    padding: 3px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--panel);
+    transform: translateX(-50%); pointer-events: none;
+    padding: 6px 16px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--panel); text-align: center; white-space: nowrap;
   }
-  #geography-lens-controls button,
-  #geography-pilot-picker button {
-    border: 0; border-radius: 999px; cursor: pointer;
-    color: var(--ink-dim); background: transparent;
-    font: 600 10px/1 ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: .02em;
-  }
-  #geography-lens-controls button { min-height: 28px; padding: 0 10px; }
-  #geography-lens-controls button.active,
-  #geography-pilot-picker button.active {
-    color: var(--bg); background: var(--accent);
-  }
-  #geography-lens-controls button:focus-visible,
-  #geography-pilot-picker button:focus-visible {
-    outline: 2px solid var(--accent-2); outline-offset: 2px;
-  }
-  #geography-pilot-picker {
-    position: absolute; top: 48px; left: 50%; z-index: 6;
-    transform: translateX(-50%);
-    display: flex; align-items: center; gap: 5px;
-    padding: 4px; border-radius: 999px; background: var(--panel);
-    border: 1px solid var(--line);
-  }
-  #geography-pilot-picker[hidden] { display: none; }
-  #geography-pilot-picker button { min-height: 26px; padding: 0 9px; }
-
-  .geo-production-marker,
-  .geo-tradition-marker { cursor: pointer; }
-  .geo-displacement-casing,
-  .geo-displacement-path {
-    fill: none; vector-effect: non-scaling-stroke; pointer-events: none;
-    stroke-linecap: round;
-  }
-  .geo-displacement-casing {
-    stroke: var(--bg); stroke-width: 4; opacity: 0.88;
-  }
-  .geo-displacement-path {
-    stroke: var(--accent-2); stroke-width: 2.1; opacity: 1;
-    vector-effect: non-scaling-stroke; pointer-events: none;
-  }
-  .geo-displacement-route.selected .geo-displacement-casing { stroke-width: 5; }
-  .geo-displacement-route.selected .geo-displacement-path {
-    stroke-width: 2.8;
-  }
-  .geo-displacement-origin-ring {
-    fill: var(--bg); stroke: var(--accent-2); stroke-width: 1.8;
-    vector-effect: non-scaling-stroke;
-  }
-  .geo-displacement-origin-core { fill: var(--accent-2); }
-  .geo-origin-label,
-  .geo-origin-sublabel {
-    fill: var(--ink); font-weight: 650;
-    paint-order: stroke; stroke: var(--bg); stroke-width: 4px;
-    stroke-linejoin: round; pointer-events: none;
-  }
-  .geo-origin-sublabel { fill: var(--ink-dim); font-weight: 500; }
-  .geo-production-dot {
-    fill: var(--accent); stroke: var(--ink); stroke-width: 1.25;
-    vector-effect: non-scaling-stroke;
-  }
-  .geo-tradition-glyph {
-    fill: var(--accent-2); stroke: var(--ink); stroke-width: 1.4;
-    vector-effect: non-scaling-stroke;
-  }
-  .geo-layer-label {
-    fill: var(--ink); font-size: 11px; font-weight: 650;
-    paint-order: stroke; stroke: var(--bg); stroke-width: 4px;
-    stroke-linejoin: round; pointer-events: none;
-  }
-  .geo-layer-sublabel {
-    fill: var(--ink-dim); font-size: 9.5px; font-weight: 500;
-    paint-order: stroke; stroke: var(--bg); stroke-width: 3px;
-    stroke-linejoin: round; pointer-events: none;
-  }
-  .geo-production-marker:hover .geo-production-dot,
-  .geo-production-marker:focus .geo-production-dot,
-  .geo-tradition-marker:hover .geo-tradition-glyph,
-  .geo-tradition-marker:focus .geo-tradition-glyph {
-    stroke: var(--accent); stroke-width: 2.5;
-  }
-  #geography-lens-legend[hidden],
-  #origins-legend-origin[hidden] { display: none; }
+  #origins-title h2 { margin: 0; font-size: 14px; line-height: 1.2; color: var(--ink); }
+  #origins-title p { margin: 2px 0 0; font-size: 11px; line-height: 1.3; color: var(--ink-dim); }
   #origins-legend-origin {
     display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
   }
-  #geography-lens-legend {
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  }
-  .geo-legend-key { color: var(--ink); font-weight: 650; }
-  .geo-legend-note { color: var(--ink-dim); line-height: 1.35; }
-  .geo-legend-dot,
-  .geo-legend-diamond {
-    width: 10px; height: 10px; flex: 0 0 auto;
-    background: var(--accent); border: 1px solid var(--ink);
-  }
-  .geo-legend-dot { border-radius: 50%; }
-  .geo-legend-diamond { background: var(--accent-2); transform: rotate(45deg); }
 
   #origins-search-wrap {
     position: absolute; top: 10px; left: 10px; z-index: 8;
     display: flex; align-items: center; gap: 6px;
   }
-  #origins-search-wrap[hidden] { display: none; }
   .origins-search-field { position: relative; width: 170px; }
   #origins-search {
     width: 100%; background: var(--panel-2); color: var(--ink);
@@ -3269,10 +3171,7 @@
     #origins-map-wrap { flex: 1 1 50%; min-height: 0; }
     #origins-detail-panel { width: auto; flex: 1 1 50%; min-height: 0;
       border-left: none; border-top: 1px solid var(--line); }
-    #geography-lens-controls { top: 48px; }
-    #geography-lens-controls button { min-height: 30px; padding: 0 9px; font-size: 9.5px; }
-    #geography-pilot-picker { top: 84px; }
-    #geography-pilot-picker button { min-height: 28px; padding: 0 8px; }
+    #origins-title { top: 48px; }
     body.origins-mode #markers-svg .origin-leader,
     body.origins-mode #markers-svg .origin-label {
       opacity: 0;
@@ -3286,20 +3185,6 @@
       opacity: 1;
     }
     body.origins-mode #markers-svg .origin-marker.origin-cluster-member .origin-label {
-      opacity: 1;
-    }
-    body.origins-mode #markers-svg .geo-production-leader,
-    body.origins-mode #markers-svg .geo-layer-label,
-    body.origins-mode #markers-svg .geo-layer-sublabel,
-    body.origins-mode #markers-svg .geo-tradition-leader,
-    body.origins-mode #markers-svg .geo-origin-sublabel {
-      opacity: 0;
-    }
-    body.origins-mode #markers-svg .geo-production-marker.selected .geo-production-leader,
-    body.origins-mode #markers-svg .geo-production-marker.selected .geo-layer-label,
-    body.origins-mode #markers-svg .geo-production-marker.selected .geo-layer-sublabel,
-    body.origins-mode #markers-svg .geo-tradition-marker.selected .geo-tradition-leader,
-    body.origins-mode #markers-svg .geo-tradition-marker.selected .geo-layer-label {
       opacity: 1;
     }
 
@@ -4266,7 +4151,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="3"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3" stroke-linecap="round"/></svg>
         Wheel
       </button>
-      <button data-workspace="map" title="World map of ingredient cultivation origins">
+      <button data-workspace="map" title="Origin Map: where aromas began, before people farmed them">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor" stroke="none"/><path d="M12 2.3v2M12 19.7v2M2.3 12h2M19.7 12h2" stroke-linecap="round"/></svg>
         Map
       </button>
@@ -4920,15 +4805,9 @@
     <div id="origins-map-wrap">
       <div id="map-svg-container"></div>
       <svg id="markers-svg" viewBox="0 0 2000 857" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-      <div id="geography-lens-controls" role="group" aria-label="Geography lens">
-        <button type="button" class="active" data-geography-lens="origin" aria-pressed="true">Origin</button>
-        <button type="button" data-geography-lens="production" aria-pressed="false">Grown now</button>
-        <button type="button" data-geography-lens="traditions" aria-pressed="false">Traditions</button>
-      </div>
-      <div id="geography-pilot-picker" role="group" aria-label="Pilot ingredient" hidden>
-        <button type="button" class="active" data-geography-note="coffee" aria-pressed="true">Coffee</button>
-        <button type="button" data-geography-note="chocolate" aria-pressed="false">Cacao</button>
-        <button type="button" data-geography-note="vanilla" aria-pressed="false">Vanilla</button>
+      <div id="origins-title">
+        <h2>Origin Map</h2>
+        <p>Where aromas began, before people farmed them</p>
       </div>
       <div id="origins-search-wrap">
         <div class="origins-search-field">
@@ -4996,7 +4875,7 @@
     <aside id="origins-detail-panel" hidden>
       <button type="button" id="origins-detail-close" aria-label="Close">×</button>
       <div id="origins-detail-content"></div>
-      <p id="origins-detail-framing">Map positions reflect the pre-Columbian Exchange framing used throughout: where a plant was cultivated or first used by humans before 1492 European contact, not necessarily where it is grown commercially today.</p>
+      <p id="origins-detail-framing">The Origin Map looks for where each aroma began before people cultivated plants. Records do not always reach that far back, so each note says what its pin marks.</p>
     </aside>
   </div>
   <div id="origins-legend">
@@ -5018,9 +4897,8 @@
       <span class="ol-toggle-all" id="origins-toggle-all" role="button" tabindex="0" title="Turn every flavor group off so you can switch on just the ones you want (click again to turn all back on)">toggle groups</span>
       <span id="origins-group-filters"></span>
       <span class="ol-sep">·</span>
-      <span class="ol-note">Pre-Columbian Exchange framing. Click markers to select notes.</span>
+      <span class="ol-note">Open a note to see what its pin marks.</span>
     </div>
-    <div id="geography-lens-legend" hidden></div>
   </div>
 </div>
 <div id="taxonomy-view" hidden>
@@ -5098,14 +4976,14 @@
           </label>
           <label class="taxonomy-layer-option">
             <input type="checkbox" data-taxonomy-layer="originPips" checked />
-            <span><strong>Cultivation-origin pips</strong><small>A separate geography layer, not ancestry</small></span>
+            <span><strong>Origin pips</strong><small>A separate geography layer, not ancestry</small></span>
           </label>
           <label class="taxonomy-layer-option">
             <input type="checkbox" data-taxonomy-layer="pollinators" />
             <span><strong>Pollinators &amp; dispersal</strong><small>Who carries each family's pollen or seed, shown beside the family</small></span>
           </label>
         </fieldset>
-        <div class="taxonomy-layer-origin-key" aria-label="Cultivation-origin colors">
+        <div class="taxonomy-layer-origin-key" aria-label="Origin colors">
           <span class="taxonomy-geo-key"><i style="--geo-color:#e48b5d"></i>Americas</span>
           <span class="taxonomy-geo-key"><i style="--geo-color:#d4ad58"></i>Africa</span>
           <span class="taxonomy-geo-key"><i style="--geo-color:#9c91cf"></i>Europe / West Asia</span>
@@ -6260,9 +6138,8 @@ const COMPOUND_ORIGINS = {
 };
 
 // Origin regions for aroma notes. lat/lon mark the region centroid for map placement.
-// Pre-Columbian Exchange framing (shown once, as a fixed footer in the detail
-// panel, not repeated per note): where a plant was cultivated by humans before
-// 1492, not where it is commercially dominant today.
+// The map aims for where each aroma began before people cultivated plants.
+// ORIGIN_BASIS below records what each pin can actually support.
 // certainty: "known" = solid leader line; "approximate" = dashed leader line.
 // cultivationDate / modernNote / citeKeys: shown in the detail panel's Cultivation
 // and Sources sections. citeKeys point into ORIGIN_REFERENCES. Notes without
@@ -6394,7 +6271,7 @@ const NOTE_ORIGINS = {
                   citeKeys: ["tanno2006wheat"] },
   smoky:        { region: "Wonderwerk Cave", lat: -53.66, lon: 21.78, certainty: "approximate", country: "South Africa",
                   citeKeys: ["berna2012fire"],
-                  fullExplanation: "Not a cultivated plant, so this isn't placed under the pre-Columbian Exchange framing used elsewhere on this map. Wonderwerk Cave holds some of the oldest widely accepted evidence of controlled fire use by early humans. It is a defensible anchor point for the smoky note, though contested and certainly not the only place fire was independently controlled." },
+                  fullExplanation: "Not a cultivated plant, so it has no wild home to map. Wonderwerk Cave holds some of the oldest widely accepted evidence of controlled fire use by early humans. It is a defensible anchor point for the smoky note, though contested and certainly not the only place fire was independently controlled." },
   burnt:        { region: "New Guinea and nearby islands", lat: -5, lon: 144, certainty: "approximate",
                   cultivationDate: "Sugarcane domesticated from wild Saccharum robustum roughly 8000 years ago in this region.",
                   modernNote: "Early sugarcane was chewed as cane, not refined. Burnt-sugar notes depend on industrial-era refining and caramelization, a much more recent development than the plant itself.",
@@ -6474,7 +6351,7 @@ const NOTE_ORIGINS = {
                   modernNote: "Wild and early domesticated Capsicum is pungent. The sweet, non-pungent bell pepper is a much more recent selection for a mutation that removes capsaicin, mostly bred in 19th and 20th century Europe.",
                   citeKeys: ["perry2007capsicum"] },
   eucalyptus:   { region: "Tasmania / Southeastern Australia", lat: -42, lon: 147, certainty: "known", country: "Australia",
-                  modernNote: "Eucalyptus globulus was exported worldwide for plantation forestry starting in the 19th century, well outside the pre-Columbian-Exchange framing used for most other notes on this map — its spread is a much more recent, colonial-era story." },
+                  modernNote: "Eucalyptus globulus was exported worldwide for plantation forestry starting in the 19th century. Its spread is a recent, colonial-era story." },
   mint:         { region: "Mediterranean / Europe",     lat: 42,  lon: 15,   certainty: "approximate" },
   peppermint:   { region: "Essex, England", lat: 51.9, lon: 0.6, certainty: "known", country: "United Kingdom",
                   cultivationDate: "First documented growing wild beside streams and millponds in rural Essex around 1690, noted by naturalist John Ray in 1682; Linnaeus formally named it Mentha piperita in 1753.",
@@ -6558,8 +6435,26 @@ const NOTE_ORIGINS = {
                   modernNote: "Soy sauce and miso share the same deep roots in Chinese fermented-soybean jiang traditions before diverging into the distinct products known today." },
 };
 
-// Three-note geography pilot. Unlike NOTE_ORIGINS (one historical point per
-// ingredient), these lenses answer two separate questions:
+// What each pin marks, judged only from what its own NOTE_ORIGINS record says.
+// Move a note to "wild" when a source places its wild range at the pin.
+const ORIGIN_BASIS_TEXT = {
+  wild: "This pin marks where the plant, or its wild ancestor, grows or grew wild.",
+  parents: "This is a hybrid that arose under cultivation. The pin marks where a wild parent species comes from.",
+  arose: "This plant arose under cultivation, so it has no earlier wild home. The pin marks where it was first recorded.",
+  made: "People make this, so the pin marks where making it is thought to have begun.",
+  early: "This pin marks early growing or use by people. Its earlier wild range has not been placed here yet.",
+};
+const ORIGIN_BASIS = Object.fromEntries(Object.entries({
+  wild: ["apple", "coffee", "clove", "cranberry", "hazelnut", "pecan", "cucumber", "peppermint",
+    "wintergreen", "wasabi", "carrot", "cabbage", "pistachio", "cherry", "burnt", "caramel",
+    "barley", "mandarin", "eucalyptus"],
+  parents: ["lemon", "orange", "orangeblossom"],
+  arose: ["grapefruit", "meyerlemon", "bloodorange"],
+  made: ["winey", "buttery", "miso", "soysauce"],
+}).flatMap(([basis, ids]) => ids.map(id => [id, basis])));
+
+// Present-day production and cultural records for coffee, cacao and vanilla,
+// read by Compare notes. The Origin Map does not draw them.
 //   production — where the raw crop is produced now, encoded by proportional
 //                symbols within one selected ingredient;
 //   traditions — discrete, sourced cultural attestations, never a ranking or
@@ -7840,8 +7735,6 @@ const state = {
   originsHiddenGroups: new Set(),   // group ids unchecked in the map legend
   selectedOriginNote: null,         // map: note whose detail is open — highlighted (spinning ring + white), not an entry change
   expandedOriginCluster: null,      // map: crowded-region glyph currently expanded into its member notes
-  geographyLens: "origin",          // "origin" | "production" | "traditions"; only one mark system renders at once
-  geographyPilotNote: "coffee",     // selected note for the two pilot-only lenses; does not alter the experience
   mapCompassPos: null,              // {left,top} in map-wrap CSS pixels; null chooses a responsive default
   mapCompassMinimized: true,        // Map: bearing compass starts as a small fixed north-arrow badge, expands on tap
   hiddenClasses: new Set(),  // compound-class names hidden via legend
@@ -11824,7 +11717,7 @@ function tastingTaxonomyTies(notes) {
     })
     .sort((a, b) => (b.crossScent - a.crossScent) || (b.members.length - a.members.length));
 }
-// Entered notes whose recorded cultivation origins fall in the same world region.
+// Entered notes whose recorded origins fall in the same world region.
 function tastingGeographyTies(notes) {
   const byRegion = new Map();
   notes.forEach(n => {
@@ -11879,16 +11772,16 @@ function tastingRelationships() {
 
   const geo = tastingGeographyTies(notes)[0];
   if (geo) {
-    let why = "Shared origin is a fact about cultivation history rather than about chemistry, so treat it as context.";
+    let why = "Shared origin is a fact about place rather than about chemistry, so treat it as context.";
     if (geo.members.length === 2) {
       const d = taxonomyOriginDistance(geo.members[0], geo.members[1]);
       if (d) why = `Their recorded origins sit about ${Math.round(d.km).toLocaleString()} km apart. ${why}`;
     }
     rows.push({
       axis: "geography", icon: "🗺️", kicker: "Shared origin region",
-      headline: `${relationNoteList(geo.members)} were first cultivated in ${geo.label}`,
+      headline: `${relationNoteList(geo.members)} trace back to ${geo.label}`,
       why,
-      plain: `${relationNoteList(geo.members)} were first cultivated in ${geo.label}.`,
+      plain: `${relationNoteList(geo.members)} trace back to ${geo.label}.`,
       noteId: geo.members[0].id, route: "map", routeLabel: "See it on the Map",
     });
   }
@@ -11899,7 +11792,7 @@ function tastingRelationships() {
       rows.push({
         axis: "process", icon: "🔥", kicker: "Made rather than grown",
         headline: `${relationNoteList(process)} come from a process`,
-        why: "No single organism carries these, so they have no branch on the Tree and no cultivation origin on the Map. Their crossover lives in the chemistry.",
+        why: "No single organism carries these, so they have no branch on the Tree and no origin on the Map. Their crossover lives in the chemistry.",
         plain: `${relationNoteList(process)} come from a process rather than from one organism.`,
         route: "constellation-taxonomy", routeLabel: "See it in Constellation",
       });
@@ -13039,8 +12932,6 @@ function buildExactViewUrl() {
     sf: state.selectedFamily,
     tv: state.taxonomyView,
     tf: state.taxonomyFocus,
-    gl: state.geographyLens,
-    gp: state.geographyPilotNote,
     so: state.selectedOriginNote,
     hp: [...state.hiddenPhases],
     hg: [...state.hiddenGroups],
@@ -13111,9 +13002,7 @@ function hydrateExactView(encoded) {
     }
 
     if (workspace === "map") {
-      if (GEOGRAPHY_PILOT[payload.gp]) state.geographyPilotNote = payload.gp;
-      if (["origin", "production", "traditions"].includes(payload.gl)) setGeographyLens(payload.gl);
-      if (payload.gl === "origin" && NOTE_ORIGINS[payload.so]) {
+      if (NOTE_ORIGINS[payload.so]) {
         selectOriginNote(payload.so);
         openOriginDetail(NOTE_BY_ID[payload.so], NOTE_ORIGINS[payload.so]);
       }
@@ -13469,7 +13358,7 @@ const DEPTH_STORIES = [
   {
     kicker: "Fourth lens · biogeography",
     title: "Where flavor traveled",
-    copy: "Ingredients began in particular places. Map follows cultivation origins before the Columbian Exchange and connects scent with climate, soils, domestication, and trade.",
+    copy: "Ingredients began in particular places. The Origin Map looks for where they began before people farmed them, and connects scent with climate, soils, domestication, and trade.",
     action: "Open the Map", actionType: "map"
   },
   {
@@ -13934,7 +13823,7 @@ cxEls.openTool.addEventListener("click", cxOpenToolAction);
 const CX_CAPTIONS = {
   chemistry: "Angle = shared compounds · Radius = how strongly characterized",
   taxonomy: "Rings = Kingdom → Order → Family → Note · dashed spokes = missing rank in the data",
-  geography: "Real cultivation-origin lat/lon · chips below = no record in the app",
+  geography: "Recorded origin lat/lon · chips below = no record in the app",
   embodied: "Tag a chip (or a star) to place it — untagged notes wait below"
 };
 function cxBadgeText(lens, L) {
@@ -13958,7 +13847,7 @@ function cxLegendFor(lens) {
     return `<div>Four rings: Kingdom → Order → Family → Note.</div>` +
       groups.map(k => `<div><span class="legend-swatch" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent-2);margin-right:6px;"></span>${k}</div>`).join("") + activeNote;
   }
-  if (lens === "geography") return `<div>Equirectangular reference grid, not a sourced coastline.</div><div>Chips below are notes with no recorded cultivation origin.</div>${activeNote}`;
+  if (lens === "geography") return `<div>Equirectangular reference grid, not a sourced coastline.</div><div>Chips below are notes with no recorded origin.</div>${activeNote}`;
   return `<div>Y = felt temperature, from the cooling and warming tags in the Guide me flow.</div><div>X = orthonasal or retronasal. Real phase tags from your actual experience are locked in. Chips let you place anything else hypothetically for this session only.</div>`;
 }
 
@@ -15063,7 +14952,7 @@ function renderAbout() {
 <p>More about the person behind this tool, and other projects, lives at <a href="https://nolanaeckhart.fyi/" target="_blank" rel="noopener">nolanaeckhart.fyi</a>.</p>
     <p>Before this had any code, it was a spreadsheet: aromas listed against eight terpenes, each cell a 1 to 10 guess at how strongly that terpene would need to show up to produce that smell. The current compound graph grew out of checking that early guesswork against real GC-MS literature, keeping what held up and replacing what the literature contradicted.</p>
     <p>Confidence here is a convergence score: how many of your own independently-reported notes point at the same compound, and how strong those links are in the literature. Two sittings of the same coffee can produce different notes, each reflecting what was perceived in that moment.</p>
-    <p>The wheel, the Tree, the Map, the Radar, and Constellation all draw from the same underlying notes, compounds, families, and origins, organized a few different ways: Scent or Chemistry on the wheel, botanical lineage in the Tree, cultivation origins on the Map, a fixed set of axes in the Radar so two experiences sit on directly comparable ground, or chemistry, taxonomy, geography, and session tags in Constellation. Re-projecting the same data across several layouts comes from GIS and systems-analysis habits.</p>
+    <p>The wheel, the Tree, the Map, the Radar, and Constellation all draw from the same underlying notes, compounds, families, and origins, organized a few different ways: Scent or Chemistry on the wheel, botanical lineage in the Tree, places of origin on the Map, a fixed set of axes in the Radar so two experiences sit on directly comparable ground, or chemistry, taxonomy, geography, and session tags in Constellation. Re-projecting the same data across several layouts comes from GIS and systems-analysis habits.</p>
     <p>Terms like retronasal, odor threshold, and furanone stay in the copy because they are the words the literature actually uses. The reference points lean toward things most people have tasted, since a lot of this audience is sober or non-drinking. Citations point to real published sources, and Methodology → What counts as a source here lists the exact criteria.</p>
     <p>Expert tasting skill comes from years of repetition and calibration against a shared vocabulary. What this tool maps is closer to precision: how well a personal, in-the-moment perception lines up with what is published about a compound's known aroma. That gap, between perceiving something and pinning down its chemistry, is what makes sensory perception worth paying attention to.</p>
 
@@ -15121,7 +15010,7 @@ function renderMethodology() {
       <li><strong>Real, findable work.</strong> A journal article, a recognized compendium, an official institutional record, a patent, or a monograph: something with authors, a year, and a venue you could look up yourself.</li>
       <li><strong>Primary over secondary, where one exists.</strong> For odor thresholds especially, the original measurement is preferred over a later paper that just cites it. See above for why an old reference is often the more authoritative source.</li>
       <li><strong>Cross-checked against a standard compendium.</strong> Threshold values are checked against van Gemert's <em>Compilation of Odour Threshold Values</em> (2011), the field's standard modern reference.</li>
-      <li><strong>Institutional records for geography and production data.</strong> The Origins map and the geography-lens pilot draw from bodies like FAOSTAT (crop production statistics), UNESCO's Intangible Cultural Heritage register, and national agriculture ministries' protected-designation-of-origin records.</li>
+      <li><strong>Institutional records for geography and production data.</strong> The Origin Map and the production figures in Compare notes draw from bodies like FAOSTAT (crop production statistics), UNESCO's Intangible Cultural Heritage register, and national agriculture ministries' protected-designation-of-origin records.</li>
     </ul>
     <p>Some entries in the citation slot are labeled as inferences, like <em>"Shared berry ester base."</em> These state the chemistry reasoning behind a link.</p>
 
@@ -15211,7 +15100,7 @@ function renderHowToUse() {
     <h3 id="use-controls">Controls</h3>
     <ul>
       <li><strong>Wheel.</strong> The default workspace. Sliders log your notes, one per descriptor, and the note registers the moment you slide (sliding to 0 removes it). The Compounds pane shows the same evidence as a sortable grid, and the Organize toggle flips the wheel itself between the Scent and Chemistry layouts described above.</li>
-      <li><strong>Map.</strong> Where each ingredient was first cultivated, plotted on a world map. Selecting a note there commits it at intensity 5, so exploring geography can seed an experience too.</li>
+      <li><strong>Origin Map.</strong> Where aromas began before people farmed them, plotted on a world map. Each note says whether its pin marks a wild home, early growing, or something people make. Selecting a note there commits it at intensity 5, so exploring geography can seed an experience too.</li>
       <li><strong>Tree.</strong> Biologically placeable plant and fungal notes arranged by represented lineage. Culinary umbrellas and process/fault descriptors stay on the Wheel rather than becoming invented branches. Use relatives as comparison leads, then check their compound links; shared ancestry alone does not prove an aroma relationship.</li>
       <li><strong>Compare notes.</strong> Put any two notes side by side. Shared compounds give you a sensory crossover to investigate; culinary, botanical, and geographic cards provide context without treating correlation as causation.</li>
       <li><strong>Constellation.</strong> Starts with crossover inside your current experience, then lets you open the whole note system through chemistry, taxonomy, geography, or embodied perception. Brighter stars are notes you actually entered.</li>
@@ -15839,7 +15728,7 @@ function renderMapBearingCompass() {
   const compass = document.getElementById("map-bearing-compass");
   const centerBtn = document.getElementById("compass-center-notes");
   const minimizeBtn = document.getElementById("map-bearing-minimize");
-  const active = document.body.classList.contains("origins-mode") && state.geographyLens === "origin";
+  const active = document.body.classList.contains("origins-mode");
   compass.hidden = !active;
   if (centerBtn) centerBtn.hidden = !active || state.mapCompassMinimized;
   if (minimizeBtn) minimizeBtn.hidden = !active || state.mapCompassMinimized;
@@ -16015,13 +15904,17 @@ function labelFontSizeUserUnits(pxPerUnit) {
   return screenPx / pxPerUnit;
 }
 
-function applyMapView() {
+// Panning changes neither scale nor marker sizes, so it skips that refresh.
+function applyMapView(panOnly = false) {
   const vb = `${mapView.x} ${mapView.y} ${mapView.w} ${mapView.h}`;
   const mapSvg = document.querySelector("#map-svg-container svg");
   if (mapSvg) mapSvg.setAttribute("viewBox", vb);
   document.getElementById("markers-svg").setAttribute("viewBox", vb);
   mapZoomRatio = mapView.w / SVG_W;
-  if (originsLoaded) refreshOriginMarkers();
+  if (originsLoaded && !panOnly) {
+    refreshOriginMarkers();
+    if (mapSvg) mapSvg.style.setProperty("--land-glow", `${Math.min(0.7, 0.45 / mapPxPerUnit())}px`);
+  }
   renderMapBearingCompass();
 }
 
@@ -16077,30 +15970,36 @@ function wireMapZoom() {
   // underneath the pointer. A persistent capture-phase listener (rather than
   // a one-shot listener added per-drag) means a drag that's never followed
   // by a click can't leave anything dangling.
+  // A drag may start on a pin: the pointer is captured only once it has really
+  // moved, so a plain click still reaches the pin.
   let dragging = false, dragMoved = false, startX = 0, startY = 0, startView = null;
+  let dragPointer = null, dragFrame = 0;
   wrap.addEventListener("pointerdown", e => {
-    if (e.button !== 0) return;
-    // Buttons and markers handle their own clicks; capturing the pointer
-    // here would retarget their click event to `wrap` and swallow it.
-    if (e.target.closest("button, .origin-marker, .origin-region-cluster")) return;
-    dragging = true; dragMoved = false;
+    if (e.button !== 0 || dragging) return;
+    dragMoved = false;
+    if (e.target.closest("button, input, #origins-search-wrap, #map-bearing-compass")) return;
+    dragging = true; dragPointer = e.pointerId;
     startX = e.clientX; startY = e.clientY;
     startView = { x: mapView.x, y: mapView.y };
-    wrap.setPointerCapture(e.pointerId);
   });
   wrap.addEventListener("pointermove", e => {
-    if (!dragging) return;
+    if (!dragging || e.pointerId !== dragPointer) return;
     const dx = e.clientX - startX, dy = e.clientY - startY;
-    if (!dragMoved && (Math.abs(dx) > 3 || Math.abs(dy) > 3)) dragMoved = true;
-    if (!dragMoved) return;
-    const rect = wrap.getBoundingClientRect();
-    mapView.x = Math.min(Math.max(startView.x - dx / rect.width * mapView.w, 0), SVG_W - mapView.w);
-    mapView.y = Math.min(Math.max(startView.y - dy / rect.height * mapView.h, 0), SVG_H - mapView.h);
-    applyMapView();
-    wrap.classList.add("dragging");
+    if (!dragMoved) {
+      if (Math.hypot(dx, dy) < 4) return;
+      dragMoved = true;
+      wrap.setPointerCapture(e.pointerId);
+      wrap.classList.add("dragging");
+    }
+    // One scale for both axes, so the map stays under the pointer.
+    const scale = mapPxPerUnit();
+    mapView.x = Math.min(Math.max(startView.x - dx / scale, 0), SVG_W - mapView.w);
+    mapView.y = Math.min(Math.max(startView.y - dy / scale, 0), SVG_H - mapView.h);
+    if (!dragFrame) dragFrame = requestAnimationFrame(() => { dragFrame = 0; applyMapView(true); });
   });
-  const endDrag = () => {
-    dragging = false;
+  const endDrag = (e) => {
+    if (e.pointerId !== dragPointer) return;
+    dragging = false; dragPointer = null;
     wrap.classList.remove("dragging");
   };
   wrap.addEventListener("pointerup", endDrag);
@@ -16169,24 +16068,6 @@ function wireOriginsSearch() {
 }
 wireOriginsSearch();
 
-const GEOGRAPHY_FLAG_LABELS = {
-  A: "official figure",
-  E: "estimated value",
-  I: "value imputed by a receiving agency",
-  X: "figure from an external organization",
-};
-
-function geographyPilotNote() {
-  return NOTE_BY_ID[state.geographyPilotNote] || NOTE_BY_ID.coffee;
-}
-
-function formatProductionTonnes(value) {
-  if (value >= 1000000) return `${(value / 1000000).toFixed(2)}m t`;
-  if (value < 10000 && value >= 1000) return `${(value / 1000).toFixed(1)}k t`;
-  if (value >= 1000) return `${Math.round(value / 1000).toLocaleString()}k t`;
-  return `${Math.round(value).toLocaleString()} t`;
-}
-
 function greatCircleDistanceKm(a, b) {
   const toRad = degrees => degrees * Math.PI / 180;
   const dLat = toRad(b.lat - a.lat);
@@ -16226,385 +16107,10 @@ function greatCircleMapPoints(a, b, steps = 48) {
   });
 }
 
-function geographyPathData(points, xShift = 0) {
-  return points.map(([x, y], i) => `${i ? "L" : "M"}${(x + xShift).toFixed(2)},${y.toFixed(2)}`).join(" ");
-}
-
-function appendGeographySources(content, sourceKeys) {
-  const label = document.createElement("div");
-  label.className = "section-label";
-  label.textContent = "Sources";
-  const list = document.createElement("ul");
-  list.className = "origin-sources";
-  sourceKeys.forEach(key => {
-    const ref = ORIGIN_REFERENCES[key];
-    if (!ref) return;
-    const li = document.createElement("li");
-    li.innerHTML = formatOriginRef(ref);
-    list.appendChild(li);
-  });
-  content.append(label, list);
-}
-
-function openProductionDetail(note, production, country) {
-  const panel = document.getElementById("origins-detail-panel");
-  const content = document.getElementById("origins-detail-content");
-  content.innerHTML = "";
-
-  const h3 = document.createElement("h3");
-  h3.textContent = country ? `${note.label} · ${country.name}` : note.label;
-  const region = document.createElement("p");
-  region.className = "origin-region";
-  region.textContent = `${production.year} production · ${production.item}`;
-  content.append(h3, region);
-
-  if (country) {
-    const share = country.tonnes / production.worldTonnes * 100;
-    const origin = NOTE_ORIGINS[note.id];
-    const distanceKm = origin ? greatCircleDistanceKm(origin, country) : null;
-    const facts = document.createElement("ul");
-    facts.className = "origin-facts";
-    [
-      `${formatProductionTonnes(country.tonnes)} · ${share.toFixed(1)}% of the FAOSTAT world total.`,
-      ...(distanceKm ? [`${distanceKm.toLocaleString()} km from the ${origin.region} origin anchor.`] : []),
-      `Source flag ${country.flag}: ${GEOGRAPHY_FLAG_LABELS[country.flag] || "source classification not described"}.`,
-      "Circle area, not radius, is proportional to production. Compare symbols only within this ingredient.",
-      ...(distanceKm ? ["Distance is an approximate great-circle measurement between map anchors, not a reconstructed trade or dispersal route."] : []),
-    ].forEach(text => {
-      const li = document.createElement("li");
-      li.textContent = text;
-      facts.appendChild(li);
-    });
-    content.append(facts);
-  } else {
-    const p = document.createElement("p");
-    p.textContent = "Choose a production circle to inspect its quantity, share of the world total, and source flag.";
-    content.append(p);
-  }
-  const originKeys = NOTE_ORIGINS[note.id]?.citeKeys || [];
-  appendGeographySources(content, [production.sourceKey, ...originKeys]);
-  panel.hidden = false;
-}
-
-function openTraditionDetail(note, tradition) {
-  const panel = document.getElementById("origins-detail-panel");
-  const content = document.getElementById("origins-detail-content");
-  content.innerHTML = "";
-
-  const h3 = document.createElement("h3");
-  h3.textContent = tradition.title;
-  const region = document.createElement("p");
-  region.className = "origin-region";
-  region.textContent = `${note.label} · ${tradition.place}`;
-  const p = document.createElement("p");
-  p.textContent = tradition.claim;
-  const guardrail = document.createElement("p");
-  guardrail.className = "origin-lineage-note";
-  guardrail.textContent = "A documented attestation is evidence that this tradition exists here. It is not a score, a complete inventory, or a claim that the ingredient is valued more here than elsewhere.";
-  content.append(h3, region, p, guardrail);
-  appendGeographySources(content, [tradition.sourceKey]);
-  panel.hidden = false;
-}
-
-function makeGeographyText(svg, className, text) {
-  const el = document.createElementNS("http://www.w3.org/2000/svg", "text");
-  el.classList.add(className);
-  el.textContent = text;
-  svg.appendChild(el);
-  return el;
-}
-
-function refreshPilotMarkers() {
-  const svg = document.getElementById("markers-svg");
-  if (!svg) return;
-  const pxPerUnit = mapPxPerUnit();
-
-  svg.querySelectorAll(".geo-displacement-path").forEach(path => {
-    path.style.strokeDasharray = `${6 / pxPerUnit} ${5 / pxPerUnit}`;
-  });
-
-  svg.querySelectorAll(".geo-displacement-origin").forEach(g => {
-    const x = +g.dataset.x, y = +g.dataset.y;
-    const ring = g.querySelector(".geo-displacement-origin-ring");
-    const core = g.querySelector(".geo-displacement-origin-core");
-    const label = g.querySelector(".geo-origin-label");
-    const sub = g.querySelector(".geo-origin-sublabel");
-    ring.setAttribute("r", 7 / pxPerUnit);
-    core.setAttribute("r", 2.5 / pxPerUnit);
-    label.setAttribute("x", x + 12 / pxPerUnit);
-    label.setAttribute("y", y - 2 / pxPerUnit);
-    label.style.fontSize = `${10.5 / pxPerUnit}px`;
-    sub.setAttribute("x", x + 12 / pxPerUnit);
-    sub.setAttribute("y", y + 10 / pxPerUnit);
-    sub.style.fontSize = `${9 / pxPerUnit}px`;
-  });
-
-  svg.querySelectorAll(".geo-production-marker").forEach(g => {
-    const x = +g.dataset.x, y = +g.dataset.y;
-    const screenR = +g.dataset.screenR;
-    const dx = +g.dataset.dx, dy = +g.dataset.dy;
-    const circle = g.querySelector(".geo-production-dot");
-    const line = g.querySelector(".geo-production-leader");
-    const label = g.querySelector(".geo-layer-label");
-    const sub = g.querySelector(".geo-layer-sublabel");
-    const r = screenR / pxPerUnit;
-    const leaderLen = (screenR + 16) / pxPerUnit;
-    const lx = x + dx * leaderLen, ly = y + dy * leaderLen;
-    circle.setAttribute("r", r);
-    line.setAttribute("x1", x); line.setAttribute("y1", y);
-    line.setAttribute("x2", lx); line.setAttribute("y2", ly);
-    const anchor = dx > 0.3 ? "start" : dx < -0.3 ? "end" : "middle";
-    const textX = lx + (dx > 0.3 ? 4 : dx < -0.3 ? -4 : 0) / pxPerUnit;
-    label.setAttribute("x", textX); label.setAttribute("y", ly - 2 / pxPerUnit);
-    label.setAttribute("text-anchor", anchor);
-    label.style.fontSize = `${11 / pxPerUnit}px`;
-    sub.setAttribute("x", textX); sub.setAttribute("y", ly + 10 / pxPerUnit);
-    sub.setAttribute("text-anchor", anchor);
-    sub.style.fontSize = `${9.5 / pxPerUnit}px`;
-  });
-
-  svg.querySelectorAll(".geo-tradition-marker").forEach(g => {
-    const x = +g.dataset.x, y = +g.dataset.y;
-    const dx = +g.dataset.dx, dy = +g.dataset.dy;
-    const size = 8 / pxPerUnit;
-    const glyph = g.querySelector(".geo-tradition-glyph");
-    const line = g.querySelector(".geo-tradition-leader");
-    const label = g.querySelector(".geo-layer-label");
-    glyph.setAttribute("points", `${x},${y-size} ${x+size},${y} ${x},${y+size} ${x-size},${y}`);
-    const leaderLen = 24 / pxPerUnit;
-    const lx = x + dx * leaderLen, ly = y + dy * leaderLen;
-    line.setAttribute("x1", x); line.setAttribute("y1", y);
-    line.setAttribute("x2", lx); line.setAttribute("y2", ly);
-    const anchor = dx > 0.3 ? "start" : dx < -0.3 ? "end" : "middle";
-    const textX = lx + (dx > 0.3 ? 4 : dx < -0.3 ? -4 : 0) / pxPerUnit;
-    label.setAttribute("x", textX); label.setAttribute("y", ly + 4 / pxPerUnit);
-    label.setAttribute("text-anchor", anchor);
-    label.style.fontSize = `${11 / pxPerUnit}px`;
-  });
-}
-
-function wireGeographyMarker(g, ariaLabel, onOpen, routeId = null) {
-  g.setAttribute("role", "button");
-  g.setAttribute("tabindex", "0");
-  g.setAttribute("aria-label", ariaLabel);
-  const activate = () => {
-    g.parentElement.querySelectorAll(".geo-production-marker.selected, .geo-tradition-marker.selected")
-      .forEach(marker => marker.classList.remove("selected"));
-    g.parentElement.querySelectorAll(".geo-displacement-route.selected")
-      .forEach(route => route.classList.remove("selected"));
-    g.classList.add("selected");
-    if (routeId) {
-      [...g.parentElement.querySelectorAll(".geo-displacement-route")]
-        .find(route => route.dataset.routeId === routeId)?.classList.add("selected");
-    }
-    onOpen();
-  };
-  g.addEventListener("click", activate);
-  g.addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      activate();
-    }
-  });
-}
-
-function buildProductionMarkers(note, production) {
-  const svg = document.getElementById("markers-svg");
-  svg.innerHTML = "";
-  const origin = NOTE_ORIGINS[note.id];
-  let originAnchor = null;
-  const maxShare = Math.max(...production.countries.map(c => c.tonnes / production.worldTonnes));
-  const items = production.countries.map((country, i) => {
-    const [x, y] = latLonToXY(country.lat, country.lon);
-    return {
-      id: `production-${i}`, routeId: `displacement-${i}`, x, y, country,
-      distanceKm: origin ? greatCircleDistanceKm(origin, country) : null,
-    };
-  });
-  const dirIndex = layoutOriginLabelDirections(items);
-
-  if (origin) {
-    items.forEach(item => {
-      const route = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      route.classList.add("geo-displacement-route");
-      route.dataset.routeId = item.routeId;
-      route.setAttribute("aria-hidden", "true");
-      const points = greatCircleMapPoints(origin, item.country);
-      [-2000, 0, 2000].forEach(shift => {
-        const d = geographyPathData(points, shift);
-        const casing = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        casing.classList.add("geo-displacement-casing");
-        casing.setAttribute("d", d);
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.classList.add("geo-displacement-path");
-        path.setAttribute("d", d);
-        route.append(casing, path);
-      });
-      svg.appendChild(route);
-    });
-
-    const [originX, originY] = latLonToXY(origin.lat, origin.lon);
-    originAnchor = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    originAnchor.classList.add("geo-displacement-origin");
-    originAnchor.dataset.x = originX; originAnchor.dataset.y = originY;
-    originAnchor.setAttribute("aria-hidden", "true");
-    const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    ring.classList.add("geo-displacement-origin-ring");
-    ring.setAttribute("cx", originX); ring.setAttribute("cy", originY);
-    const core = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    core.classList.add("geo-displacement-origin-core");
-    core.setAttribute("cx", originX); core.setAttribute("cy", originY);
-    const label = makeGeographyText(originAnchor, "geo-origin-label", "Origin");
-    const sub = makeGeographyText(originAnchor, "geo-origin-sublabel", origin.region);
-    originAnchor.append(ring, core, label, sub);
-  }
-
-  items.forEach(item => {
-    const { country, x, y, distanceKm, routeId } = item;
-    const share = country.tonnes / production.worldTonnes;
-    const screenR = 26 * Math.sqrt(share / maxShare);
-    const dir = ORIGIN_DIRS[dirIndex.get(item.id)];
-    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    g.classList.add("geo-production-marker");
-    g.dataset.x = x; g.dataset.y = y; g.dataset.screenR = screenR;
-    g.dataset.dx = dir.dx; g.dataset.dy = dir.dy;
-
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line.classList.add("geo-production-leader");
-    line.setAttribute("stroke", "var(--ink-dim)");
-    line.setAttribute("stroke-width", "1");
-    line.setAttribute("vector-effect", "non-scaling-stroke");
-    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    circle.classList.add("geo-production-dot");
-    circle.setAttribute("cx", x); circle.setAttribute("cy", y);
-    circle.setAttribute("fill", groupColor(note.group));
-    const label = makeGeographyText(g, "geo-layer-label", country.name);
-    const sub = makeGeographyText(g, "geo-layer-sublabel",
-      `${(share * 100).toFixed(1)}% · ${country.flag}${distanceKm ? ` · ${distanceKm.toLocaleString()} km` : ""}`);
-    const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-    title.textContent = `${country.name}: ${formatProductionTonnes(country.tonnes)}, ${(share * 100).toFixed(1)}% of world production${distanceKm ? `, ${distanceKm.toLocaleString()} km from origin anchor` : ""}`;
-    g.append(title, line, circle, label, sub);
-    wireGeographyMarker(g, title.textContent, () => openProductionDetail(note, production, country), routeId);
-    svg.appendChild(g);
-  });
-  if (originAnchor) svg.appendChild(originAnchor);
-  refreshPilotMarkers();
-}
-
-function buildTraditionMarkers(note, traditions) {
-  const svg = document.getElementById("markers-svg");
-  svg.innerHTML = "";
-  const items = traditions.map((tradition, i) => {
-    const [x, y] = latLonToXY(tradition.lat, tradition.lon);
-    return { id: `tradition-${i}`, x, y, tradition };
-  });
-  const dirIndex = layoutOriginLabelDirections(items);
-
-  items.forEach(item => {
-    const { tradition, x, y } = item;
-    const dir = ORIGIN_DIRS[dirIndex.get(item.id)];
-    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    g.classList.add("geo-tradition-marker");
-    g.dataset.x = x; g.dataset.y = y; g.dataset.dx = dir.dx; g.dataset.dy = dir.dy;
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line.classList.add("geo-tradition-leader");
-    line.setAttribute("stroke", "var(--accent-2)");
-    line.setAttribute("stroke-width", "1.25");
-    line.setAttribute("vector-effect", "non-scaling-stroke");
-    const glyph = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
-    glyph.classList.add("geo-tradition-glyph");
-    const label = makeGeographyText(g, "geo-layer-label", tradition.place);
-    const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-    title.textContent = `${tradition.place}: ${tradition.title}`;
-    g.append(title, line, glyph, label);
-    wireGeographyMarker(g, title.textContent, () => openTraditionDetail(note, tradition));
-    svg.appendChild(g);
-  });
-  refreshPilotMarkers();
-}
-
-function updateGeographyLensChrome() {
-  const isOrigin = state.geographyLens === "origin";
-  document.querySelectorAll("#geography-lens-controls button").forEach(button => {
-    const active = button.dataset.geographyLens === state.geographyLens;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-  document.querySelectorAll("#geography-pilot-picker button").forEach(button => {
-    const active = button.dataset.geographyNote === state.geographyPilotNote;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-  document.getElementById("geography-pilot-picker").hidden = isOrigin;
-  document.getElementById("origins-search-wrap").hidden = !isOrigin;
-  document.getElementById("origins-legend-origin").hidden = !isOrigin;
-  document.getElementById("geography-lens-legend").hidden = isOrigin;
-  document.getElementById("markers-svg").setAttribute("aria-hidden", String(isOrigin));
-
-  const framing = document.getElementById("origins-detail-framing");
-  if (isOrigin) {
-    framing.textContent = "Map positions reflect the pre-Columbian Exchange framing used throughout: where a plant was cultivated or first used by humans before 1492 European contact, not necessarily where it is grown commercially today.";
-  } else if (state.geographyLens === "production") {
-    framing.textContent = "Production is a contemporary distribution, not an origin story. Circle area is proportional to 2024 raw-crop tonnes; routes show approximate great-circle displacement from the ingredient’s origin anchor, not reconstructed trade paths.";
-  } else {
-    framing.textContent = "Tradition markers are sourced examples, not a ranking, a heatmap of cultural value, or a complete inventory of every community where the ingredient matters.";
-  }
+function renderOriginLayer() {
+  buildOriginMarkers();
   renderMapBearingCompass();
 }
-
-function updateGeographyLensLegend() {
-  if (state.geographyLens === "origin") return;
-  const wrap = document.getElementById("geography-lens-legend");
-  const note = geographyPilotNote();
-  const pilot = GEOGRAPHY_PILOT[note.id];
-  if (state.geographyLens === "production") {
-    const p = pilot.production;
-    const origin = NOTE_ORIGINS[note.id];
-    const shown = p.countries.reduce((sum, country) => sum + country.tonnes, 0);
-    wrap.innerHTML = `<span class="geo-legend-dot" aria-hidden="true"></span>
-      <span class="geo-legend-key">${note.label}</span>
-      <span class="geo-legend-note">${p.year} FAOSTAT · top five shown (${(shown / p.worldTonnes * 100).toFixed(1)}% of world total) · circle area = tonnes${origin ? ` · dashed routes = distance from ${origin.region}` : ""} · flags A official, E estimated, I imputed, X external source</span>`;
-  } else {
-    wrap.innerHTML = `<span class="geo-legend-diamond" aria-hidden="true"></span>
-      <span class="geo-legend-key">${note.label}</span>
-      <span class="geo-legend-note">${pilot.traditions.length} documented attestation${pilot.traditions.length === 1 ? "" : "s"} · examples, not a ranking or complete inventory</span>`;
-  }
-}
-
-function renderGeographyLayer() {
-  updateGeographyLensChrome();
-  const note = geographyPilotNote();
-  const pilot = GEOGRAPHY_PILOT[note.id];
-  if (state.geographyLens === "production") buildProductionMarkers(note, pilot.production);
-  else if (state.geographyLens === "traditions") buildTraditionMarkers(note, pilot.traditions);
-  else buildOriginMarkers();
-  updateGeographyLensLegend();
-}
-
-function setGeographyLens(lens) {
-  if (!["origin", "production", "traditions"].includes(lens)) return;
-  if (lens !== "origin" && GEOGRAPHY_PILOT[state.selectedOriginNote]) {
-    state.geographyPilotNote = state.selectedOriginNote;
-  }
-  state.geographyLens = lens;
-  document.getElementById("origins-detail-panel").hidden = true;
-  clearOriginSelection();
-  renderGeographyLayer();
-}
-
-function setGeographyPilotNote(noteId) {
-  if (!GEOGRAPHY_PILOT[noteId]) return;
-  state.geographyPilotNote = noteId;
-  document.getElementById("origins-detail-panel").hidden = true;
-  renderGeographyLayer();
-}
-
-document.querySelectorAll("#geography-lens-controls button").forEach(button => {
-  button.addEventListener("click", () => setGeographyLens(button.dataset.geographyLens));
-});
-document.querySelectorAll("#geography-pilot-picker button").forEach(button => {
-  button.addEventListener("click", () => setGeographyPilotNote(button.dataset.geographyNote));
-});
 
 function loadOrigins() {
   // Already loaded: full rebuild, not just a refresh — the experience may have
@@ -16629,7 +16135,7 @@ function loadOrigins() {
     mapSvg.appendChild(land);
   }
   originsLoaded = true;
-  renderGeographyLayer();
+  renderOriginLayer();
   updateOriginsFilterEmpty();
 }
 
@@ -16637,10 +16143,8 @@ function loadOrigins() {
 // whatever search query is live so its hit-highlighting survives the rebuild.
 function rebuildOriginMarkers() {
   if (!originsLoaded) return;
-  renderGeographyLayer();
-  if (state.geographyLens === "origin") {
-    applyOriginsSearch(document.getElementById("origins-search").value);
-  }
+  renderOriginLayer();
+  applyOriginsSearch(document.getElementById("origins-search").value);
   updateOriginsFilterEmpty();
 }
 
@@ -16654,7 +16158,7 @@ function updateOriginsFilterEmpty() {
   const coverage = document.getElementById("origins-tasting-coverage");
   if (!coverage) return;
   if (!active.length) {
-    coverage.textContent = "Add notes on the Wheel to see which have a recorded cultivation-origin point.";
+    coverage.textContent = "Add notes on the Wheel to see which have a recorded origin point.";
     return;
   }
   const mapped = active.filter(note => NOTE_ORIGINS[note.id]);
@@ -16902,15 +16406,14 @@ function openOriginDetail(note, origin) {
     content.append(p);
   } else {
     const facts = [];
-    facts.push(origin.certainty === "known"
-      ? "Known origin: a specific, well-attested place of first cultivation."
-      : "Approximate: exact origin uncertain, or historically cultivated independently in more than one area.");
+    facts.push(ORIGIN_BASIS_TEXT[ORIGIN_BASIS[note.id] || "early"]);
+    if (origin.certainty !== "known") facts.push("The location is approximate. The exact place is uncertain, or there was more than one.");
     if (origin.cultivationDate) facts.push(origin.cultivationDate);
     if (origin.modernNote) facts.push(origin.modernNote);
 
     const label = document.createElement("div");
     label.className = "section-label";
-    label.textContent = "Cultivation";
+    label.textContent = "Origin";
     const list = document.createElement("ul");
     list.className = "origin-facts";
     facts.forEach(f => {
@@ -16951,7 +16454,7 @@ function openOriginDetail(note, origin) {
     if (siblings.length) {
       const framing = document.createElement("p");
       framing.className = "origin-lineage-note";
-      framing.textContent = "Relatives often share aromatic pathways. Where each was first cultivated is a separate question — these are their own origins.";
+      framing.textContent = "Relatives often share aromatic pathways. Each relative has its own place of origin.";
 
       const list = document.createElement("ul");
       list.className = "origin-facts origin-lineage-siblings";
@@ -17229,17 +16732,11 @@ function buildOriginMarkers() {
 function refreshOriginMarkers() {
   const svg = document.getElementById("markers-svg");
   if (!svg) return;
-  if (state.geographyLens !== "origin") {
-    refreshPilotMarkers();
-    return;
-  }
   const pxPerUnit = mapPxPerUnit();
-  const anyActive = NOTES.some(n => hasAnyEntry(n.id));
   svg.querySelectorAll(".origin-region-cluster").forEach(g => {
     const memberIds = (g.dataset.noteIds || "").split("|").filter(Boolean);
     const active = memberIds.some(hasAnyEntry);
     g.classList.toggle("active", active);
-    g.classList.toggle("dimmed", anyActive && !active);
     const x = +g.dataset.x, y = +g.dataset.y;
     const hit = g.querySelector(".origin-cluster-hit");
     const dot = g.querySelector(".origin-cluster-dot");
@@ -17262,7 +16759,6 @@ function refreshOriginMarkers() {
     const noteId = g.dataset.note;
     const active = hasAnyEntry(noteId);
     g.classList.toggle("active", active);
-    g.classList.toggle("dimmed", anyActive && !active);
     const dot = g.querySelector(".origin-dot");
     if (dot) dot.setAttribute("r", (active ? MARKER_ACTIVE_R : MARKER_BASE_R) / pxPerUnit);
     // Selection ring hugs the dot. Active dots are sized in CSS user-units
@@ -17655,27 +17151,13 @@ function taxonomyComparisonMapContext(a, b) {
   } else {
     parts.push("Historical-origin markers: one or both notes lack a defensible single mapped origin.");
   }
-  const aGeo = GEOGRAPHY_PILOT[a.id], bGeo = GEOGRAPHY_PILOT[b.id];
-  if (aGeo?.production && bGeo?.production) {
-    const bCountries = new Set(bGeo.production.countries.map(item => item.name));
-    const shared = aGeo.production.countries.map(item => item.name).filter(name => bCountries.has(name));
-    parts.push(shared.length
-      ? `Shared present-day production markers: ${shared.join(", ")}.`
-      : "No shared country appears in both current top-five production marker sets.");
-  }
-  if (aGeo?.traditions && bGeo?.traditions) {
-    const bPlaces = new Set(bGeo.traditions.map(item => item.place));
-    const shared = aGeo.traditions.map(item => item.place).filter(place => bPlaces.has(place));
-    if (shared.length) parts.push(`Shared documented cultural markers: ${shared.join(", ")}.`);
-  }
   return `Map context: ${parts.join(" ")}`;
 }
 function renderOriginComparisonOverlay() {
   const svg = document.getElementById("markers-svg");
   if (!svg) return;
   svg.querySelectorAll(".origin-compare-overlay").forEach(el => el.remove());
-  if (!taxonomyCompareActive || !document.body.classList.contains("origins-mode")
-      || state.geographyLens !== "origin") return;
+  if (!taxonomyCompareActive || !document.body.classList.contains("origins-mode")) return;
   const [aId, bId] = taxonomyCompareIds;
   if (!aId || !bId || aId === bId) return;
   const a = NOTE_BY_ID[aId], b = NOTE_BY_ID[bId];
@@ -18364,16 +17846,15 @@ document.getElementById("taxonomy-zoom-out").addEventListener("click", () =>
     zoomTaxonomyAround(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
   }, { passive: false });
 
-  // Mouse drag-to-pan on empty tree area only — pointerdowns on a node fall
-  // through so clicks (open detail / collapse) still work. Touch is excluded
+  // Mouse drag-to-pan from anywhere, notes and limbs included. A press that
+  // does not move stays a click, see the capture below. Touch is excluded
   // here: single-finger touch uses the container's native overflow scroll,
   // two-finger uses the pinch handler below.
-  // Pointer capture retargets the eventual click to this scroll container, so
-  // every semantic radial control must be excluded along with branch nodes.
   let panning = false, dragged = false, panX = 0, panY = 0, startL = 0, startT = 0;
   scroll.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse"
-      || e.target.closest("g.tx-node, g[role='button'], button, input, a")) return;
+      || e.button !== 0
+      || e.target.closest("button, input, a")) return;
     panning = true; panX = e.clientX; panY = e.clientY;
     startL = scroll.scrollLeft; startT = scroll.scrollTop;
     dragged = false;
@@ -18447,7 +17928,7 @@ function taxonomyChildren(node) {
 }
 
 // Geography is deliberately a second channel, never a branch. These pips use
-// the cultivation-origin records already mapped in the Origins workspace.
+// the origin records already mapped in the Origins workspace.
 // They do not claim that relatives evolved in the same place.
 const TAXONOMY_GEO_REGIONS = [
   { id: "americas", label: "Americas", color: "#e48b5d" },
@@ -18933,7 +18414,7 @@ function renderTaxonomyMobileKingdomOrders(
       return `Order ${d.order.data.name}. Lineage group: ${d.group.label}. `
         + `${d.families} ${d.families === 1 ? "family" : "families"}; `
         + `${d.count} ${d.count === 1 ? "note" : "notes"}. `
-        + `${origins.length ? `Mapped cultivation origins: ${origins.join(", ")}. ` : ""}`
+        + `${origins.length ? `Mapped origins: ${origins.join(", ")}. ` : ""}`
         + `Examples: ${d.samples.map(note => note.label).join(", ")}.`;
     })
     .on("click keydown", (event, d) =>
@@ -20059,7 +19540,7 @@ function buildTaxonomyOak(svg) {
       const regions = taxonomyNodeOriginRegions(d);
       el.append("g").attr("class", "tx-order-geo").selectAll("circle").data(regions).join("circle")
         .attr("cx", (r, i) => (i - (regions.length - 1) / 2) * 10).attr("cy", 24).attr("r", 4).attr("fill", r => r.color)
-        .append("title").text(r => `Mapped cultivation origin: ${r.label} (${r.count})`);
+        .append("title").text(r => `Mapped origin: ${r.label} (${r.count})`);
     } else if (spot.rank === "family") {
       el.append("circle").attr("class", "tx-oak-knot").attr("r", 9);
       const ecology = FAMILY_ECOLOGY[d.data.name];
@@ -21401,8 +20882,9 @@ updateTaxonomyLayerSummary();
     const k = b.dataset.dl; if (k === "pdf") downloadPdf(); else downloadCanvas(k);
   }));
 
-  // Hydrate a shared/bookmarked tasting from the URL on load.
-  (function hydrate() {
+  // Hydrate a shared/bookmarked tasting from the URL, once the whole page is
+  // parsed: the world map template sits after this script.
+  document.addEventListener("DOMContentLoaded", function hydrate() {
     const p = new URLSearchParams(location.search);
     const exactView = p.get("view");
     if (exactView) {
@@ -21422,7 +20904,7 @@ updateTaxonomyLayerSummary();
     if (p.get("n") === "0") opts.showNotes = false;
     if (p.get("cp") === "0") opts.showCompounds = false;
     if (p.get("m") === "0") opts.showMap = false;
-  })();
+  });
 })();
 </script>
 
