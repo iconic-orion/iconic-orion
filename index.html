@@ -3146,16 +3146,21 @@
   .ol-filter input[type=checkbox] { accent-color: var(--accent); cursor: pointer;
     margin: 0; width: 12px; height: 12px; flex-shrink: 0; }
   .ol-filter .ol-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .ol-clear-tasting {
-    min-height: 32px; padding: 5px 10px;
-    background: var(--panel-2); color: var(--ink);
-    border: 1px solid var(--line); border-radius: 999px;
-    font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap;
-  }
-  .ol-clear-tasting:hover:not(:disabled),
-  .ol-clear-tasting:focus-visible { border-color: var(--accent); color: var(--accent); }
-  .ol-clear-tasting:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .ol-clear-tasting:disabled { opacity: 0.42; cursor: default; }
+  /* On the Map the tray is a row of its own under the map, so it never covers
+     the zoom buttons or a pin. setWorkspace() moves it there and back. */
+  #origins-view > #tasting-tray { position: static; transform: none; align-self: center; flex-shrink: 0; margin: 6px 12px; }
+  .tray-chip.off-map { border-style: dashed; opacity: 0.65; }
+  #origins-more { flex-basis: 100%; }
+  #origins-more > summary { display: none; min-height: 32px; align-items: center; color: var(--accent); font-weight: 700; cursor: pointer; }
+  #origins-more > summary::after { content: " ▾"; white-space: pre; }
+  #origins-more[open] > summary::after { content: " ▴"; }
+  #origins-more > div { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+  #map-download { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  #map-download button { min-height: 32px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--panel-2); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+  #map-download button:hover:not(:disabled), #map-download button:focus-visible { border-color: var(--accent); color: var(--accent); }
+  #map-download button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #map-download button:disabled { opacity: 0.42; cursor: default; }
   .ol-toggle-all { color: var(--accent); cursor: pointer; white-space: nowrap;
     user-select: none; }
   .ol-toggle-all:hover { text-decoration: underline; }
@@ -3184,6 +3189,11 @@
     #origins-detail-panel { width: auto; flex: 1 1 50%; min-height: 0;
       border-left: none; border-top: 1px solid var(--line); }
     #origins-title { top: 48px; }
+    /* The bottom padding keeps the key clear of the floating Enter experience button. */
+    #origins-legend { max-height: 52%; overflow-y: auto; padding-bottom: 62px; }
+    #origins-legend-origin { gap: 10px 16px; }
+    #origins-more > summary { display: flex; }
+    #origins-view .tray-title { display: none; }
     #origins-layers button { min-height: 36px; padding: 5px 9px; }
     /* An open note needs the room more than the key does. */
     #origins-body:has(#origins-detail-panel:not([hidden])) ~ #origins-legend, #origins-body:has(#origins-detail-panel:not([hidden])) #origins-subtitle { display: none; }
@@ -4900,12 +4910,22 @@
         <input type="checkbox" id="origins-only-tasting">
         Only notes in my experience
       </label>
-      <button type="button" class="ol-clear-tasting" id="origins-clear-tasting">Clear experience</button>
       <span id="origins-filter-empty" hidden>— nothing in your experience yet; add notes on the Wheel</span>
       <span id="origins-tasting-coverage" aria-live="polite"></span>
-      <span class="ol-sep">·</span>
+      <details id="origins-more" open>
+      <summary>Flavor groups and downloads</summary>
+      <div>
       <span class="ol-toggle-all" id="origins-toggle-all" role="button" tabindex="0" title="Turn every flavor group off so you can switch on just the ones you want (click again to turn all back on)">toggle groups</span>
       <span id="origins-group-filters"></span>
+      <div id="map-download" role="group" aria-label="Download the map data">
+        <span>Download map data</span>
+        <button type="button" data-format="kml" title="For Google Earth and Google My Maps">KML</button>
+        <button type="button" data-format="shp" title="A zipped shapefile for QGIS or ArcGIS">Shapefile</button>
+        <button type="button" data-format="csv" title="For a spreadsheet">CSV</button>
+        <span id="map-download-count"></span>
+      </div>
+      </div>
+      </details>
     </div>
   </div>
 </div>
@@ -5303,7 +5323,7 @@ const NOTES = [
   { id: "violet",      label: "Violet",             group: "floral",   common: false, genus: "Viola", family: "Violaceae", order: "Malpighiales", species: "Viola odorata" },
   // roasted
   { id: "coffee",      label: "Roasted Coffee",     group: "roasted",  common: true,  genus: "Coffea", family: "Rubiaceae", order: "Gentianales", species: "Coffea spp." },
-  { id: "toast",       label: "Toast / bread",      group: "roasted",  common: true,  genus: "Triticum", family: "Poaceae", order: "Poales", species: "Triticum aestivum", leafKind: "preparation" },
+  { id: "toast",       label: "Toast",              group: "roasted",  common: true,  genus: "Triticum", family: "Poaceae", order: "Poales", species: "Triticum aestivum", leafKind: "preparation" },
   // Cooked-vegetable counterparts of Carrot and Raw onion. Same plant, different
   // aroma: dry heat browns the sugars and amino acids (Maillard/Strecker
   // chemistry) and, for onion, changes the sulfur profile. They sit in Roasted
@@ -5322,7 +5342,8 @@ const NOTES = [
   // aroma is almost all heat chemistry from boiling the juice down.
   { id: "brownsugar",  label: "Brown sugar",        group: "roasted",  common: true,  genus: "Saccharum", family: "Poaceae", order: "Poales", species: "Saccharum officinarum", leafKind: "preparation" },
   { id: "molasses",    label: "Molasses",           group: "roasted",  common: true,  genus: "Saccharum", family: "Poaceae", order: "Poales", species: "Saccharum officinarum", leafKind: "preparation" },
-  { id: "popcorn",     label: "Popcorn / fresh bread", group: "roasted", common: true, genus: "Zea", family: "Poaceae", order: "Poales", species: "Zea mays" },
+  { id: "popcorn",     label: "Popcorn",            group: "roasted",  common: true,  genus: "Zea", family: "Poaceae", order: "Poales", species: "Zea mays" },
+  { id: "freshbread",  label: "Fresh bread",        group: "roasted",  common: true,  genus: "Triticum", family: "Poaceae", order: "Poales", species: "Triticum aestivum", leafKind: "preparation" },
   // Cereal is the quick-use default; rice/wheat/barley/oats/millet/quinoa below
   // are subOf "cereal" — present in the data (their own compounds, citations,
   // and world-map origin) but not rendered as their own slider. isNoteVisible()
@@ -5722,7 +5743,7 @@ const EDGES = [
   { note: "rice",    cpd: "hexanal",        w: 0.65, cite: "Profiling studies of raw/milled rice volatiles (lipid-oxidation aldehydes)." },
   { note: "rice",    cpd: "acetylpyrroline", w: 0.45, cite: "Buttery et al. 1983; the aromatic-rice (basmati/jasmine) marker, weak-to-absent in non-aromatic varieties." },
   { note: "wheat",   cpd: "hexanal",        w: 0.70, cite: "Green wheat / wheat flour mill-stream volatile studies (hexanal, nonanal, 2-pentylfuran)." },
-  { note: "wheat",   cpd: "acetylpyrroline", w: 0.30, cite: "Schieberle 1991 (2-AP precursor pathway, wheat-bread crust)." },
+  { note: "wheat",   cpd: "acetylpyrroline", w: 0.30, cite: "Schieberle & Grosch 1987 (2-acetyl-1-pyrroline in wheat bread crust, applied to wheat by analogy)." },
   { note: "barley",  cpd: "hexanal",  w: 0.55, cite: "Raw-grain lipid-oxidation aldehyde, shared base across cereals." },
   { note: "barley",  cpd: "dms",      w: 0.65, cite: "Anness & Bamforth 1982 (dimethyl sulfide, malted barley, cooked-corn character)." },
   { note: "oats",    cpd: "hexanal",  w: 0.70, cite: "Early oat-groat GC-MS studies (C6 aldehydes dominate raw/hay-like aroma)." },
@@ -5851,9 +5872,14 @@ const EDGES = [
   { note: "honeydew",   cpd: "nonadienal",   w: 0.55, cite: "Perry, Wang & Lin 2009 ((E,Z)-2,6-nonadienal, the most impactful compound by AEDA in honeydew)." },
   { note: "cantaloupe", cpd: "e2mta",       w: 0.75, cite: "Wang & Lin 2014 (ethyl 2-(methylthio)acetate, top-ranked cantaloupe aroma-impact compound by GC-O)." },
   { note: "cantaloupe", cpd: "nonadienal",   w: 0.30, cite: "Schieberle 1990 (shared C9 aldehyde base across muskmelons)." },
-  // Popcorn / fresh bread
+  // Popcorn and fresh bread share 2-acetyl-1-pyrroline. What sits beside it differs.
   { note: "popcorn",    cpd: "acetylpyrroline", w: 0.95, cite: "Schieberle 1991 (2-acetyl-1-pyrroline, popcorn primary odorant)." },
-  { note: "toast",      cpd: "acetylpyrroline", w: 0.55, cite: "Schieberle 1991 (2-AP in wheat-bread crust)." },
+  { note: "popcorn",    cpd: "fft",      w: 0.45, cite: "Schieberle 1991 (2-furfurylthiol, one of the four most potent popcorn odorants)." },
+  { note: "popcorn",    cpd: "vinguai",  w: 0.40, cite: "Schieberle 1991 (4-vinylguaiacol, one of the four most potent popcorn odorants)." },
+  { note: "freshbread", cpd: "acetylpyrroline", w: 0.80, cite: "Schieberle & Grosch 1987 (2-acetyl-1-pyrroline, the leading odorant of wheat bread crust)." },
+  { note: "freshbread", cpd: "e2non",    w: 0.50, cite: "Schieberle & Grosch 1987 ((E)-2-nonenal, second in wheat bread crust)." },
+  { note: "freshbread", cpd: "maltol",   w: 0.40, cite: "Rohleder, Scherf, Schieberle & Koehler 2019 (maltol, relevant in wheat bread crust)." },
+  { note: "toast",      cpd: "acetylpyrroline", w: 0.55, cite: "Schieberle & Grosch 1987 (2-acetyl-1-pyrroline in wheat bread crust)." },
   { note: "coffee",     cpd: "acetylpyrroline", w: 0.30, cite: "Czerny et al. 1999 (2-AP a minor roasted-coffee odorant)." },
   // Cotton candy
   { note: "cottoncandy", cpd: "ethylmaltol", w: 0.90, cite: "Pittet et al. 1970 (ethyl maltol, intense cotton-candy)." },
@@ -6285,6 +6311,14 @@ const FIRST_CULTIVATED = {
                   cultivationDate: "Wheat domestication was gradual. The non-shattering trait needed for reliable harvest took over 1000 years to fix, emerging around 9500 years before present.",
                   modernNote: "Wild wheat shatters and drops its seed before harvest. The toasted-bread note depends on a domesticated trait, not just a domesticated species.",
                   citeKeys: ["tanno2006wheat"] },
+  freshbread:   { region: "Fertile Crescent", lat: 35.6, lon: 38.6, certainty: "approximate",
+                  cultivationDate: "Wheat domestication was gradual. The non-shattering trait needed for reliable harvest took over 1000 years to fix, emerging around 9500 years before present.",
+                  modernNote: "The pin marks where wheat was first farmed.",
+                  citeKeys: ["tanno2006wheat"] },
+  popcorn:      { region: "Central Balsas Valley", lat: 18.4, lon: -99.9, certainty: "approximate", country: "Mexico",
+                  cultivationDate: "Maize was here by about 8,700 years ago, from starch grains and plant silica found in a rock shelter.",
+                  modernNote: "Genetic evidence points to a single domestication of maize in southern Mexico about 9,000 years ago. Popcorn is one kind of maize.",
+                  citeKeys: ["piperno2009maize", "matsuoka2002maize"] },
   smoky:        { region: "Wonderwerk Cave", lat: -27.85, lon: 23.55, certainty: "approximate", country: "South Africa",
                   citeKeys: ["berna2012fire"],
                   fullExplanation: "Not a cultivated plant, so it has no wild home to map. Wonderwerk Cave holds some of the oldest widely accepted evidence of controlled fire use by early humans. It is a defensible anchor point for the smoky note, though contested and certainly not the only place fire was independently controlled." },
@@ -6720,6 +6754,14 @@ const WILD_HOMES = {
     plants: [["Triticum turgidum", "wild emmer and its relatives", "Eastern Mediterranean to Iran and Xinjiang", "316216-2"], ["Aegilops tauschii", "goat grass", "Crimea to eastern Türkiye and China (Shaanxi, Henan)", "384652-1"]],
     note: "Bread wheat came from crosses between wild emmer's line and a goat grass.",
     citeKeys: ["govaerts2021wcvp"] },
+  freshbread: { region: "Southeastern Türkiye", lat: 38.2, lon: 38.8, certainty: "approximate", kind: "ancestor",
+    plants: [["Triticum turgidum", "wild emmer and its relatives", "Eastern Mediterranean to Iran and Xinjiang", "316216-2"], ["Aegilops tauschii", "goat grass", "Crimea to eastern Türkiye and China (Shaanxi, Henan)", "384652-1"]],
+    note: "Bread wheat came from crosses between wild emmer's line and a goat grass.",
+    citeKeys: ["govaerts2021wcvp"] },
+  popcorn: { region: "Southwestern Mexico", lat: 18.1, lon: -100.8, certainty: "approximate", kind: "same",
+    plants: [["Zea mays", "maize, with its wild form teosinte", "Central and southwestern Mexico to western Guatemala", "426810-1"]],
+    note: "Maize's wild ancestor, a teosinte, is native to the Balsas River Valley.",
+    citeKeys: ["govaerts2021wcvp", "piperno2009maize"] },
   wheat: { region: "Southeastern Türkiye", lat: 37.2, lon: 40.6, certainty: "approximate", kind: "ancestor",
     plants: [["Triticum turgidum", "wild emmer and its relatives", "Eastern Mediterranean to Iran and Xinjiang", "316216-2"], ["Aegilops tauschii", "goat grass", "Crimea to eastern Türkiye and China (Shaanxi, Henan)", "384652-1"]],
     note: "Bread wheat came from crosses between wild emmer's line and a goat grass.",
@@ -6934,6 +6976,8 @@ const MODERN_PRODUCTION = {
   cucumber: { item: "Cucumbers and gherkins", year: 2024, countries: [["China", 68592520], ["India", 2050135], ["Turkey", 1742900]] },
   watermelon: { item: "Watermelons", year: 2024, countries: [["China", 63510420], ["India", 3721254], ["Turkey", 3198000]] },
   toast: { item: "Wheat", year: 2024, countries: [["China", 140100000], ["India", 113292370], ["Russia", 82588000]] },
+  freshbread: { item: "Wheat", year: 2024, countries: [["China", 140100000], ["India", 113292370], ["Russia", 82588000]] },
+  popcorn: { item: "Maize (corn)", year: 2024, countries: [["United States", 377632700], ["China", 294920000], ["Brazil", 114953304]], caveat: "These are figures for all corn, not just popcorn." },
   wheat: { item: "Wheat", year: 2024, countries: [["China", 140100000], ["India", 113292370], ["Russia", 82588000]] },
   burnt: { item: "Sugar cane", year: 2024, countries: [["Brazil", 759662460], ["India", 453158500], ["China", 102094400]] },
   caramel: { item: "Sugar cane", year: 2024, countries: [["Brazil", 759662460], ["India", 453158500], ["China", 102094400]] },
@@ -7079,6 +7123,21 @@ const REFERENCES = {
     title: "Potent odorants of the roasted powder and brew of Arabica coffee.",
     journal: "Zeitschrift für Lebensmittel-Untersuchung und Forschung",
     volume: "195", issue: "3", pages: "239–245"
+  },
+  "schieberle1991popcorn": {
+    authors: "Schieberle, P.", year: 1991,
+    title: "Primary odorants in popcorn.",
+    journal: "Journal of Agricultural and Food Chemistry", volume: "39", issue: "6", pages: "1141–1144"
+  },
+  "schieberle1987bread": {
+    authors: "Schieberle, P., & Grosch, W.", year: 1987,
+    title: "Evaluation of the flavour of wheat and rye bread crusts by aroma extract dilution analysis.",
+    journal: "Zeitschrift für Lebensmittel-Untersuchung und -Forschung", volume: "185", issue: "2", pages: "111–113"
+  },
+  "rohleder2019bread": {
+    authors: "Rohleder, A. R., Scherf, K. A., Schieberle, P., & Koehler, P.", year: 2019,
+    title: "Quantitative analyses of key odorants and their precursors reveal differences in the aroma of gluten-free rice bread and wheat bread.",
+    journal: "Journal of Agricultural and Food Chemistry", volume: "67", issue: "40", pages: "11179–11186"
   },
   "czerny1999coffee": {
     authors: "Czerny, M., Mayer, F., & Grosch, W.",
@@ -7569,6 +7628,9 @@ const CITE_TO_REF = [
   ["Blank et al. 1992",           "blank1992"],
   ["Blank 1992",                  "blank1992"],
   ["Czerny et al. 1999",          "czerny1999coffee"],
+  ["Schieberle 1991",             "schieberle1991popcorn"],
+  ["Schieberle & Grosch 1987",    "schieberle1987bread"],
+  ["Rohleder, Scherf, Schieberle & Koehler 2019", "rohleder2019bread"],
   ["Czerny, Mayer, Grosch 1999",  "czerny1999coffee"],
   ["Czerny et al. 2008",          "czerny2008"],
   ["Czerny & Grosch 2000",        "czerny2000raw"],
@@ -7909,6 +7971,8 @@ const ORIGIN_REFERENCES = {
   manning2011millet: { authors: "Manning, K., Pelling, R., Higham, T., Schwenniger, J.L., & Fuller, D.Q.", year: 2011, title: "4500-year old domesticated pearl millet (Pennisetum glaucum (L.) R. Br.) from the Tilemsi Valley, Mali: new insights into an alternative cereal domestication pathway.", journal: "Journal of Archaeological Science", volume: "38", issue: "2", pages: "312–322" },
   jarvis2017quinoa: { authors: "Jarvis, D.E., Ho, Y.S., Lightfoot, D.J., et al.", year: 2017, title: "The genome of Chenopodium quinoa.", journal: "Nature", volume: "542", issue: "7641", pages: "307–312" },
   rodriguez2025hircinum: { authors: "Rodriguez, J., Quipildor, V.B., Giamminola, E.M., et al.", year: 2025, title: "Climate links leaf shape variation and functional strategies in quinoa's wild ancestor.", journal: "AoB PLANTS", volume: "17", issue: "5", pages: "plaf049" },
+  matsuoka2002maize: { authors: "Matsuoka, Y., Vigouroux, Y., Goodman, M.M., Sanchez G., J., Buckler, E., & Doebley, J.", year: 2002, title: "A single domestication for maize shown by multilocus microsatellite genotyping.", journal: "Proceedings of the National Academy of Sciences", volume: "99", issue: "9", pages: "6080–6084" },
+  piperno2009maize: { authors: "Piperno, D.R., Ranere, A.J., Holst, I., Iriarte, J., & Dickau, R.", year: 2009, title: "Starch grain and phytolith evidence for early ninth millennium B.P. maize from the Central Balsas River Valley, Mexico.", journal: "Proceedings of the National Academy of Sciences", volume: "106", issue: "13", pages: "5019–5024" },
   rafik2021quinoa: { authors: "Rafik, S., Rahmani, M., Choukr-Allah, R., et al.", year: 2021, title: "Techno-economic assessment of quinoa production and transformation in Morocco.", journal: "Environmental Science and Pollution Research", volume: "28", issue: "34", pages: "46781–46796" },
   wang2018mandarin: { authors: "Wang, L., He, F., Huang, Y., et al.", year: 2018, title: "Genome of wild mandarin and domestication history of mandarin.", journal: "Molecular Plant", volume: "11", issue: "8", pages: "1024–1037" },
   fairchild1938meyer: { type: "book", authors: "Fairchild, D.", year: 1938, title: "The World Was My Garden: Travels of a Plant Explorer.", publisher: "Charles Scribner's Sons", note: "Memoir by Meyer's USDA supervisor documenting Frank N. Meyer's 1905-1918 plant-collecting expeditions through China, including the 1908 discovery of the dwarf lemon that bears his name." },
@@ -8023,7 +8087,7 @@ const NOTE_ICONS = {
   rose:"🌹", gardenia:"🌼", jasmine:"🌼", lilac:"🪻", orangeblossom:"🌼", honeysuckle:"🌼",
   lavender:"🪻", sage:"🌿", thyme:"🌿", chamomile:"🌼", violet:"🌸",
   // Roasted — coffee, breads, grains
-  coffee:"☕", toast:"🍞", smoky:"💨", burnt:"🔥", popcorn:"🍿",
+  coffee:"☕", toast:"🍞", smoky:"💨", burnt:"🔥", popcorn:"🍿", freshbread:"🥖",
   cereal:"🌾", rice:"🍚", wheat:"🌾", barley:"🌾", oats:"🌾", millet:"🌾", quinoa:"🌾",
   // Spice
   clove:"🧂", cinnamon:"🧂", pepper:"🌶️", anise:"🧂", ginger:"🫚", cardamom:"🫘", bayleaf:"🌿",
@@ -10385,7 +10449,7 @@ function edgePath(d, chem) {
   // Full bow up to ~0.9·R_NOTE of length, then taper to nearly straight by
   // ~1.5·R_NOTE (about the longest an edge can get: rim note → far-side float).
   const len = Math.hypot(x1 - x0, y1 - y0);
-  const t = Math.max(0, Math.min(1, (len - R_NOTE * 0.9) / (R_NOTE * 0.6)));
+  const t = Math.max(0, Math.min(1, (len - R_NOTE * 0.9) / (R_NOTE * 0.6 || 1)));
   const bow = 0.6 + (0.12 - 0.6) * t;
   const cxp = mx + (CX - mx) * bow, cyp = my + (CY - my) * bow;
   return `M ${x0} ${y0} Q ${cxp} ${cyp} ${x1} ${y1}`;
@@ -10541,7 +10605,6 @@ function recompute() {
   renderClassBin();
   applyArcEvidence();              // re-bloom the ring for the new evidence picture
   renderTastingTray();            // keep the always-on input HUD in sync
-  updateOriginsClearTasting();     // map-local bulk clear mirrors the same live input count
   updateOriginsFilterEmpty();     // map coverage names active notes that have no origin record
 
   // One-time-per-input-change work the tick used to redo every frame:
@@ -11562,6 +11625,9 @@ const trayCountEl      = document.getElementById("tray-count");
   }, { passive: false });
 })();
 
+const noteTotal = id => INPUT_PHASES.reduce((sum, p) => sum + (getEntry(id, p) || 0), 0);
+const onMap = () => document.body.classList.contains("origins-mode");
+
 function renderTastingTray() {
   if (!tastingTrayEl) return;
   // Faithful record of every entry the user made, in stable group→label order.
@@ -11578,12 +11644,14 @@ function renderTastingTray() {
   trayCountEl.textContent = active.length;
   trayChipsEl.innerHTML = "";
   active.forEach(n => {
-    const total = INPUT_PHASES.reduce((s, p) => s + (getEntry(n.id, p) || 0), 0);
+    const total = noteTotal(n.id);
     const chip = document.createElement("div");
     chip.className = "tray-chip";
     chip.dataset.note = n.id;
     chip.style.setProperty("--chip-accent", vividColor(groupColor(n.group)));
-    chip.title = `${n.label} · intensity ${total}. Click to locate it; × to remove.`;
+    const offMap = onMap() && !originRecord(n.id);
+    chip.classList.toggle("off-map", offMap);
+    chip.title = `${n.label} · intensity ${total}. ${offMap ? "Not on this map." : "Click to locate it."} Press × to remove it.`;
     const ic = document.createElement("span");
     ic.className = "chip-ic"; ic.setAttribute("aria-hidden", "true"); ic.textContent = noteIcon(n);
     const nm = document.createElement("span");
@@ -11595,9 +11663,19 @@ function renderTastingTray() {
     x.setAttribute("aria-label", `Remove ${n.label}`);
     x.addEventListener("click", (e) => { e.stopPropagation(); removeNoteFromTray(n.id); });
     chip.append(ic, nm, v, x);
-    chip.addEventListener("click", () => jumpToNoteRow(n.id));
+    chip.addEventListener("click", () => onMap() ? showNoteOnMap(n.id) : jumpToNoteRow(n.id));
     trayChipsEl.appendChild(chip);
   });
+}
+
+// From a chip on the Map: open the note's pin. If this map has no pin for it,
+// go to one of the other two maps that does.
+function showNoteOnMap(id) {
+  const layer = [state.originLayer, ...Object.keys(ORIGIN_LAYERS)].find(key => ORIGIN_LAYERS[key].record(id));
+  if (!layer) return;
+  if (layer !== state.originLayer) setOriginLayer(layer);
+  selectOriginNote(id);
+  openOriginDetail(NOTE_BY_ID[id]);
 }
 
 // Delete every entry for a note (all phases) and zero its slider. Targeted row
@@ -11610,6 +11688,7 @@ function removeNoteFromTray(noteId) {
   if (document.querySelector(`.note-row[data-note="${noteId}"]`)) renderNoteRowPanel(noteId);
   else buildNotesPanel();
   recompute();
+  if (state.originsOnlyTasting) rebuildOriginMarkers();
 }
 
 let mobileSheetNoteId = null;
@@ -13675,7 +13754,7 @@ document.getElementById("lap-continue").addEventListener("click", continueFromLa
 document.getElementById("reset").addEventListener("click", () => setNotes([]));
 // Tasting Tray "Clear" — same effect as Start Over for inputs (leaves view
 // state, legend, and mode alone; just empties what you've entered).
-document.getElementById("tray-clear").addEventListener("click", () => setNotes([]));
+document.getElementById("tray-clear").addEventListener("click", () => onMap() ? clearOriginsTasting() : setNotes([]));
 
 // Ethiopian coffee — light-roast, fruit-forward, floral.
 const DEMO_ETHIOPIAN = [
@@ -16654,6 +16733,7 @@ function rebuildOriginMarkers() {
 // shown only when that filter is on AND it filtered the map down to nothing,
 // so an empty map is explained rather than looking broken.
 function updateOriginsFilterEmpty() {
+  updateMapDownloads();
   const active = NOTES.filter(note => hasAnyEntry(note.id));
   document.getElementById("origins-filter-empty").hidden =
     !(state.originsOnlyTasting && active.length === 0);
@@ -16668,17 +16748,6 @@ function updateOriginsFilterEmpty() {
   coverage.textContent = `${mapped.length} of ${active.length} notes are on this map.`
     + (missing.length ? ` Not mapped here: ${missing.map(note => note.label).join(", ")}.` : "")
     + (missing.length ? " Missing means this app has no good record for it yet." : "");
-}
-
-function updateOriginsClearTasting() {
-  const btn = document.getElementById("origins-clear-tasting");
-  if (!btn) return;
-  const noteCount = new Set(Array.from(state.entries.keys(), key => key.split(":")[0])).size;
-  btn.disabled = noteCount === 0;
-  btn.textContent = noteCount ? `Clear experience · ${noteCount}` : "Clear experience";
-  btn.setAttribute("aria-label", noteCount
-    ? `Clear all ${noteCount} note${noteCount === 1 ? "" : "s"}`
-    : "No notes to clear");
 }
 
 function clearOriginsTasting() {
@@ -16736,10 +16805,215 @@ function buildOriginsLegendFilters() {
     state.originsOnlyTasting = e.target.checked;
     rebuildOriginMarkers();
   });
-  document.getElementById("origins-clear-tasting").addEventListener("click", clearOriginsTasting);
-  updateOriginsClearTasting();
 }
 buildOriginsLegendFilters();
+
+// ---------- MAP DATA DOWNLOADS ----------
+// One row per place, for all three maps, following the map's own filters. The
+// "grown today" rows sit at the middle of each country, since the pins are only
+// spread out there to keep them apart on screen.
+const MAP_EXPORT_FIELDS = [
+  // [column, shapefile column (10 letters at most), shapefile width, decimals, meaning]
+  ["note", "note", 80, null, "Aroma note"],
+  ["flavor_group", "group", 40, null, "Flavor group on the wheel"],
+  ["your_score", "your_score", 6, 0, "The score you entered, blank if you did not enter this note"],
+  ["map", "map", 30, null, "Wild origins, First cultivated, or Grown today"],
+  ["place", "place", 160, null, "Region name"],
+  ["country", "country", 60, null, "Country, where one is recorded"],
+  ["latitude", "latitude", 12, 5, "Decimal degrees, WGS 84"],
+  ["longitude", "longitude", 12, 5, "Decimal degrees, WGS 84"],
+  ["location", "location", 20, null, "known, approximate, or country middle"],
+  ["kingdom", "kingdom", 20, null, "Biological kingdom"],
+  ["plant_order", "tax_order", 40, null, "Taxonomic order"],
+  ["family", "family", 40, null, "Taxonomic family"],
+  ["species", "species", 120, null, "Species"],
+  ["rank", "rank", 4, 0, "Grown today only: 1 is the country that grows the most"],
+  ["crop", "crop", 60, null, "Grown today only: what the FAO counted"],
+  ["year", "year", 6, 0, "Grown today only: year of the figure"],
+  ["tonnes", "tonnes", 14, 0, "Grown today only: tonnes"],
+  ["km_from_wild_home", "km_wild", 8, 0, "Straight-line distance from the wild home"],
+  ["details", "details", 254, null, "What the map says about this place"],
+  ["sources", "sources", 254, null, "Where the information comes from"],
+];
+
+function mapExportNotes() {
+  return NOTES.filter(note => !state.originsHiddenGroups.has(note.group)
+    && (!state.originsOnlyTasting || hasAnyEntry(note.id)));
+}
+
+function mapExportRows() {
+  const plain = html => {
+    const el = document.createElement("div");
+    el.innerHTML = html;
+    el.querySelectorAll("a").forEach(a => a.append(` (${a.href})`));
+    return el.textContent.replace(/\s+/g, " ").trim();
+  };
+  const rows = [];
+  Object.entries(ORIGIN_LAYERS).forEach(([layerId, layer]) => mapExportNotes().forEach(note => {
+    const origin = layer.record(note.id), wild = WILD_HOMES[note.id];
+    if (!origin) return;
+    const organism = taxonPath(note).length === 3;
+    const base = {
+      note: note.label, flavor_group: GROUP_BY_ID[note.group].label,
+      your_score: hasAnyEntry(note.id) ? noteTotal(note.id) : "", map: layer.name,
+      kingdom: organism ? note.kingdom || "Plantae" : "", plant_order: organism ? note.order : "",
+      family: organism ? note.family : "", species: note.species || "",
+      sources: [...(origin.citeKeys || []).filter(key => ORIGIN_REFERENCES[key]).map(key => plain(formatOriginRef(ORIGIN_REFERENCES[key]))),
+        ...(origin.plants || []).map(([species, , , kew]) => `Kew, Plants of the World Online: ${species} (https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:${kew})`)].join(" | ")
+        || "No peer-reviewed source identified. General historical or botanical consensus.",
+    };
+    const km = at => wild && layerId !== "wild" ? greatCircleDistanceKm(wild, at) : "";
+    if (layerId === "modern") {
+      const { item, year, countries, caveat } = MODERN_PRODUCTION[note.id];
+      countries.forEach(([country, tonnes], i) => {
+        const [lat, lon] = COUNTRY_CENTERS[country];
+        rows.push({ ...base, place: country, country, latitude: lat, longitude: lon, location: "country middle",
+          rank: i + 1, crop: item, year, tonnes: Math.round(tonnes), km_from_wild_home: km({ lat, lon }), details: caveat || "" });
+      });
+      return;
+    }
+    rows.push({ ...base, place: origin.region, country: origin.country || "", latitude: origin.lat, longitude: origin.lon,
+      location: origin.certainty, rank: "", crop: "", year: "", tonnes: "", km_from_wild_home: km(origin),
+      details: [origin.fullExplanation, layerId === "wild" && WILD_KIND_TEXT[origin.kind], origin.note,
+        ...(origin.plants || []).map(([species, name, range]) => `${species} (${name}). Native range: ${range}.`),
+        origin.cultivationDate, origin.modernNote].filter(Boolean).join(" ") });
+  }));
+  return rows;
+}
+
+function mapCsv(rows) {
+  const cell = value => /[",\r\n]/.test(value) ? `"${String(value).replace(/"/g, '""')}"` : String(value);
+  return "\ufeff" + [MAP_EXPORT_FIELDS.map(f => f[0]), ...rows.map(row => MAP_EXPORT_FIELDS.map(f => cell(row[f[0]])))]
+    .map(line => line.join(",")).join("\r\n") + "\r\n";
+}
+
+function mapKml(rows) {
+  const esc = value => String(value).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  // KML colors run alpha, blue, green, red.
+  const style = (id, rgb) => `<Style id="${id}"><IconStyle><color>ff${rgb.slice(4)}${rgb.slice(2, 4)}${rgb.slice(0, 2)}</color></IconStyle></Style>`;
+  const colors = { wild: "5fc77a", grown: "d8a657", modern: "6ba6e8" };
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Aroma Wheel map</name>\n`
+    + Object.entries(colors).map(([id, rgb]) => style(id, rgb)).join("\n")
+    + Object.entries(ORIGIN_LAYERS).map(([id, layer]) => `\n<Folder><name>${esc(layer.name)}</name>\n`
+      + rows.filter(row => row.map === layer.name).map(row => `<Placemark><name>${esc(row.note)}</name><styleUrl>#${id}</styleUrl>`
+        + `<description>${esc([row.place, row.tonnes !== "" && `${row.crop}, ${row.year}: ${row.tonnes.toLocaleString("en-US")} tonnes`, row.details].filter(Boolean).join(". ").replace(/\.\. /g, ". "))}</description>`
+        + `<ExtendedData>${MAP_EXPORT_FIELDS.filter(f => row[f[0]] !== "").map(f => `<Data name="${f[0]}"><value>${esc(row[f[0]])}</value></Data>`).join("")}</ExtendedData>`
+        + `<Point><coordinates>${row.longitude},${row.latitude},0</coordinates></Point></Placemark>`).join("\n")
+      + "\n</Folder>").join("")
+    + "\n</Document></kml>\n";
+}
+
+// The parts of a point shapefile, by the ESRI 1998 and dBASE III layouts.
+function mapShapefileParts(rows) {
+  const utf8 = new TextEncoder();
+  const xs = rows.map(r => r.longitude), ys = rows.map(r => r.latitude);
+  const header = bytes => {
+    const v = new DataView(new ArrayBuffer(bytes));
+    v.setInt32(0, 9994); v.setInt32(24, bytes / 2); v.setInt32(28, 1000, true); v.setInt32(32, 1, true);
+    if (rows.length) [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].forEach((n, i) => v.setFloat64(36 + i * 8, n, true));
+    return v;
+  };
+  const shp = header(100 + rows.length * 28), shx = header(100 + rows.length * 8);
+  rows.forEach((row, i) => {
+    const at = 100 + i * 28;
+    shp.setInt32(at, i + 1); shp.setInt32(at + 4, 10); shp.setInt32(at + 8, 1, true);
+    shp.setFloat64(at + 12, row.longitude, true); shp.setFloat64(at + 20, row.latitude, true);
+    shx.setInt32(100 + i * 8, at / 2); shx.setInt32(104 + i * 8, 10);
+  });
+
+  const fields = MAP_EXPORT_FIELDS, now = new Date();
+  const headBytes = 33 + fields.length * 32, rowBytes = 1 + fields.reduce((sum, f) => sum + f[2], 0);
+  const dbf = new Uint8Array(headBytes + rows.length * rowBytes + 1).fill(32);
+  dbf.fill(0, 0, headBytes);
+  const d = new DataView(dbf.buffer);
+  dbf.set([3, now.getFullYear() - 1900, now.getMonth() + 1, now.getDate()]);
+  d.setUint32(4, rows.length, true); d.setUint16(8, headBytes, true); d.setUint16(10, rowBytes, true);
+  fields.forEach(([, name, width, decimals], i) => {
+    const at = 32 + i * 32;
+    dbf.set(utf8.encode(name), at);
+    dbf[at + 11] = (decimals === null ? "C" : "N").charCodeAt(0);
+    dbf[at + 16] = width; dbf[at + 17] = decimals || 0;
+  });
+  dbf[headBytes - 1] = 13;
+  rows.forEach((row, r) => {
+    let at = headBytes + r * rowBytes + 1;
+    fields.forEach(([key, , width, decimals]) => {
+      const value = row[key];
+      if (decimals === null) {
+        // Cut by bytes, and never through the middle of a letter.
+        let bytes = utf8.encode(value), end = Math.min(bytes.length, width);
+        while (end < bytes.length && (bytes[end] & 0xc0) === 0x80) end--;
+        dbf.set(bytes.subarray(0, end), at);
+      } else if (value !== "") dbf.set(utf8.encode(value.toFixed(decimals).padStart(width)), at);
+      at += width;
+    });
+  });
+  dbf[dbf.length - 1] = 26;
+  return {
+    "aroma-map.shp": new Uint8Array(shp.buffer), "aroma-map.shx": new Uint8Array(shx.buffer), "aroma-map.dbf": dbf,
+    "aroma-map.prj": utf8.encode('GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]'),
+    "aroma-map.cpg": utf8.encode("UTF-8"),
+    "aroma-map.csv": utf8.encode(mapCsv(rows)),
+    "README.txt": utf8.encode("Aroma Wheel map data\r\n\r\nShapefile text stops at 254 bytes, so long details and sources are cut short there. aroma-map.csv has them in full.\r\n\r\nColumns (shapefile name, CSV name, meaning)\r\n"
+      + fields.map(f => `${f[1]}, ${f[0]}: ${f[4]}`).join("\r\n") + "\r\n"),
+  };
+}
+
+// A plain ZIP with the files stored as they are.
+function zipFiles(files) {
+  const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc32 = bytes => { let c = ~0; for (const b of bytes) c = table[(c ^ b) & 255] ^ (c >>> 8); return ~c >>> 0; };
+  const now = new Date();
+  const time = now.getHours() << 11 | now.getMinutes() << 5 | now.getSeconds() >> 1;
+  const date = (now.getFullYear() - 1980) << 9 | (now.getMonth() + 1) << 5 | now.getDate();
+  const body = [], directory = [];
+  let offset = 0, directoryBytes = 0;
+  Object.entries(files).forEach(([name, bytes]) => {
+    const nameBytes = new TextEncoder().encode(name);
+    const shared = new DataView(new ArrayBuffer(26));
+    [20, 0x0800, 0, time, date].forEach((n, i) => shared.setUint16(i * 2, n, true));
+    [crc32(bytes), bytes.length, bytes.length].forEach((n, i) => shared.setUint32(10 + i * 4, n, true));
+    shared.setUint16(22, nameBytes.length, true);
+    const tail = new DataView(new ArrayBuffer(14));
+    tail.setUint32(10, offset, true);
+    body.push(new Uint8Array([80, 75, 3, 4]), shared, nameBytes, bytes);
+    directory.push(new Uint8Array([80, 75, 1, 2, 20, 0]), shared, tail, nameBytes);
+    offset += 30 + nameBytes.length + bytes.length;
+    directoryBytes += 46 + nameBytes.length;
+  });
+  const end = new DataView(new ArrayBuffer(22)), count = Object.keys(files).length;
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, count, true); end.setUint16(10, count, true);
+  end.setUint32(12, directoryBytes, true); end.setUint32(16, offset, true);
+  return new Blob([...body, ...directory, end], { type: "application/zip" });
+}
+
+function updateMapDownloads() {
+  const places = mapExportNotes().reduce((sum, note) => sum + !!WILD_HOMES[note.id]
+    + !!ORIGIN_LAYERS.grown.record(note.id) + (MODERN_PRODUCTION[note.id] ? MODERN_PRODUCTION[note.id].countries.length : 0), 0);
+  document.getElementById("map-download-count").textContent =
+    `${places.toLocaleString()} places from all three maps${state.originsOnlyTasting || state.originsHiddenGroups.size ? ", using your filters" : ""}`;
+  document.querySelectorAll("#map-download button").forEach(b => { b.disabled = !places; });
+}
+// On a phone the map needs the room, so these start folded away.
+const phoneMap = window.matchMedia("(max-width: 760px)");
+const foldMapExtras = () => { document.getElementById("origins-more").open = !phoneMap.matches; };
+phoneMap.addEventListener("change", foldMapExtras);
+foldMapExtras();
+document.getElementById("map-download").addEventListener("click", e => {
+  const button = e.target.closest("button");
+  if (!button) return;
+  const rows = mapExportRows();
+  const [name, blob] = {
+    kml: () => ["aroma-map.kml", new Blob([mapKml(rows)], { type: "application/vnd.google-earth.kml+xml" })],
+    shp: () => ["aroma-map-shapefile.zip", zipFiles(mapShapefileParts(rows))],
+    csv: () => ["aroma-map.csv", new Blob([mapCsv(rows)], { type: "text/csv;charset=utf-8" })],
+  }[button.dataset.format]();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
 
 // Every note keeps its own dot and its own name. Names look for the nearest
 // free spot around their dot, in screen pixels, and a leader ties the two
@@ -17093,6 +17367,7 @@ function setOriginLayer(id) {
   document.getElementById("origins-view").dataset.layer = id;
   document.querySelectorAll("#origins-layers button").forEach(b => b.setAttribute("aria-pressed", b.dataset.layer === id));
   rebuildOriginMarkers();
+  renderTastingTray();
   renderMapBearingCompass();
   const note = NOTE_BY_ID[state.selectedOriginNote];
   if (note && originRecord(note.id)) openOriginDetail(note);
@@ -17259,7 +17534,11 @@ function setWorkspace(mode) {
   // to run after the classes above make the wheel visible again.
   if (mode === "wheel") setView("dashboard");
   syncTaxonomySheetState();
-  document.getElementById("origins-view").hidden = mode !== "map";
+  const originsView = document.getElementById("origins-view");
+  originsView.hidden = mode !== "map";
+  if (mode === "map") originsView.insertBefore(tastingTrayEl, document.getElementById("origins-legend"));
+  else document.querySelector("main.wheel").append(tastingTrayEl);
+  renderTastingTray();
   document.getElementById("origins-detail-panel").hidden = true;
   clearOriginSelection();
   document.getElementById("origins-search").value = "";

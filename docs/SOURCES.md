@@ -90,6 +90,9 @@ contributing-notes citations (Compounds pane and note inverse view).
 | Zhu et al. 2021 | Zhu, W., Jiang, B., Zhong, F., Chen, J., & Zhang, T. (2021). Effect of microbial fermentation on the fishy-odor compounds in kelp (*Laminaria japonica*). *Foods, 10*(11), 2532. https://doi.org/10.3390/foods10112532 |
 | Gong et al. 2024 | Gong, J., Wang, X., Ni, H., & Wang, Y. (2024). The volatile compounds change during fermentation of *Saccharina japonica* seedling. *Foods, 13*(13), 1992. https://doi.org/10.3390/foods13131992 |
 | Shusterman & Avila 2003 | Shusterman, D., & Avila, P. C. (2003). Real-time monitoring of nasal mucosal pH during carbon dioxide stimulation: implications for stimulus dynamics. *Chemical Senses, 28*(7), 595–601. [doi](https://doi.org/10.1093/chemse/bjg050) |
+| Schieberle 1991 | Schieberle, P. (1991). Primary odorants in popcorn. *Journal of Agricultural and Food Chemistry, 39*(6), 1141–1144. https://doi.org/10.1021/jf00006a030 |
+| Schieberle & Grosch 1987 | Schieberle, P., & Grosch, W. (1987). Evaluation of the flavour of wheat and rye bread crusts by aroma extract dilution analysis. *Zeitschrift für Lebensmittel-Untersuchung und -Forschung, 185*(2), 111–113. https://doi.org/10.1007/bf01850088 |
+| Rohleder, Scherf, Schieberle & Koehler 2019 | Rohleder, A. R., Scherf, K. A., Schieberle, P., & Koehler, P. (2019). Quantitative analyses of key odorants and their precursors reveal differences in the aroma of gluten-free rice bread and wheat bread. *Journal of Agricultural and Food Chemistry, 67*(40), 11179–11186. https://doi.org/10.1021/acs.jafc.9b04800 |
 | Hatanaka 1993 | Hatanaka, A. (1993). The biogeneration of green odour by green leaves. *Phytochemistry, 34*(5), 1201–1218. |
 | Shaw 1979 | Shaw, P. E. (1979). Review of quantitative analyses of citrus essential oils. *Journal of Agricultural and Food Chemistry, 27*(2), 246–257. |
 
@@ -196,7 +199,9 @@ once per source, with the note links it supports.
 | Larsen & Poll 1990 | raspberry → raspberry ketone / β-ionone |
 | Jennings & Sevenants 1964 | apple / pear → ethyl (E,Z)-2,4-decadienoate |
 | Schieberle 1990 | melon / cucumber → (E,Z)-2,6-nonadienal / cis-3-hexen-1-ol |
-| Schieberle 1991 | popcorn / fresh bread → 2-acetyl-1-pyrroline |
+| Schieberle 1991 | popcorn → 2-acetyl-1-pyrroline / 2-furfurylthiol / 4-vinylguaiacol |
+| Schieberle & Grosch 1987 | fresh bread → 2-acetyl-1-pyrroline / (E)-2-nonenal, toast and wheat → 2-acetyl-1-pyrroline |
+| Rohleder et al. 2019 | fresh bread → maltol |
 | Pittet, Rittersbacher & Muralidhara 1970 | cotton candy / caramel → maltol / ethyl maltol |
 | Ohloff 1994 | anise → trans-anethole |
 | Serra Bonvehí & Ventura Coll 2003 | honey → 2-phenylethanol |
