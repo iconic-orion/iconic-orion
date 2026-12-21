@@ -2402,6 +2402,53 @@
   #taxonomy-search-wrap { display: flex; align-items: center; gap: 8px; padding: 10px 14px;
     border-bottom: 1px solid var(--line); flex-shrink: 0; position: relative; z-index: 8;
     background: var(--bg); }
+  /* Family patterns: a reading panel that covers the Tree while it is open. */
+  #family-patterns { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column;
+    background: var(--bg); }
+  #family-patterns[hidden] { display: none; }
+  .fp-head { flex: none; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  .fp-head > div, .fp-inner { width: 100%; max-width: 680px; margin: 0 auto; }
+  .fp-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .fp-title h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .fp-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .fp-head button { min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--panel-2); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+  .fp-head button:hover { border-color: var(--accent); }
+  .fp-tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #16130f; font-weight: 700; }
+  #family-patterns button:focus-visible, #family-patterns select:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .fp-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: 12px 10px calc(84px + env(safe-area-inset-bottom)); }
+  .fp-inner { font-size: 13px; line-height: 1.5; color: var(--ink); }
+  .fp-inner p { margin: 0 0 10px; }
+  .fp-inner .fp-dim { color: var(--ink-dim); font-size: 12px; }
+  .fp-ring { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+    box-sizing: border-box; border: 2px solid var(--fp); border-radius: 50%; font-size: 14px; }
+  .fp-card { margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+  .fp-card summary { display: block; padding: 10px; cursor: pointer; list-style: none; border-radius: 10px; }
+  .fp-card summary::-webkit-details-marker { display: none; }
+  .fp-card summary:hover { background: rgba(255,255,255,.035); }
+  .fp-card summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .fp-row { display: flex; align-items: center; gap: 10px; }
+  .fp-row > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .fp-row strong { display: block; font-weight: 650; }
+  .fp-count { flex: none; }
+  .fp-count::after { content: " ▾"; }
+  .fp-card[open] .fp-count::after { content: " ▴"; }
+  .fp-dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .fp-dots i { width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid var(--fp); border-radius: 50%; }
+  .fp-dots i.on { background: var(--fp); }
+  .fp-more { padding: 0 10px 10px; }
+  .fp-inner .fp-more p { margin: 0 0 6px; }
+  .fp-pair { margin-bottom: 14px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); }
+  .fp-pair strong { display: block; font-size: 15px; }
+  .fp-pick { display: block; margin-bottom: 12px; }
+  .fp-pick select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 6px 10px; font: inherit; font-size: 16px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--ink); }
+  .fp-families { list-style: none; margin: 10px 0 14px; padding: 0; }
+  .fp-families li { display: grid; grid-template-columns: minmax(0, 128px) minmax(0, 1fr); gap: 10px; padding: 7px 2px; border-top: 1px solid var(--line); }
+  .fp-families .fp-dim span { display: block; font-style: italic; overflow-wrap: anywhere; }
+  body.reading-mode .fp-inner { font-size: 14px; }
+
   .taxonomy-search-field { position: relative; flex: 1; min-width: 90px; max-width: 280px; }
   #taxonomy-search-wrap input[type=search] { width: 100%; }
   #taxonomy-search-wrap button { font-size: 11px; padding: 4px 8px; white-space: nowrap; }
@@ -5032,6 +5079,7 @@
     <span id="taxonomy-search-count" role="status" aria-live="polite" aria-atomic="true"></span>
     <button type="button" id="taxonomy-view-toggle" hidden>View circles</button>
     <button type="button" id="taxonomy-back-tree" hidden>← Full tree</button>
+    <button type="button" id="family-patterns-open" title="Compounds that mark a plant family, and compounds that link unrelated plants">Family patterns</button>
     <div class="omc-zoom tx-zoom">
       <button type="button" id="taxonomy-zoom-in">Zoom In</button>
       <button type="button" id="taxonomy-zoom-out" title="Double-clicking the tree also zooms out">Zoom Out</button>
@@ -5069,6 +5117,19 @@
     <svg id="taxonomy-svg"></svg>
   </div>
   <p id="taxonomy-legend-note">The oak holds the plants, dividing from Order to Family to Genus to Species. Notes that share a species are leaves on one twig: some are varieties, some are parts of the plant and some are preparations. Fungi run through the soil as a mycelium. The network is a picture. Truffles do live on oak roots, but mushroom and yeast do not. Moss is a plant with no wood, so it grows on the trunk. Animals stand on the ground, and protists are under the magnifier. Process notes and umbrella terms such as Berry* stay on the Wheel because they are not single organisms.</p>
+  <section id="family-patterns" aria-labelledby="family-patterns-title" hidden>
+    <div class="fp-head"><div>
+      <div class="fp-title">
+        <h2 id="family-patterns-title" tabindex="-1">Family patterns</h2>
+        <button type="button" id="family-patterns-close">Back to tree</button>
+      </div>
+      <div class="fp-tabs" role="group" aria-label="Choose a pattern">
+        <button type="button" data-tab="signatures" aria-pressed="true">Family signatures</button>
+        <button type="button" data-tab="links" aria-pressed="false">Surprising links</button>
+      </div>
+    </div></div>
+    <div class="fp-scroll" tabindex="-1"><div class="fp-inner" id="family-patterns-body"></div></div>
+  </section>
 </div>
 <button type="button" id="taxonomy-sheet-handle" aria-label="Resize Tree detail panel" aria-valuetext="Half height" title="Drag to resize detail; tap to change height">
   <span class="taxonomy-sheet-grip" aria-hidden="true"></span>
@@ -14597,6 +14658,7 @@ function buildLegend() {
 }
 
 function applyVisibilityChange(kind) {
+  if (!document.getElementById("family-patterns").hidden) renderFamilyPatterns();
   if (inChemistry()) {
     // Chemistry: compound classes form the ring, so a class change re-flows the
     // arcs + anchors. A note-group change only affects which notes are available
@@ -18900,6 +18962,7 @@ function applyOriginSelection() {
 // into a mode they never chose.
 let _preTreeDetailHidden = null;
 function setWorkspace(mode) {
+  setFamilyPatternsOpen(false);
   // The Tree is meant to be read alongside your compound results, so entering it
   // always shows the results/detail pane on the side. Remember the prior pane
   // state so leaving the Tree restores the wheel's own layout instead of
@@ -19964,6 +20027,140 @@ document.getElementById("taxonomy-zoom-out").addEventListener("click", () =>
     pinchDist = d;
   }, { passive: false });
 })();
+
+// ---------- FAMILY PATTERNS ----------
+// Two ways compounds relate to plant families, worked out live from NOTES and
+// EDGES. Only plants with a real family count, so process notes and umbrella
+// terms stay out. Each note counts its own compound links and not the ones it
+// inherits from its parent note, because inherited links would repeat one
+// finding across every variety.
+const FP_MIN_INGREDIENTS = 3;    // separate ingredients a signature needs, with varieties counted once
+const FP_MIN_FAMILY_SHARE = 0.75; // share of a signature's plant notes that sit in the one family
+const FP_MIN_LINK_FAMILIES = 5;  // plant families a compound needs to appear under Surprising links
+// The two notes compared for each compound under Surprising links: familiar ones
+// from different families. A compound with no entry here, or whose entry no
+// longer fits the data, gets its strongest two from different families.
+const FP_PAIRS = {
+  linalool: ["lemon", "lavender"], hexanal: ["kiwi", "redbell"], furaneol: ["strawberry", "tomato"],
+  geraniol: ["rose", "lychee"], hex2enal: ["blueberry", "olive"], bdam: ["rose", "coffee"],
+  edmpyr: ["peanut", "chocolate"], ethex: ["pineapple", "pomegranate"], eugenol: ["clove", "basil"],
+  cineole: ["eucalyptus", "cardamom"], myrcene: ["mango", "pine"], furfural: ["toast", "prune"],
+  ionone: ["violet", "raspberry"], dempyr: ["coffee", "roastedbell"], etbut: ["pineapple", "apple"],
+  isovalericacid: ["darkchocolate", "rubber"],
+};
+let familyPatternsTab = "signatures", familyPatternsLink = null;
+
+function familyPatternsData() {
+  const linksOf = new Map();
+  EDGES.forEach(e => {
+    if (!linksOf.has(e.note)) linksOf.set(e.note, new Set());
+    linksOf.get(e.note).add(e.cpd);
+  });
+  const plants = NOTES.filter(n => n.family && !n.taxonBucket && (n.kingdom || "Plantae") === "Plantae" && linksOf.has(n.id));
+  const familySize = {};
+  plants.forEach(n => { familySize[n.family] = (familySize[n.family] || 0) + 1; });
+  const signatures = [], links = [];
+  COMPOUNDS.filter(c => isCompoundVisible(c.id)).forEach(cpd => {
+    const carriers = plants.filter(n => linksOf.get(n.id).has(cpd.id));
+    const byFamily = new Map();
+    carriers.forEach(n => byFamily.set(n.family, [...(byFamily.get(n.family) || []), n]));
+    byFamily.forEach((notes, family) => {
+      const ingredients = new Set(notes.map(n => n.subOf || n.id)).size;
+      if (ingredients < FP_MIN_INGREDIENTS || notes.length / carriers.length < FP_MIN_FAMILY_SHARE) return;
+      signatures.push({ cpd, family, notes, of: familySize[family], outside: carriers.filter(n => n.family !== family) });
+    });
+    if (byFamily.size >= FP_MIN_LINK_FAMILIES) links.push({ cpd, count: carriers.length,
+      families: [...byFamily].sort((a, b) => (TAXON_COMMON[a[0]] || a[0]).localeCompare(TAXON_COMMON[b[0]] || b[0])) });
+  });
+  signatures.sort((a, b) => b.notes.length / b.of - a.notes.length / a.of);
+  links.sort((a, b) => b.families.length - a.families.length || b.count - a.count);
+  return { signatures, links, plantCount: plants.length, linksOf };
+}
+
+function familyPatternsPair(link, linksOf) {
+  const carriers = link.families.flatMap(([, notes]) => notes);
+  let [a, b] = (FP_PAIRS[link.cpd.id] || []).map(id => carriers.find(n => n.id === id));
+  if (!a || !b || a.family === b.family) {
+    const weight = n => EDGES.find(e => e.note === n.id && e.cpd === link.cpd.id).w;
+    const ranked = carriers.sort((x, y) => weight(y) - weight(x));
+    a = ranked[0];
+    b = ranked.find(n => n.family !== a.family && n.group !== a.group) || ranked.find(n => n.family !== a.family);
+  }
+  const also = [...linksOf.get(a.id)].filter(id => id !== link.cpd.id && linksOf.get(b.id).has(id) && isCompoundVisible(id));
+  return { a, b, also };
+}
+
+function renderFamilyPatterns() {
+  const { signatures, links, plantCount, linksOf } = familyPatternsData();
+  const names = notes => notes.map(n => `${noteIcon(n)}&nbsp;${cxEsc(n.label)}`).join(", ");
+  const color = cpd => `--fp:${COMPOUND_CLASS_COLOR[cpd.class] || "var(--ink-dim)"}`;
+  const ring = cpd => `<span class="fp-ring" aria-hidden="true">${compoundIcon(cpd.id) || classIcon(cpd.class)}</span>`;
+  const empty = "<p>Nothing to show for the compound classes that are turned on. You can change them in Legend &amp; visibility.</p>";
+  let html;
+  if (familyPatternsTab === "signatures") {
+    html = `<p>Relatives often share compounds. Each compound here appears mostly in one plant family.</p>`
+      + (signatures.map((s, i) => `<details class="fp-card" style="${color(s.cpd)}"${i ? "" : " open"}>
+        <summary>
+          <span class="fp-row">${ring(s.cpd)}
+            <span><strong>${cxEsc(s.cpd.label)}</strong><span class="fp-dim">${cxEsc(TAXON_COMMON[s.family] || "")} <em>${cxEsc(s.family)}</em></span></span>
+            <span class="fp-dim fp-count">${s.notes.length} of ${s.of} notes</span></span>
+          <span class="fp-dots" aria-hidden="true">${Array.from({ length: s.of }, (_, k) => `<i${k < s.notes.length ? ' class="on"' : ""}></i>`).join("")}</span>
+        </summary>
+        <div class="fp-more"><p>${names(s.notes)}</p>
+          <p class="fp-dim">${s.outside.length ? `Also outside the family: ${names(s.outside)}` : "No plant note outside the family is linked to it."}</p></div>
+      </details>`).join("") || empty);
+  } else {
+    const pick = links.find(l => l.cpd.id === familyPatternsLink) || links[0];
+    const pair = pick && familyPatternsPair(pick, linksOf);
+    const family = n => cxEsc(TAXON_COMMON[n.family] || n.family);
+    const list = ids => ids.map(id => cxEsc(CPD_BY_ID[id].label)).join(" and ");
+    html = `<p>Some compounds turn up in plants from many different families.</p>`
+      + (pair ? `<div class="fp-pair"><strong>${noteIcon(pair.a)} ${cxEsc(pair.a.label)} + ${noteIcon(pair.b)} ${cxEsc(pair.b.label)}</strong>
+        ${family(pair.a)} and ${family(pair.b)}. Both are linked to ${cxEsc(pick.cpd.label)}.${pair.also.length ? ` They also share ${list(pair.also)}.` : ""}</div>` : "")
+      + (pick ? `<label class="fp-pick">Follow a compound
+        <select id="family-patterns-pick">${links.map(l => `<option value="${l.cpd.id}"${l === pick ? " selected" : ""}>${cxEsc(l.cpd.label)} (${l.families.length} families)</option>`).join("")}</select></label>
+        <div class="fp-row" style="${color(pick.cpd)}">${ring(pick.cpd)}<span>${cxEsc(pick.cpd.label)}: ${pick.count} notes in ${pick.families.length} plant families</span></div>
+        <ul class="fp-families">${pick.families.map(([family, notes]) => `<li><span class="fp-dim">${cxEsc(TAXON_COMMON[family] || family)}<span>${cxEsc(family)}</span></span><span>${names(notes)}</span></li>`).join("")}</ul>` : empty);
+  }
+  html += `<p class="fp-dim">Based on ${plantCount} plant notes and the compound links in this app. A missing link means we have not recorded one. The compound may still be in the plant.</p>`;
+  document.getElementById("family-patterns-body").innerHTML = html;
+  document.querySelectorAll(".fp-tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === familyPatternsTab));
+}
+
+function setFamilyPatternsOpen(open) {
+  const panel = document.getElementById("family-patterns");
+  if (panel.hidden === !open) return;
+  panel.hidden = !open;
+  // The Tree stays drawn underneath, so keep keyboard focus out of it.
+  [...panel.parentElement.children].forEach(el => { if (el !== panel) el.inert = open; });
+  if (!open) return;
+  if (isMobileViewport() && !state.detailHidden) { state.detailHidden = true; applyPaneState(); }
+  renderFamilyPatterns();
+  panel.querySelector(".fp-scroll").scrollTop = 0;
+  document.getElementById("family-patterns-title").focus({ preventScroll: true });
+}
+function closeFamilyPatternsByUser() {
+  setFamilyPatternsOpen(false);
+  document.getElementById("family-patterns-open").focus({ preventScroll: true });
+}
+document.getElementById("family-patterns-open").addEventListener("click", () => setFamilyPatternsOpen(true));
+document.getElementById("family-patterns-close").addEventListener("click", closeFamilyPatternsByUser);
+document.getElementById("family-patterns").addEventListener("keydown", e => {
+  if (e.key === "Escape") closeFamilyPatternsByUser();
+});
+document.querySelector(".fp-tabs").addEventListener("click", e => {
+  const button = e.target.closest("button");
+  if (!button) return;
+  familyPatternsTab = button.dataset.tab;
+  renderFamilyPatterns();
+  document.querySelector("#family-patterns .fp-scroll").scrollTop = 0;
+});
+document.getElementById("family-patterns-body").addEventListener("change", e => {
+  if (e.target.id !== "family-patterns-pick") return;
+  familyPatternsLink = e.target.value;
+  renderFamilyPatterns();
+  document.getElementById("family-patterns-pick").focus({ preventScroll: true });
+});
 
 function taxonomyChildren(node) {
   return node ? (node.children || node._children || []) : [];
@@ -22177,6 +22374,7 @@ document.getElementById("taxonomy-note-prev").addEventListener("click", () => st
 document.getElementById("taxonomy-note-next").addEventListener("click", () => stepTaxonomyNote(1));
 document.getElementById("taxonomy-back-tree").addEventListener("click", taxonomyUpOneLevel);
 document.getElementById("taxonomy-compare-toggle").addEventListener("click", () => {
+  setFamilyPatternsOpen(false);
   taxonomyCompareActive = !taxonomyCompareActive;
   if (taxonomyCompareActive) {
     // Opening cold (no pair chosen yet, none carried over from elsewhere,
